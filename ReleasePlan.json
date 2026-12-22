@@ -1,9 +1,9 @@
 {
-  "tag": "v0.8.5",
-  "asset_name": "MOM-0.8.5.ipa",
-  "asset_url": "https://qu.ax/x/7kjvW.zip",
-  "referer": "https://qu.ax/7kjvW",
-  "sha256": "b3eb38516a69cbb2cab15af48ff6e0805e2173f4373dad90b69a9ca648a4ae43",
-  "title": "MOM 0.8.5",
-  "notes": "MOM 0.8.5（同版本重打包）：修复检查更新复用进程内旧状态导致看不到同版本更新；每次打开检查页强制联网刷新；优先单次拉取仓库 MOMUpdate.json 并写入更新诊断日志；保留 Apple Fitness 活动圆环官方红绿随机色、高对比前景与 LCSign 更新安装。"
+  "tag": "v0.8.6",
+  "asset_name": "MOM-0.8.6.ipa",
+  "asset_url": "https://qu.ax/x/iFRZo.zip",
+  "referer": "https://qu.ax/iFRZo",
+  "sha256": "d0c3e212a2a17c62d49773874e40bceb2f79efae5c7cf374a99e47a9389e4e64",
+  "title": "MOM 0.8.6",
+  "notes": "MOM 0.8.6：参考 0.6.0 源码恢复底栏选中项冷启动随机强调色（Apple Fitness 官方红 #FA114F / 官方绿 #A6FF00，浅色模式使用深红 #C70A3C / 深绿 #0E6B3D），仅通过系统 UITabBar 实例 tintColor 着色底栏图标与标题，内容区与按钮文字继续保持系统默认，不使用全局 tint 或 UIAppearance；保留更新检查实时刷新、清单优先与 LCSign 更新安装。"
 }
