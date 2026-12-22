@@ -1,9 +1,9 @@
 {
-  "tag": "v0.9.2",
-  "asset_name": "MOM-0.9.2.ipa",
-  "asset_url": "https://qu.ax/x/a94GR.zip",
-  "referer": "https://qu.ax/a94GR",
-  "sha256": "5f0d9a1012fb4d30e3902fe6a8f66ae00e1c12d44342084e7c391a4641132322",
-  "title": "MOM 0.9.2",
-  "notes": "MOM 0.9.2：修复底栏下滚缩小后选中色回退系统默认蓝（TabBarTintKeeper 写入 stacked/inline/compactInline 三种布局的选中图标与标题色，并同步 standard/scrollEdge 外观、copy 保留系统材质）；修复 115 云播无法播放的两个根因：回环租约 URL 补齐 .m3u8/.mp4 扩展名（Peach/Jav 双网关），以及 115 HLS 清单 CRLF 导致 Swift 按 \\n 拆行失效整份透传；HLS 改为优先、直链兜底。随机 20 条真实 115 视频经项目源码改写与回环网关 ffmpeg 首帧实测 20/20 ≤3000ms（avg 1548.8ms）；源码门禁 12/0、行为门禁 1298/0、iOS 编译 0 warning/0 error；真机验收未执行。"
+  "tag": "v0.9.3",
+  "asset_name": "MOM-0.9.3.ipa",
+  "asset_url": "https://qu.ax/x/SrPXq.zip",
+  "referer": "https://qu.ax/SrPXq",
+  "sha256": "ef8b72322e393a8b00e20d8c3c86269825c6f305a4fe21b769b4b29a96ca5558",
+  "title": "MOM 0.9.3",
+  "notes": "MOM 0.9.3：115 云下载到播放链路提速。单文件任务用 pick_code 免列目录快速定位（旧版实测 5085ms → 0ms）；HLS 秒开主路径 + downurl 直链后台预热缓存（TTL 300s）+ HLS/直链竞速盒，直链先完成取消慢 HLS，缓存直链最多等 HLS 1.2s；任务轮询改为 1.2s/2.0s/3.0s 自适应，任务列表其余页 4 路并发查找。Linux 本机真实 115 账号随机 20 条首帧实测：18/20 ≤3000ms（成功样本 avg 1276.8ms / median 1139ms）；2 条为 cdnfhnfile.115cdn.net 上游 10s ReadTimeout。HLS 主清单测试期间被 115 风控 code=911 请验证账号 拦截（20/20 走直链兜底，HLS 秒开路径未完成在线复测）；源码门禁 12/0、行为门禁 1321/0、iOS 编译 0 warning/0 error；真机验收未执行。"
 }
