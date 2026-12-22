@@ -1,9 +1,9 @@
 {
   "tag": "v0.9.3",
   "asset_name": "MOM-0.9.3.ipa",
-  "asset_url": "https://qu.ax/x/SrPXq.zip",
-  "referer": "https://qu.ax/SrPXq",
-  "sha256": "ef8b72322e393a8b00e20d8c3c86269825c6f305a4fe21b769b4b29a96ca5558",
+  "asset_url": "https://qu.ax/x/BQ6bd.zip",
+  "referer": "https://qu.ax/BQ6bd",
+  "sha256": "cf50f1650eb0dc72cff35e051a5f12f6c7090431797d40fa13ec20192da05dc7",
   "title": "MOM 0.9.3",
-  "notes": "MOM 0.9.3：115 云下载到播放链路提速。单文件任务用 pick_code 免列目录快速定位（旧版实测 5085ms → 0ms）；HLS 秒开主路径 + downurl 直链后台预热缓存（TTL 300s）+ HLS/直链竞速盒，直链先完成取消慢 HLS，缓存直链最多等 HLS 1.2s；任务轮询改为 1.2s/2.0s/3.0s 自适应，任务列表其余页 4 路并发查找。Linux 本机真实 115 账号随机 20 条首帧实测：18/20 ≤3000ms（成功样本 avg 1276.8ms / median 1139ms）；2 条为 cdnfhnfile.115cdn.net 上游 10s ReadTimeout。HLS 主清单测试期间被 115 风控 code=911 请验证账号 拦截（20/20 走直链兜底，HLS 秒开路径未完成在线复测）；源码门禁 12/0、行为门禁 1321/0、iOS 编译 0 warning/0 error；真机验收未执行。"
+  "notes": "MOM 0.9.3（同版本覆盖重建，build 99，未滚动版本号）：115 云播改用 4MB 分块 Range 引擎，全局上游连接硬上限 2 + 请求优先级 + LRU 64MB 缓存 + 在途去重；403 pmt 自动降为单连接退避重试，抢占/关流冷却 80ms；预热先 64B 探测总长与 MP4 box，faststart 按 moov 末块 + 1MB mdat 预取、普通 MP4 定位尾部 moov 覆盖块预热；详情页后台预取并在点击时复用，流式透传监听本地断开立即取消上游。Linux 本机项目源码引擎 + 真实 115 直链抽测 20 条：20/20 ffmpeg 解出首帧、全部 206、上游并发峰值 2、错误 0；预热 0.9s 后点击到首帧 189–1937ms（median 806.5ms），20/20 ≤2000ms；混乱快进 13/13 206、max 777ms。源码门禁 12/0、行为门禁 1333/0、release 构建 exit=0 且 0 warning/0 error；真机验收未执行。"
 }
