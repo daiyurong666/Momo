@@ -1,9 +1,9 @@
 {
-  "tag": "v0.8.7",
-  "asset_name": "MOM-0.8.7.ipa",
-  "asset_url": "https://qu.ax/x/VRA4U.zip",
-  "referer": "https://qu.ax/VRA4U",
-  "sha256": "af0c83b6af2ebf82afd6c464dcab81ecb0274a5197385b2c6fb7d58af2c54b24",
-  "title": "MOM 0.8.7",
-  "notes": "MOM 0.8.7：115 云播支持 ed2k（解析 32 位 MD4、与磁力共用提交接口、磁力优先并回退最大 ed2k）；底栏冷启动随机色相邻两次强制交替为健身红/健身绿，并通过启动前安装的实例 tintColor 强制器在切换标签后保持，不再回落默认蓝。"
+  "tag": "v0.8.8",
+  "asset_name": "MOM-0.8.8.ipa",
+  "asset_url": "https://qu.ax/x/rUief.zip",
+  "referer": "https://qu.ax/rUief",
+  "sha256": "0c83eb8beba746109e9576bf6eff49e787593212006561dd9d3a084d3b611aa0",
+  "title": "MOM 0.8.8",
+  "notes": "MOM 0.8.8：修复 115 云播回源 403。Peach/Jav 回环网关关闭 URLSession 系统 Cookie 处理（httpCookieStorage=nil、request.httpShouldHandleCookies=false），避免手动 Cookie 头被剥离；115 域名仅保留 UA/Referer/Cookie/Accept/Accept-Encoding 并强制 identity 编码，重定向按目标域名重建请求头。"
 }
