@@ -1,10 +1,10 @@
 {
   "version": "0.9.3",
   "build": 99,
-  "source_hash": "1df591d179f45482cac39e4f1abca68b61a66fb98db513db88a8a6da0996a8e2",
-  "ipa_sha256": "cf50f1650eb0dc72cff35e051a5f12f6c7090431797d40fa13ec20192da05dc7",
+  "source_hash": "f8e564bc1cf1f0e346d609c32a85cc44b78c04a1dd64538544cd690b6327c6d3",
+  "ipa_sha256": "723fdb5751e9825fc7d17aef6cb47568b91c1cddfa855f8730eb0af538e59aa0",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.9.3/MOM-0.9.3.ipa",
   "published_at": "2026-12-22T16:28:10Z",
-  "updated_at": "2026-12-22T17:36:50Z",
-  "notes": "MOM 0.9.3（同版本覆盖重建，build 99，未滚动版本号）：115 云播改用 4MB 分块 Range 引擎，全局上游连接硬上限 2 + 请求优先级 + LRU 64MB 缓存 + 在途去重；403 pmt 自动降为单连接退避重试，抢占/关流冷却 80ms；预热先 64B 探测总长与 MP4 box，faststart 按 moov 末块 + 1MB mdat 预取、普通 MP4 定位尾部 moov 覆盖块预热；详情页后台预取并在点击时复用，流式透传监听本地断开立即取消上游。Linux 本机项目源码引擎 + 真实 115 直链抽测 20 条：20/20 ffmpeg 解出首帧、全部 206、上游并发峰值 2、错误 0；预热 0.9s 后点击到首帧 189–1937ms（median 806.5ms），20/20 ≤2000ms；混乱快进 13/13 206、max 777ms。源码门禁 12/0、行为门禁 1333/0、release 构建 exit=0 且 0 warning/0 error；真机验收未执行。"
+  "updated_at": "2026-12-22T23:34:01Z",
+  "notes": "MOM 0.9.3（同版本覆盖重建，build 99，未滚动版本号）：修复 115 云播提交返回「任务已存在，请勿输入重复的链接地址」时误报播放准备失败——在 Web 主链、旧链外层/解码后与回执 errcode=10008 四层识别重复任务，全量任务列表按 page_size=500、4 页并发、归一化 InfoHash/MD4 接管已有任务，列表未命中再按任务名精确接管保存目录已下载文件，绝不回退共享根最大视频。真实 115 账号实测（6480 条 / 13 页）：重复回执 state=false/errcode=10008；排名 1200 任务命中第 3 页 3315ms，排名 6000 任务命中第 12 页 6757ms。保留 4MB 分块 Range 引擎（上游并发硬上限 2、403 pmt 降级与 80ms 冷却、faststart/尾 moov 预热）与 20/20 首帧 ≤1937ms 实测。源码门禁 12/0、行为门禁 1341/0、release 构建 exit=0 且 0 warning/0 error；真机验收未执行。"
 }
