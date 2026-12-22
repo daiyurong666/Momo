@@ -2,9 +2,9 @@
 
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.9.1（内部构建号 97）
-- 安装包：[MOM-0.9.1.ipa](https://my.feishu.cn/file/Ju9RbRyjzo1aCUxIT34c4bf660f)
-- 实测报告：[MOM-0.9.1-实测报告.md](https://my.feishu.cn/file/P0NkbIW6ko0M3lx3cb9cHdFf6lb)
-- 源码包：[MOM 0.9.1 源码.zip](https://my.feishu.cn/file/OD8qbyLGzo3D80xShHlcEOvF64c)
+- 当前版本：0.9.2（内部构建号 98）
+- 安装包：[MOM-0.9.2.ipa](https://my.feishu.cn/file/JunYbu92loZIJtxn7iHcTkpV6Wb)
+- 实测报告：[MOM-0.9.2-实测报告.md](https://my.feishu.cn/file/AOEtbZP0yofv98xdx1ncgaVm6q7)
+- 源码包：[MOM 0.9.2 源码.zip](https://my.feishu.cn/file/Gw3hbv8Nyo3wc7xpmWTcWHC16wg)
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
