@@ -1,10 +1,10 @@
 {
-  "version": "0.8.6",
-  "build": 92,
-  "source_hash": "656120368bf593ae08bccb94cf283bea4b596bc566d43f8f6284f279619b4fa8",
-  "ipa_sha256": "d0c3e212a2a17c62d49773874e40bceb2f79efae5c7cf374a99e47a9389e4e64",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.8.6/MOM-0.8.6.ipa",
-  "published_at": "2026-12-22T09:16:31Z",
-  "updated_at": "2026-12-22T09:16:31Z",
-  "notes": "MOM 0.8.6：参考 0.6.0 源码恢复底栏选中项冷启动随机强调色，健身红 #FA114F / 健身绿 #A6FF00（浅色模式深红 #C70A3C / 深绿 #0E6B3D）；仅通过系统 UITabBar 实例 tintColor 着色底栏图标与标题，内容区与按钮文字保持系统默认，不使用全局 tint 或 UIAppearance；保留更新检查每次打开强制刷新、清单优先与 LCSign 更新安装。"
+  "version": "0.8.7",
+  "build": 93,
+  "source_hash": "13e683d5243d082516dfabe978dc17aee599906b86a70488029e69a875f0376b",
+  "ipa_sha256": "af0c83b6af2ebf82afd6c464dcab81ecb0274a5197385b2c6fb7d58af2c54b24",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.8.7/MOM-0.8.7.ipa",
+  "published_at": "2026-12-22T09:41:12Z",
+  "updated_at": "2026-12-22T09:42:00Z",
+  "notes": "MOM 0.8.7：115 云播支持 ed2k（解析 32 位 MD4、与磁力共用提交接口、磁力优先并回退最大 ed2k）；底栏冷启动随机色相邻两次强制交替为健身红/健身绿，并通过启动前安装的实例 tintColor 强制器在切换标签后保持，不再回落默认蓝。"
 }
