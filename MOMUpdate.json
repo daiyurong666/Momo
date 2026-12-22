@@ -1,10 +1,10 @@
 {
-  "version": "0.8.8",
-  "build": 94,
-  "source_hash": "c856ff2ebf26de35b8b0b94e46d9da85599a2aa69c9aefdde4601a45403f29c8",
-  "ipa_sha256": "0c83eb8beba746109e9576bf6eff49e787593212006561dd9d3a084d3b611aa0",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.8.8/MOM-0.8.8.ipa",
-  "published_at": "2026-12-22T10:03:02Z",
-  "updated_at": "2026-12-22T10:03:40Z",
-  "notes": "MOM 0.8.8：修复 115 云播回源 403。Peach/Jav 回环网关关闭 URLSession 系统 Cookie 处理（httpCookieStorage=nil、request.httpShouldHandleCookies=false），避免手动 Cookie 头被剥离；115 域名仅保留 UA/Referer/Cookie/Accept/Accept-Encoding 并强制 identity 编码，重定向按目标域名重建请求头。"
+  "version": "0.8.9",
+  "build": 95,
+  "source_hash": "a33247ebcaa8a239bf9b83b8cb561edd6edaf990f4f97dec707f7de5a652ffd7",
+  "ipa_sha256": "a8c597fd720fe962b4e2fec0658e1d7880f66493841ca7a4ec2e0e65ab61ab25",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.8.9/MOM-0.8.9.ipa",
+  "published_at": "2026-12-22T10:39:01Z",
+  "updated_at": "2026-12-22T10:39:50Z",
+  "notes": "MOM 0.8.9：彻底修复 115 云播 403。改用 Network.framework 原始 TLS HTTP/1.1 客户端直连 115 CDN，手写请求报文并显式发送 Cookie/Referer/User-Agent，完全绕开 URLSession 剥离 Cookie 的问题；Peach/Jav 网关流式、HEAD、缓冲回源全部接入原始客户端，HEAD 探测后关闭本地连接；45 秒超时仅约束响应头阶段，长片播放不中断；非 2xx 记录 CDN 响应正文便于诊断。"
 }
