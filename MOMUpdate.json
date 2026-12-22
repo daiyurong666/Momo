@@ -1,10 +1,10 @@
 {
-  "version": "0.8.3",
-  "build": 89,
-  "source_hash": "e8d2eee892c7eab8d6135fa84e9efef187f7b4ffdacd71449bdc6a05049d566d",
-  "ipa_sha256": "91f13b3bc584784e3474d8841a3a352ca13024f5cea64257c9c7b58d4f6c17cc",
-  "ipa_url": "https://my.feishu.cn/file/JqjzbLfxuopUn8x4SZ7cYn7D64f",
-  "published_at": "2026-12-22T07:06:30Z",
-  "updated_at": "2026-12-22T07:06:30Z",
-  "notes": "MOM 0.8.3：完成 11 项修复与新增（LTX 真封面/手动可见过门/原生搜索框/去色/高斯模糊背景；冷启动 7 色随机强调色+高对比文字；快闪识图半屏自适应 Sheet；WMPlayer 字幕自动搜索挂载；缓存分布环形图；115 云播 1ms 进度与重定向补头；全局封面弹性比例动画；GitHub 检查更新 404 修复与同版本源码指纹判定），内置 LTX 全量 9905 条目录并启用每 5 分钟增量监控。"
+  "version": "0.8.4",
+  "build": 90,
+  "source_hash": "a0d06f049b9da48bae8b5f1e6383dba099e0540b637a2b15188399f1e95c3b21",
+  "ipa_sha256": "be282d637e968ef31d67847533c223bee9bf1ca9f9bda30b2aca0c86833389ca",
+  "ipa_url": "https://my.feishu.cn/file/KBEQb1rSno1BrkxodPgcOeQ26Jc",
+  "published_at": "2026-12-22T07:43:54Z",
+  "updated_at": "2026-12-22T07:43:54Z",
+  "notes": "MOM 0.8.4：修复 JAV 115 云播回环 403/-11828（115 请求头白名单清洗）；UI/按钮文字恢复系统默认色，冷启动随机强调色仅保留健身红/绿；JAV WMPlayer 下拉退出改系统 zoom；LTX 接入 115 云播与 1ms 进度；LTX 列表删除搜索框下卡片、过门改右上纯图标；登录凭证导入仅显示 .peachck。"
 }
