@@ -1,9 +1,9 @@
 {
   "tag": "v0.8.5",
   "asset_name": "MOM-0.8.5.ipa",
-  "asset_url": "https://qu.ax/x/xSZRk.zip",
-  "referer": "https://qu.ax/xSZRk",
-  "sha256": "fda54b82cdf41855bd4522c65e311cf4df52330a4b6c4f79bf8425476e439b0c",
+  "asset_url": "https://qu.ax/x/DgHfi.zip",
+  "referer": "https://qu.ax/DgHfi",
+  "sha256": "d1d69725e9382cd0702e27db6ba8cf344bf3e38ffd69eb81ca2d25300e3279fa",
   "title": "MOM 0.8.5",
-  "notes": "MOM 0.8.5：更新检查接入 LCSign loadcontroller://import 安装（url + name + sha256）；修复“前往 GitHub 下载”实际打开飞书链接的问题，改为明确的 LCSign 安装、GitHub 发布页与浏览器下载入口；保留 0.8.4 的 115 云播请求头修复、默认文字色、健身红/绿随机色、LTX 115 云播与凭证过滤。"
+  "notes": "MOM 0.8.5（同版本重打包）：冷启动随机强调色改为 Apple Fitness 活动圆环官方红 #FA114F 与绿 #A6FF00；动态背景同色系副色去除橙色混入；亮底统一高对比深色前景；保留 LCSign 更新安装与 GitHub 发布页入口。"
 }
