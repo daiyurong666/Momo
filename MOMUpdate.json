@@ -1,10 +1,10 @@
 {
-  "version": "0.9.0",
-  "build": 96,
-  "source_hash": "92b479c3fb2df46f4c3e5d412c41721a3fb45b96a126c1a0e85f147cea9d48e4",
-  "ipa_sha256": "954a9314997ab55e26627da76fe96e620324dea122cc4f8be6d5afa27387ec1d",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.9.0/MOM-0.9.0.ipa",
-  "published_at": "2026-12-22T11:58:15Z",
-  "updated_at": "2026-12-22T11:58:52Z",
-  "notes": "MOM 0.9.0：115 云播修复。downurl 的 auth_cookie 强制合并进播放 Cookie，并增加原始 Set-Cookie 文本兜底解析；Peach/Jav 网关把上游 application/octet-stream 纠正为媒体 MIME，避免 AVPlayer 无法打开；原始回源对 408/429/500/502/503/504 自动重连重试；用真实凭证抽取 10 个视频，经项目签名、回环网关、ffprobe/ffmpeg 验证 10/10 通过（Linux 实测，非真机）。"
+  "version": "0.9.1",
+  "build": 97,
+  "source_hash": "16f3d3e76fd1b6c22dfe457a79b4905971fb6f7ef0d83e3d470bf35942d02e56",
+  "ipa_sha256": "cfb918a345d53d6d1d836fefe6a8f98a7e559f07bddfad76dc44b7146386b827",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.9.1/MOM-0.9.1.ipa",
+  "published_at": "2026-12-22T13:40:17Z",
+  "updated_at": "2026-12-22T13:40:17Z",
+  "notes": "MOM 0.9.1：115 云播定位与 HLS 回退修复。Peach115OfflineTask 新增 pick_code 解析；Peach115CloudPlayback 按任务 pick_code → file_id → 精确任务名定位，识别 file_id 回显保存根目录并禁止共享根目录按体积扫最大视频，修复 HMN-273 误选 10.59GB 旧文件；新增 115 转码 HLS 预检（HTTPS/200/≤4MB/#EXTM3U），原文件直链优先、HLS 作为第二源自适应换源；媒体库同步接入。真实 115 任务复算 HMN-273/LULU-249 2/2 命中，源码门禁 12/0、行为门禁 1281/0、iOS 编译 0 warning/0 error；真机验收未执行。"
 }
