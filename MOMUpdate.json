@@ -1,10 +1,10 @@
 {
-  "version": "0.8.4",
-  "build": 90,
-  "source_hash": "a0d06f049b9da48bae8b5f1e6383dba099e0540b637a2b15188399f1e95c3b21",
-  "ipa_sha256": "be282d637e968ef31d67847533c223bee9bf1ca9f9bda30b2aca0c86833389ca",
-  "ipa_url": "https://my.feishu.cn/file/KBEQb1rSno1BrkxodPgcOeQ26Jc",
-  "published_at": "2026-12-22T07:43:54Z",
-  "updated_at": "2026-12-22T07:43:54Z",
-  "notes": "MOM 0.8.4：修复 JAV 115 云播回环 403/-11828（115 请求头白名单清洗）；UI/按钮文字恢复系统默认色，冷启动随机强调色仅保留健身红/绿；JAV WMPlayer 下拉退出改系统 zoom；LTX 接入 115 云播与 1ms 进度；LTX 列表删除搜索框下卡片、过门改右上纯图标；登录凭证导入仅显示 .peachck。"
+  "version": "0.8.5",
+  "build": 91,
+  "source_hash": "6e3602be2ec31531cbc6a5ce1af51ab2067d0580c92902d9bf680965fd0d21b7",
+  "ipa_sha256": "fda54b82cdf41855bd4522c65e311cf4df52330a4b6c4f79bf8425476e439b0c",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.8.5/MOM-0.8.5.ipa",
+  "published_at": "2026-12-22T08:11:25Z",
+  "updated_at": "2026-12-22T08:11:25Z",
+  "notes": "MOM 0.8.5：检查更新接入 LCSign loadcontroller://import（url + name + sha256），可直接在 LCSign 下载并导入「项目」；修复“前往 GitHub 下载”实际打开飞书链接，改为 LCSign 安装、GitHub 发布页与浏览器下载三个明确入口；更新源改用 GitHub Release 公开直链。"
 }
