@@ -1,9 +1,9 @@
 {
-  "tag": "v0.8.8",
-  "asset_name": "MOM-0.8.8.ipa",
-  "asset_url": "https://qu.ax/x/rUief.zip",
-  "referer": "https://qu.ax/rUief",
-  "sha256": "0c83eb8beba746109e9576bf6eff49e787593212006561dd9d3a084d3b611aa0",
-  "title": "MOM 0.8.8",
-  "notes": "MOM 0.8.8：修复 115 云播回源 403。Peach/Jav 回环网关关闭 URLSession 系统 Cookie 处理（httpCookieStorage=nil、request.httpShouldHandleCookies=false），避免手动 Cookie 头被剥离；115 域名仅保留 UA/Referer/Cookie/Accept/Accept-Encoding 并强制 identity 编码，重定向按目标域名重建请求头。"
+  "tag": "v0.8.9",
+  "asset_name": "MOM-0.8.9.ipa",
+  "asset_url": "https://qu.ax/x/cCPC6.zip",
+  "referer": "https://qu.ax/cCPC6",
+  "sha256": "a8c597fd720fe962b4e2fec0658e1d7880f66493841ca7a4ec2e0e65ab61ab25",
+  "title": "MOM 0.8.9",
+  "notes": "MOM 0.8.9：彻底修复 115 云播 403。改用 Network.framework 原始 TLS HTTP/1.1 客户端直连 115 CDN，手写请求报文并显式发送 Cookie/Referer/User-Agent，完全绕开 URLSession 剥离 Cookie 的问题；Peach/Jav 网关流式、HEAD、缓冲回源全部接入原始客户端，HEAD 探测后关闭本地连接；45 秒超时仅约束响应头阶段，长片播放不中断；非 2xx 记录 CDN 响应正文便于诊断。"
 }
