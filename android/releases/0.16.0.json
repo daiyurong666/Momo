@@ -1,0 +1,12 @@
+{
+  "tag": "android-v0.16.0",
+  "title": "MOM Android 0.16.0",
+  "version": "0.16.0",
+  "build": 16,
+  "apk_url": "https://my.feishu.cn/file/Ot7zbhW1doS9knxa9Fvce11q6Df",
+  "source_zip_url": "https://my.feishu.cn/file/W1UZbBIHZouNjlxZRxPczYET6Vh",
+  "report_url": "https://my.feishu.cn/file/E2qTbmkoGoBQJTxRR8tcG3rf67c",
+  "apk_sha256": "4e76de268cc33df196fe780ccf6654a3605c15861aa1898dd3d4a04d8c43844e",
+  "source_zip_sha256": "509dbc13912f66905831a15e562a6b9d185aa03fcd109d63d4e791d7d15b856f",
+  "notes": "MOM Android 0.16.0（build 16）更新内容：\n1. 新增 MOMHub QuickJS 运行时宿主桥，支持同步/异步 Promise 调用、超时隔离及 host.fetch/storage/crypto/htmlQuery 等能力。\n2. 新增 HubValueParser 值模型解析与 Java MomHubHlsProxy 回环网关，支持任意 headers、HLS 清单重写、Range/206 与 32MB LRU 缓存。\n3. 新增 Hub 内容浏览、详情、选集与播放页面，支持首页/频道/搜索/分页、相关推荐及 playback→play 回退。\n4. 版本与构建号递增至 0.16.0（16），宿主机单测 35 个测试函数与 Java 网关 14 项测试全过、静态检查 5/5；真机与 Hub 实网验收未执行。\n下载：[APK](https://my.feishu.cn/file/Ot7zbhW1doS9knxa9Fvce11q6Df) · [源码 ZIP](https://my.feishu.cn/file/W1UZbBIHZouNjlxZRxPczYET6Vh) · [验收报告](https://my.feishu.cn/file/E2qTbmkoGoBQJTxRR8tcG3rf67c)\nSHA-256：APK `4e76de268cc33df196fe780ccf6654a3605c15861aa1898dd3d4a04d8c43844e` · 源码 ZIP `509dbc13912f66905831a15e562a6b9d185aa03fcd109d63d4e791d7d15b856f`"
+}

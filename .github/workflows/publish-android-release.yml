@@ -1,0 +1,35 @@
+name: Publish MOM Android Release
+
+on:
+  push:
+    paths:
+      - "android/releases/*.json"
+      - ".github/workflows/publish-android-release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout release plans
+        uses: actions/checkout@v4
+      - name: Create or update Android releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import glob, json, subprocess
+          for path in sorted(glob.glob("android/releases/*.json")):
+              with open(path, encoding="utf-8") as handle:
+                  plan = json.load(handle)
+              tag = plan["tag"]
+              exists = subprocess.run(["gh", "release", "view", tag], capture_output=True).returncode == 0
+              if exists:
+                  subprocess.run(["gh", "release", "edit", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
+              else:
+                  subprocess.run(["gh", "release", "create", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
+          PY
