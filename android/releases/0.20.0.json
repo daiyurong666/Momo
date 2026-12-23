@@ -1,0 +1,13 @@
+{
+  "tag": "android-v0.20.0",
+  "title": "MOM Android 0.20.0",
+  "version": "0.20.0",
+  "build": 20,
+  "apk_url": "https://my.feishu.cn/file/YlFTbgPvFoyhVzxf9Evcp5ec66e",
+  "source_zip_url": "https://my.feishu.cn/file/X2qQbMS1AoQ6FLxk5czcy2bN6ce",
+  "report_url": "https://my.feishu.cn/file/Ykr6beigcoYiKux7rxacsaaA6Hc",
+  "apk_sha256": "ff07dadb1e20dbb81674a7edc38ee9a7d3d84da7f5eadcb29eb4c0b2d1f32250",
+  "source_zip_sha256": "238646e5530b556282f7d184f5c3d69030c35f25a095c7cf8f6ddcb1f4710375",
+  "published_at": "2026-12-23T11:35:58Z",
+  "notes": "MOM Android 0.20.0（build 20）更新内容：\n1. 新增 HLS 播放列表重写引擎：自动识别播放列表与二进制内容，将普通行及 URI 属性按基准地址改写为本地代理地址，统一输出正确的 Content-Type，并支持 Range 切片与 Base64URL 编解码。\n2. 新增任务会话恢复：扫描与刮削过程实时写入断点，应用重启后在媒体库首页提示上次未完成的进度，支持一键恢复或丢弃，同进程内不会误触发恢复。\n3. 新增女优别名账本：支持别名合并链（最多 8 级并防止成环）、显示名设置与手工别名增删，全部本地持久化，并新增别名账本管理页，可查看合并汇总与取消合并。\n4. 新增抓取基础能力：补齐 robots.txt 分组解析、最长路径匹配与抓取延迟控制，HTML 链接提取与 URL 规范化（域名/扩展名过滤、拒绝非 HTTP 协议），以及支持 Cache-Control、ETag/304 与 LRU 淘汰的 HTTP 响应缓存。\n5. 媒体库首页新增会话恢复卡片与「恢复上次任务 / 丢弃会话」按钮，并接入「别名账本」入口；版本与构建号递增至 0.20.0（20），宿主机 39 个测试函数全过、静态检查 5/5、干净重建成功；真机、实网抓取与播放网关验收尚未执行，按用户要求不移植 DJu。"
+}
