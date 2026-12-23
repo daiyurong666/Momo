@@ -2,26 +2,27 @@
 
 本目录为 MOM Android 版独立更新通道，**不修改仓库根目录 iOS 使用的 `MOMUpdate.json` / `ReleasePlan.json`**，避免破坏 iOS 0.9.9 更新链路。
 
-- 最新版本：0.22.0（build 22）
+- 最新版本：0.23.0（build 23）
 - 更新清单：android/MOMUpdate.json
-- Release：[android-v0.22.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.22.0)
-- APK：https://my.feishu.cn/file/NvmkbRe9Koh9y1xe8Tpc3LLH6Ah
-- 源码 ZIP：https://my.feishu.cn/file/I1JGbyEtKo6rOkxK310czXEY6ae
-- 验收报告：https://my.feishu.cn/file/G9c7b8ds4o7D0pxz3ldcPWGS6pg
-- APK SHA-256：`cebb02018115bda2f8a6ab0b5ad4da52c68adcb123177e66f8cb28950074e72b`
-- 源码 ZIP SHA-256：`15c6e24c2f6a7f1a9e9b6006d4ee900578306b68f1b65dfd41eb592aec893222`
+- Release：[android-v0.23.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.23.0)
+- APK：https://my.feishu.cn/file/D7arb6qa4o1J28xsSuOcikHl6j2
+- 源码 ZIP：https://my.feishu.cn/file/HmzlbFUaMoLrG0xgwFUci3536f5
+- 验收报告：https://my.feishu.cn/file/Jiarb3e44ojGG7xRrV8cWH3T6qg
+- APK SHA-256：`722b68f0b8cc99a96ede164bd53cd7092a10a2d54383d40e8dcf5463f1cb5c3d`
+- 源码 ZIP SHA-256：`925aaa2e0e8c93b13ef6824a5868680c35b46c730eae2bd19fdd2f6b2da101ea`
 
 ## 更新内容
 
-MOM Android 0.22.0（build 22）更新内容：
-1. 新增 Peach 专用播放回环网关：仅本机 127.0.0.1 监听，为每条 115 云播线路签发独立租约，统一携带 UA、Referer、Cookie 等请求头回源，跨重定向不丢头。
-2. HLS 播放全面增强：自动改写嵌套清单、密钥 URI、初始化分片与相对分片为租约短路由，支持 32 MB 缓存、瞬时失败自动重试 2 次、端口失效自动重建监听。
-3. 普通 MP4/TS 流式透传保留 Range/206/Content-Range 与 HEAD，拖动进度条无需整段重下；非清单媒体并发拉流互不阻塞。
-4. 115 云播与媒体库云播统一切换至 Peach 网关，媒体库首页与 115 云播状态区实时显示网关端口、会话与缓存占用。
-5. 本版升级至 0.22.0（build 22），宿主机 40 个 C++ 测试函数全过、Java 网关集成测试 59 项全过、静态检查 6/6、干净重建成功；真机播放与 115 实网请求验收尚未执行，按用户要求不移植 DJu。
+MOM Android 0.23.0（build 23）更新内容：
+1. 新增 Peach 抓取控制层：统一处理大小写无关请求头、HTTP 日期与 Retry-After、响应结果分类（成功/挑战页/限流/鉴权/拦截/客户端/服务端/网络错误），为后续重试与浏览器回退提供统一依据。
+2. 新增按域名自适应限速：根据请求延迟、失败类型与 Retry-After 动态调整访问间隔，支持并发目标、指数退避、冷却预约与重置，降低触发风控的概率。
+3. 补齐文本与 Cookie 解析：支持 UTF-8/UTF-16/ISO-8859-1/Windows-1252 解码与 charset 自动嗅探，解析合并 Set-Cookie、Domain/Path/Max-Age/Expires/Secure/HttpOnly 与删除标记。
+4. 新增代理路由数据层：支持 http/https/socks5 代理解析、凭据安全显示、代理错误识别、轮询代理池与失败冷却退避，以及环境变量/JSON 配置加载；同时提供桌面与移动浏览器请求画像。
+5. 刮削链路接入响应分类与域名限速，保留既有 404/410 缺失、403/429/503 验证与其他非 2xx 瞬态判定；本版升级至 0.23.0（build 23），宿主机 41 个 C++ 测试函数全过、静态检查 6/6、干净重建成功，真机与实网验收尚未执行，按用户要求不移植 DJu。
 
 ## 已同步 Release 历史
 
+- 0.23.0（build 23）：Peach 抓取控制 / 域名自适应限速 / 文本与 Cookie 解析 / 代理路由数据层
 - 0.22.0（build 22）：Peach 播放回环网关 / HLS 改写 / Range 流式 / 云播接入
 - 0.21.0（build 21）：Peach 女优资料链路 / 人物汇索引 / 女优头像库 / 女优资料页
 - 0.20.0（build 20）：Peach 工具层补全 / 会话恢复 / 别名账本 / robots / 链接提取 / 响应缓存
