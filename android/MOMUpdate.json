@@ -8,7 +8,7 @@
   "source_zip_url": "https://my.feishu.cn/file/PvsIbuiXvoGkw2xBOODckdLX6kh",
   "report_url": "https://my.feishu.cn/file/TxOqbX3EtoKlr1xwhIuc6eDd6Cf",
   "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.26.0",
-  "published_at": "2026-12-23T15:42:11Z",
-  "updated_at": "2026-12-23T15:42:11Z",
+  "published_at": "2026-12-23T15:43:23Z",
+  "updated_at": "2026-12-23T15:43:23Z",
   "notes": "MOM Android 0.26.0（build 26）更新内容：\n1. 修复打开即闪退问题：全部自定义 UiUi 视图改为两段式初始化与 create() 工厂，避免构造期触发 shared_from_this() 异常；JNI 启动入口增加异常兜底，并加固 Surface 挂载时序与系统返回键兼容。\n2. 补齐 Peach 主引擎最后三源：JavRanking（大索引流式压缩、内存与磁盘缓存、JSON-LD 详情解析）、DMM（GraphQL 内容查询与搜索核验）、FANZA（地域限制识别、搜索与详情核验）。\n3. 更新源链调度：FC2、素人、日期番号与常规源链均接入 JavRanking，常规链追加 DMM、FANZA，保留既有源优先级并作为回退。\n4. 新增 JavRanking、DMM、FANZA 的 Mock HTTP 单测与两段式视图构造回归守卫；宿主机 43 个测试函数全过、静态检查 7/7、增量构建与干净重建均成功。\n5. 本版升级至 0.26.0（build 26）；真机与实网验收尚未执行，按用户要求不移植 DJu。"
 }
