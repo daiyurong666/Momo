@@ -1,0 +1,13 @@
+{
+  "tag": "android-v0.21.0",
+  "title": "MOM Android 0.21.0",
+  "version": "0.21.0",
+  "build": 21,
+  "apk_url": "https://my.feishu.cn/file/Uy4abkjxOoeJPCxBTxUcADGI66b",
+  "source_zip_url": "https://my.feishu.cn/file/F8UAb9odIofhtgx34YkcviNK6pf",
+  "report_url": "https://my.feishu.cn/file/YzPEbcr8zoc7IExwqxPczDKM6Bv",
+  "apk_sha256": "2f19b707750dfc73b332ce595e600c197a3c50f3d3a5d881e402347e5026cc58",
+  "source_zip_sha256": "e183dfd0455081f02650aea146b59948c4d95f8723522788c632232305a61c95",
+  "published_at": "2026-12-23T12:03:45Z",
+  "notes": "MOM Android 0.21.0（build 21）更新内容：\n1. 新增女优资料查询：内置 7,055 条人物汇索引，支持中文、日文、英文名精确与模糊匹配，自动抓取人物汇资料页解析生日、身高、三围、出生地与简介。\n2. 新增女优头像库：合并 laoshi.ink 主目录、别名表与 JavRanking 女性演员实体，头像目录本地缓存 6 小时，支持自定义头像覆盖与头像图片下载到本机。\n3. 新增本地女优资料库：查询后可一键收藏、按名字搜索、跨重启保留资料，并保留已收藏资料的自定义头像；同时联动别名账本完成别名合并与显示名设置。\n4. 新增女优作品检索：通过 JavBus 搜索并按番号解析作品标题、详情地址与封面，最多展示 40 条作品。\n5. 新增 UiUi「女优资料」页面，支持搜索查询、刷新资料、收藏切换、头像与资料卡展示、收藏列表点选与作品列表；媒体库首页新增「女优资料」入口；版本与构建号递增至 0.21.0（21），宿主机 40 个测试函数全过、静态检查 5/5、干净重建成功；真机与人物汇、laoshi.ink、JavRanking、JavBus 实网请求验收尚未执行，按用户要求不移植 DJu。"
+}

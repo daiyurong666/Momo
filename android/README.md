@@ -2,26 +2,27 @@
 
 本目录为 MOM Android 版独立更新通道，**不修改仓库根目录 iOS 使用的 `MOMUpdate.json` / `ReleasePlan.json`**，避免破坏 iOS 0.9.9 更新链路。
 
-- 最新版本：0.20.0（build 20）
+- 最新版本：0.21.0（build 21）
 - 更新清单：android/MOMUpdate.json
-- Release：[android-v0.20.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.20.0)
-- APK：https://my.feishu.cn/file/YlFTbgPvFoyhVzxf9Evcp5ec66e
-- 源码 ZIP：https://my.feishu.cn/file/X2qQbMS1AoQ6FLxk5czcy2bN6ce
-- 验收报告：https://my.feishu.cn/file/Ykr6beigcoYiKux7rxacsaaA6Hc
-- APK SHA-256：`ff07dadb1e20dbb81674a7edc38ee9a7d3d84da7f5eadcb29eb4c0b2d1f32250`
-- 源码 ZIP SHA-256：`238646e5530b556282f7d184f5c3d69030c35f25a095c7cf8f6ddcb1f4710375`
+- Release：[android-v0.21.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.21.0)
+- APK：https://my.feishu.cn/file/Uy4abkjxOoeJPCxBTxUcADGI66b
+- 源码 ZIP：https://my.feishu.cn/file/F8UAb9odIofhtgx34YkcviNK6pf
+- 验收报告：https://my.feishu.cn/file/YzPEbcr8zoc7IExwqxPczDKM6Bv
+- APK SHA-256：`2f19b707750dfc73b332ce595e600c197a3c50f3d3a5d881e402347e5026cc58`
+- 源码 ZIP SHA-256：`e183dfd0455081f02650aea146b59948c4d95f8723522788c632232305a61c95`
 
 ## 更新内容
 
-MOM Android 0.20.0（build 20）更新内容：
-1. 新增 HLS 播放列表重写引擎：自动识别播放列表与二进制内容，将普通行及 URI 属性按基准地址改写为本地代理地址，统一输出正确的 Content-Type，并支持 Range 切片与 Base64URL 编解码。
-2. 新增任务会话恢复：扫描与刮削过程实时写入断点，应用重启后在媒体库首页提示上次未完成的进度，支持一键恢复或丢弃，同进程内不会误触发恢复。
-3. 新增女优别名账本：支持别名合并链（最多 8 级并防止成环）、显示名设置与手工别名增删，全部本地持久化，并新增别名账本管理页，可查看合并汇总与取消合并。
-4. 新增抓取基础能力：补齐 robots.txt 分组解析、最长路径匹配与抓取延迟控制，HTML 链接提取与 URL 规范化（域名/扩展名过滤、拒绝非 HTTP 协议），以及支持 Cache-Control、ETag/304 与 LRU 淘汰的 HTTP 响应缓存。
-5. 媒体库首页新增会话恢复卡片与「恢复上次任务 / 丢弃会话」按钮，并接入「别名账本」入口；版本与构建号递增至 0.20.0（20），宿主机 39 个测试函数全过、静态检查 5/5、干净重建成功；真机、实网抓取与播放网关验收尚未执行，按用户要求不移植 DJu。
+MOM Android 0.21.0（build 21）更新内容：
+1. 新增女优资料查询：内置 7,055 条人物汇索引，支持中文、日文、英文名精确与模糊匹配，自动抓取人物汇资料页解析生日、身高、三围、出生地与简介。
+2. 新增女优头像库：合并 laoshi.ink 主目录、别名表与 JavRanking 女性演员实体，头像目录本地缓存 6 小时，支持自定义头像覆盖与头像图片下载到本机。
+3. 新增本地女优资料库：查询后可一键收藏、按名字搜索、跨重启保留资料，并保留已收藏资料的自定义头像；同时联动别名账本完成别名合并与显示名设置。
+4. 新增女优作品检索：通过 JavBus 搜索并按番号解析作品标题、详情地址与封面，最多展示 40 条作品。
+5. 新增 UiUi「女优资料」页面，支持搜索查询、刷新资料、收藏切换、头像与资料卡展示、收藏列表点选与作品列表；媒体库首页新增「女优资料」入口；版本与构建号递增至 0.21.0（21），宿主机 40 个测试函数全过、静态检查 5/5、干净重建成功；真机与人物汇、laoshi.ink、JavRanking、JavBus 实网请求验收尚未执行，按用户要求不移植 DJu。
 
 ## 已同步 Release 历史
 
+- 0.21.0（build 21）：Peach 女优资料链路 / 人物汇索引 / 女优头像库 / 女优资料页
 - 0.20.0（build 20）：Peach 工具层补全 / 会话恢复 / 别名账本 / robots / 链接提取 / 响应缓存
 - 0.19.0（build 19）：Peach 115 产物上传 / 截帧识图 / 翻牌抽选
 - 0.18.0（build 18）：Peach 媒体库 / NFO / 扫描 / 刮削
