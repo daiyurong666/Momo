@@ -1,0 +1,13 @@
+{
+  "tag": "android-v0.22.0",
+  "title": "MOM Android 0.22.0",
+  "version": "0.22.0",
+  "build": 22,
+  "apk_url": "https://my.feishu.cn/file/NvmkbRe9Koh9y1xe8Tpc3LLH6Ah",
+  "source_zip_url": "https://my.feishu.cn/file/I1JGbyEtKo6rOkxK310czXEY6ae",
+  "report_url": "https://my.feishu.cn/file/G9c7b8ds4o7D0pxz3ldcPWGS6pg",
+  "apk_sha256": "cebb02018115bda2f8a6ab0b5ad4da52c68adcb123177e66f8cb28950074e72b",
+  "source_zip_sha256": "54183ba67115b5f2af28206c022588c85db1630b2d368e4ca222716f72c03ad5",
+  "published_at": "2026-12-23T12:52:44Z",
+  "notes": "MOM Android 0.22.0（build 22）更新内容：\n1. 新增 Peach 专用播放回环网关：仅本机 127.0.0.1 监听，为每条 115 云播线路签发独立租约，统一携带 UA、Referer、Cookie 等请求头回源，跨重定向不丢头。\n2. HLS 播放全面增强：自动改写嵌套清单、密钥 URI、初始化分片与相对分片为租约短路由，支持 32 MB 缓存、瞬时失败自动重试 2 次、端口失效自动重建监听。\n3. 普通 MP4/TS 流式透传保留 Range/206/Content-Range 与 HEAD，拖动进度条无需整段重下；非清单媒体并发拉流互不阻塞。\n4. 115 云播与媒体库云播统一切换至 Peach 网关，媒体库首页与 115 云播状态区实时显示网关端口、会话与缓存占用。\n5. 本版升级至 0.22.0（build 22），宿主机 40 个 C++ 测试函数全过、Java 网关集成测试 59 项全过、静态检查 6/6、干净重建成功；真机播放与 115 实网请求验收尚未执行，按用户要求不移植 DJu。"
+}
