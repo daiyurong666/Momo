@@ -1,10 +1,10 @@
 {
-  "version": "0.9.3",
-  "build": 99,
-  "source_hash": "f8e564bc1cf1f0e346d609c32a85cc44b78c04a1dd64538544cd690b6327c6d3",
-  "ipa_sha256": "723fdb5751e9825fc7d17aef6cb47568b91c1cddfa855f8730eb0af538e59aa0",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.9.3/MOM-0.9.3.ipa",
-  "published_at": "2026-12-22T16:28:10Z",
-  "updated_at": "2026-12-22T23:34:01Z",
-  "notes": "MOM 0.9.3（同版本覆盖重建，build 99，未滚动版本号）：修复 115 云播提交返回「任务已存在，请勿输入重复的链接地址」时误报播放准备失败——在 Web 主链、旧链外层/解码后与回执 errcode=10008 四层识别重复任务，全量任务列表按 page_size=500、4 页并发、归一化 InfoHash/MD4 接管已有任务，列表未命中再按任务名精确接管保存目录已下载文件，绝不回退共享根最大视频。真实 115 账号实测（6480 条 / 13 页）：重复回执 state=false/errcode=10008；排名 1200 任务命中第 3 页 3315ms，排名 6000 任务命中第 12 页 6757ms。保留 4MB 分块 Range 引擎（上游并发硬上限 2、403 pmt 降级与 80ms 冷却、faststart/尾 moov 预热）与 20/20 首帧 ≤1937ms 实测。源码门禁 12/0、行为门禁 1341/0、release 构建 exit=0 且 0 warning/0 error；真机验收未执行。"
+  "version": "0.9.7",
+  "build": 103,
+  "source_hash": "2fc4ef9f35714fac3bea5ca74d5fd179cb49ed0c2981e6bd01958e832b759027",
+  "ipa_sha256": "bba4848f4553d7c258c9e2efb9a7431acdcc0a40c7b6d43fb9504f2515468651",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.9.7/MOM-0.9.7.ipa",
+  "published_at": "2026-12-23T07:59:06Z",
+  "updated_at": "2026-12-23T08:00:30Z",
+  "notes": "MOM 0.9.7（build 103）：AppIcon 切换为方案 A・方块苦力怕深浅双版本（主图标与显式深色备用为夜林墨绿版，浅色备用为晨雾薄荷版，39 张不透明 RGB 槽位）。整文件重写 AppIconController，持久化已应用状态；从浅色切回深色时强制显式设置 AppIconDark，回调后核对实际图标名，失败自动重试，深色失败回退主图标，回前台自动对账，快速连续切换按最新目标补切。源码门禁 12/0、构建门禁 2/0、行为门禁 1519/0，release 编译 0 warning / 0 error；真机验收未执行（realDeviceVerified=false，iconRuntimeVerified=false）。"
 }

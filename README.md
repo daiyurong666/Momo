@@ -2,13 +2,16 @@
 
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.9.3（内部构建号 99，同版本覆盖重建）
-- 安装包：[MOM-0.9.3.ipa](https://my.feishu.cn/file/SlYJbT6z6oGvOwxbCcVcUqad6od)
-- 实测报告：[MOM-0.9.3-实测报告.md](https://my.feishu.cn/file/THiebPP6Lo5XbExzbOwcLWna6fg)
-- 源码包：[MOM 0.9.3 源码.zip](https://my.feishu.cn/file/P5uLbRWmgokPVYxDE8wcxXZ06y7)
-- 实测 JSON：[MOM-0.9.3-115提速实测.json](https://my.feishu.cn/file/SwzkbYK40olm7Ax5yeecXxs66Jh)
-- IPA SHA-256：`723fdb5751e9825fc7d17aef6cb47568b91c1cddfa855f8730eb0af538e59aa0`
+- 当前版本：0.9.7（内部构建号 103）
+- 安装包：[MOM-0.9.7.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.9.7/MOM-0.9.7.ipa)
+- 飞书安装包：[MOM-0.9.7.ipa](https://my.feishu.cn/file/W9SUbL7qlobgWvx9VBQcDmsE6Ld)
+- 实测报告：[MOM-0.9.7-实测报告.md](https://my.feishu.cn/file/Kj02bCoXuoKCd3xEKmBc9AdV6Cf)
+- 源码包：[MOM 0.9.7 源码.zip](https://my.feishu.cn/file/XEvSbv2NUowAIgxrWoWcxSDa6ef)
+- 实测 JSON：[MOM-0.9.7-实测报告.json](https://my.feishu.cn/file/ScfrbRoPboQtldxB08ScLHaR6Bc)
+- Release：[v0.9.7](https://github.com/daiyurong666/Momo/releases/tag/v0.9.7)
+- IPA SHA-256：`bba4848f4553d7c258c9e2efb9a7431acdcc0a40c7b6d43fb9504f2515468651`
+- 源码指纹：`2fc4ef9f35714fac3bea5ca74d5fd179cb49ed0c2981e6bd01958e832b759027`
 
-本次同版本覆盖修复 115 云播重复任务误报：提交返回「任务已存在，请勿输入重复的链接地址」（errcode 10008）时不再弹失败，改为全量任务列表按归一哈希接管已有任务，列表未命中再按任务名精确接管保存目录已下载文件。保留直链并发硬上限 2、403 pmt 自动降级与冷却、4MB 分块 Range 引擎、MP4 faststart/尾 moov 预热规划、详情页后台预取与流断取消。Linux 本机真实 115 直链抽测 20/20 解出首帧，预热 0.9s 后点击到首帧 189–1937ms（20/20 ≤2000ms），上游并发峰值 2、错误 0；真实 115 重复任务接管实测 2/2 命中；真机验收未执行。
+MOM 0.9.7 将 AppIcon 切换为方案 A・方块苦力怕深浅双版本（主图标与显式深色备用为夜林墨绿版，浅色备用为晨雾薄荷版，39 张不透明 RGB 槽位）；整文件重写 AppIconController，持久化已应用状态，从浅色切回深色时强制显式设置 AppIconDark，回调后核对实际图标名，失败自动重试，深色失败回退主图标，回前台自动对账，快速连续切换按最新目标补切。源码门禁 12/0、构建门禁 2/0、行为门禁 1519/0，release 编译 0 warning / 0 error；真机验收未执行（realDeviceVerified=false，iconRuntimeVerified=false）。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
