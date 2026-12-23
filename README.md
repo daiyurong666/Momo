@@ -2,21 +2,23 @@
 
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.10.4（内部构建号 112）
-- 安装包：[MOM-0.10.4.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.4/MOM-0.10.4.ipa)
-- 飞书安装包：[MOM-0.10.4.ipa](https://my.feishu.cn/file/FhDQbrtBiosbV5xmgOdcdG0n6Tg)
-- 实测报告：[MOM-0.10.4-实测报告.md](https://my.feishu.cn/file/XmYTbeNKXoPDAoxAnPqc8nUR6ci)
-- 源码包：[MOM 0.10.4 源码.zip](https://my.feishu.cn/file/Xc0YbbiquoZoUBxd4o7cB3Sx6Ue)
-- 实测 JSON：[MOM-0.10.4-实测报告.json](https://my.feishu.cn/file/SfmDbotUroKO6exYYikcjl2Z6kc)
-- Release：[v0.10.4](https://github.com/daiyurong666/Momo/releases/tag/v0.10.4)
-- IPA SHA-256：`f83cbd6c252de3f047d2a24d27ac2985b8f6ac0eab25630f09f50f4cc5e79e2d`
-- 源码指纹：`06d8711d577760d0800f7b65430d49ff4760eec6549cbddf7e642ca89e208e3c`
+- 当前版本：0.10.5（内部构建号 113）
+- 安装包：[MOM-0.10.5.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.5/MOM-0.10.5.ipa)
+- 飞书安装包：[MOM-0.10.5.ipa](https://my.feishu.cn/file/WZgobpuoLoy5RBxSpAZcBOFL6be)
+- 实测报告：[MOM-0.10.5-实测报告.md](https://my.feishu.cn/file/YXDEbDmW9oYzH9x7ogQcogby6Ab)
+- 源码包：[MOM 0.10.5 源码.zip](https://my.feishu.cn/file/LdLYbbc69oxUBBxDJqockoYx6Wc)
+- 实测 JSON：[MOM-0.10.5-实测报告.json](https://my.feishu.cn/file/QNPib3HhhoTM9CxzA5Uc8LDL6vf)
+- Release：[v0.10.5](https://github.com/daiyurong666/Momo/releases/tag/v0.10.5)
+- IPA SHA-256：`33f8cf5f85e7b25931f8820f64259b4b9854aebf6f6db4cd8351816f6be20eba`
+- 源码指纹：`f85a199a53c653eaab1fcf84d054ecd3c1e1d4c47f8b56adbf4c6380c7b5f459`
 
-MOM 0.10.4 更新内容：
+MOM 0.10.5 更新内容：
 
-1. BOX 订阅封面列表与详情页复用 Hub 同款界面，搜索、分类、双列瀑布流、动态背景与详情布局全面统一。
-2. 优化 BOX 封面加载链路，兼容多字段封面与请求头、解码参数，并接入 Hub 图片加载缓存。
-3. 重构应用启动与场景生命周期，修复通过系统文件管理器分享或“用其他应用打开” .json / .enc / .js 订阅文件后 MOM 无响应的问题。
-4. 新增分享导入全链路诊断日志，并清理 .js 文档类型冲突，提升系统文件关联与导入排查效率。
+1. 升级缓存自动清理：覆盖安装或升级后自动隔离旧版本缓存并清理历史封面、信息流与搜索缓存，避免旧数据压住新内容，同时保留订阅、脚本、偏好和登录凭证。
+2. LTX 数据加载修复：调整合并顺序，新版内置目录优先生效并保留旧来源可播链接，修复更新后内容不生效或线路缺失。
+3. 封面与列表缓存版本化：Hub、BOX、JAV、One、黄果、BuyGua 等模块的封面、信息流与搜索索引统一写入当前版本命名空间，避免跨版本复用旧图与旧数据。
+4. Hub 与 BOX 升级校验：新版本首次启动自动校验已安装订阅和脚本，损坏文件先备份并展示可关闭提示，不再静默忽略或清空用户数据。
+5. 桌面图标切换修复：严格校验图标状态，完整打包深色与浅色备用图标到 Asset Catalog，修复覆盖安装后图标只能切换一次或切换不生效。
+6. 检查更新诊断增强：补充本地与远端版本、构建号、源码指纹对比日志，便于快速定位更新检查异常。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
