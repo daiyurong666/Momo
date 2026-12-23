@@ -43,6 +43,7 @@ jobs:
               raise SystemExit(f"sha mismatch: {actual} != {expected}")
           exists = subprocess.run(["gh", "release", "view", tag], capture_output=True).returncode == 0
           if exists:
+              subprocess.run(["gh", "release", "edit", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
               subprocess.run(["gh", "release", "upload", tag, name, "--clobber"], check=True)
           else:
               subprocess.run(["gh", "release", "create", tag, name, "--title", plan["title"], "--notes", plan["notes"]], check=True)

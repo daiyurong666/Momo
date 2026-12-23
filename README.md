@@ -18,7 +18,5 @@ MOM 0.9.11（build 107）更新内容：
 2. LTX 详情页登录提示位置优化：115 云播与 PikPak 按钮内不再显示「尚未登录」文案，登录状态提示统一移至对应播放按钮下方，未登录时点击按钮仍会弹出登录提示。
 3. JAV 正片彻底排除 115 云播：正片选源、线路面板与自动检测仅使用内置五源（JavPlayPro、123AV、PikPak、JavDay、Jable）；115 云播改为独立按钮与独立错误状态，不再改写正片播放源或影响正片报错。
 4. JAV 主播放按钮文字可读性优化：改为深一档冷启动强调底搭配白色文字，主按钮、重试、跳转与短评入口统一白色前景，提升对比度。
-5. 版本与构建号递增至 0.9.11（107），新增 B745–B745u 共 22 条行为门禁覆盖本轮改动。
-验证：源码门禁 12/0、构建门禁 2/0、行为门禁 1570/0，Release 编译 0 warning / 0 error；真机验收未执行（realDeviceVerified=false，dynamicBackgroundRuntimeVerified=false，ltxLoginNoticeRuntimeVerified=false，javPrimaryRuntimeVerified=false）。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
