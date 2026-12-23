@@ -1,9 +1,9 @@
 {
-  "tag": "v0.9.7",
-  "asset_name": "MOM-0.9.7.ipa",
-  "asset_url": "https://qu.ax/x/IcSfm.zip",
-  "referer": "https://qu.ax/IcSfm",
-  "sha256": "bba4848f4553d7c258c9e2efb9a7431acdcc0a40c7b6d43fb9504f2515468651",
-  "title": "MOM 0.9.7",
-  "notes": "MOM 0.9.7（build 103）：AppIcon 切换为方案 A・方块苦力怕深浅双版本（主图标与显式深色备用为夜林墨绿版，浅色备用为晨雾薄荷版，39 张不透明 RGB 槽位）。整文件重写 AppIconController，持久化已应用状态；从浅色切回深色时强制显式设置 AppIconDark，回调后核对实际图标名，失败自动重试，深色失败回退主图标，回前台自动对账，快速连续切换按最新目标补切。源码门禁 12/0、构建门禁 2/0、行为门禁 1519/0，release 编译 0 warning / 0 error；真机验收未执行（realDeviceVerified=false，iconRuntimeVerified=false）。"
+  "tag": "v0.9.8",
+  "asset_name": "MOM-0.9.8.ipa",
+  "asset_url": "https://qu.ax/x/NJQgM.zip",
+  "referer": "https://qu.ax/NJQgM",
+  "sha256": "a8675a76e8f33e285c888afed7053f1f5da53e2b706c1698e0898d0cbe4d5270",
+  "title": "MOM 0.9.8",
+  "notes": "MOM 0.9.8（build 104）更新内容：\n1. 修复发现-订阅导入文件点击无反应：改用系统文件选择器，仅显示并允许选择 .json、.enc、.js 订阅文件，导入后继续自动识别 BOX / Hub 格式。\n2. 修复深浅模式图标只能切换一次：备用图标更名为 MOMLight / MOMDark，避开 iOS 26/27 上备用图标名以 AppIcon 开头时回调成功却不渲染的系统限制。\n3. 重写图标切换状态机：切换后延迟核对实际图标，失败按间隔有限重试；深色备用失败自动回退主图标，回到前台自动对账，快速连续切换按最新目标补切。\n4. 统一更新说明规范：GitHub Release 与 App 内检查更新均采用序号列表并润色文案，版本与构建号递增至 0.9.8（104）。\n验证：源码门禁 12/0、构建门禁 2/0、行为门禁 1525/0，Release 编译 0 warning / 0 error；真机验收未执行（realDeviceVerified=false，iconRuntimeVerified=false）。"
 }
