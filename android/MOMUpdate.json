@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "version": "0.17.0",
-  "build": 17,
-  "source_hash": "039ece35db13e0929a562742d0f9efa01cf967260d227954cd7dacd75f23e326",
-  "apk_sha256": "c13ae3531990bd7dc7d88d8b5c16fa7e5d583317c96d4cc000f7a5d07775d8bf",
-  "apk_url": "https://my.feishu.cn/file/KVmSbqpJuof7Vjxc7A3cXEbH6ff",
-  "source_zip_url": "https://my.feishu.cn/file/W3j5br5LboyFTpxeOaKcwNS46Mg",
-  "report_url": "https://my.feishu.cn/file/MH86b22rPofAV0xGbm6cJFAg6sb",
-  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.17.0",
-  "published_at": "2026-12-23T09:20:13Z",
-  "updated_at": "2026-12-23T09:20:13Z",
-  "notes": "MOM Android 0.17.0（build 17）更新内容：\n1. 新增 115 网盘（Peach）账号体系：支持 Cookie、扫码与 10 种客户端身份登录，先校验后保存，多账号可切换、移除并持久化。\n2. 新增 m115 签名、Cookie 归一化、downurl 令牌桶与列目录单飞门控，支持 120 秒风控冷却与递增退避。\n3. 新增 115 云端目录与云播：目录浏览/上一级/加载更多/挂载当前目录，视频解析 pickcode 并经回环网关播放 HLS/MP4。\n4. 版本与构建号递增至 0.17.0（17），宿主机单测 36 个测试函数全过、静态检查 5/5、干净重建成功；真机与 115 实网验收未执行。"
+  "version": "0.18.0",
+  "build": 18,
+  "source_hash": "9855e53202cdedc1301e954a9582b75209f18935548e3c1531658c227dacc8d3",
+  "apk_sha256": "c439cf02ab499c73f913f63bc3d7f47adbd6c8b2aaf113e9af2a603417c666a5",
+  "apk_url": "https://my.feishu.cn/file/DAArbPySmoLbRmxI488cEZzs6Xd",
+  "source_zip_url": "https://my.feishu.cn/file/POsfbXNQuoaftbxUqAEcq6Qz62d",
+  "report_url": "https://my.feishu.cn/file/WgFwbjJOCo6NElxHKX5ccSuc6Yd",
+  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.18.0",
+  "published_at": "2026-12-23T10:28:45Z",
+  "updated_at": "2026-12-23T10:28:45Z",
+  "notes": "MOM Android 0.18.0（build 18）更新内容：\n1. 新增 Peach 媒体库数据层：文件名番号解析、女优姓名净化、流派分类映射、Kodi/Jellyfin 兼容 NFO 解析与写出，并以稳定 ID 持久化媒体库与扫描暂存。\n2. 新增本地与 115 网盘挂载目录递归扫描：支持扩展名/体积/隐藏目录/符号链接过滤、分页与深度上限，自动识别 NFO/封面/剧照齐全的条目。\n3. 新增多源刮削与产物写出：覆盖 r18.dev、JavBus、JavDB、JAVLibrary、Jable、MissAV、whos.tv、FC2、1pondo、AVBase 十个源，内置缓存与主机冷却、源链回退，自动写出 NFO、封面与剧照。\n4. 新增 UiUi 媒体库首页与条目详情页：统计卡、扫描/入库/刮削/收藏筛选、实时搜索、NFO 预览、收藏与重新刮削、手动搜索采用、本地与 115 云播、删除。\n5. 版本与构建号递增至 0.18.0（18），宿主机单测 37 个测试函数全过、静态检查 5/5、干净重建成功；真机、真实刮削源与 115 实网验收未执行。"
 }

@@ -1,0 +1,12 @@
+{
+  "tag": "android-v0.18.0",
+  "title": "MOM Android 0.18.0",
+  "version": "0.18.0",
+  "build": 18,
+  "apk_url": "https://my.feishu.cn/file/DAArbPySmoLbRmxI488cEZzs6Xd",
+  "source_zip_url": "https://my.feishu.cn/file/POsfbXNQuoaftbxUqAEcq6Qz62d",
+  "report_url": "https://my.feishu.cn/file/WgFwbjJOCo6NElxHKX5ccSuc6Yd",
+  "apk_sha256": "c439cf02ab499c73f913f63bc3d7f47adbd6c8b2aaf113e9af2a603417c666a5",
+  "source_zip_sha256": "9855e53202cdedc1301e954a9582b75209f18935548e3c1531658c227dacc8d3",
+  "notes": "MOM Android 0.18.0（build 18）更新内容：\n1. 新增 Peach 媒体库数据层：文件名番号解析、女优姓名净化、流派分类映射、Kodi/Jellyfin 兼容 NFO 解析与写出，并以稳定 ID 持久化媒体库与扫描暂存。\n2. 新增本地与 115 网盘挂载目录递归扫描：支持扩展名/体积/隐藏目录/符号链接过滤、分页与深度上限，自动识别 NFO/封面/剧照齐全的条目。\n3. 新增多源刮削与产物写出：覆盖 r18.dev、JavBus、JavDB、JAVLibrary、Jable、MissAV、whos.tv、FC2、1pondo、AVBase 十个源，内置缓存与主机冷却、源链回退，自动写出 NFO、封面与剧照。\n4. 新增 UiUi 媒体库首页与条目详情页：统计卡、扫描/入库/刮削/收藏筛选、实时搜索、NFO 预览、收藏与重新刮削、手动搜索采用、本地与 115 云播、删除。\n5. 版本与构建号递增至 0.18.0（18），宿主机单测 37 个测试函数全过、静态检查 5/5、干净重建成功；真机、真实刮削源与 115 实网验收未执行。\n下载：[APK](https://my.feishu.cn/file/DAArbPySmoLbRmxI488cEZzs6Xd) · [源码 ZIP](https://my.feishu.cn/file/POsfbXNQuoaftbxUqAEcq6Qz62d) · [验收报告](https://my.feishu.cn/file/WgFwbjJOCo6NElxHKX5ccSuc6Yd)\nSHA-256：APK `c439cf02ab499c73f913f63bc3d7f47adbd6c8b2aaf113e9af2a603417c666a5` · 源码 ZIP `9855e53202cdedc1301e954a9582b75209f18935548e3c1531658c227dacc8d3`"
+}
