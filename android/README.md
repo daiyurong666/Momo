@@ -9,7 +9,7 @@
 - 源码 ZIP：https://my.feishu.cn/file/I1JGbyEtKo6rOkxK310czXEY6ae
 - 验收报告：https://my.feishu.cn/file/G9c7b8ds4o7D0pxz3ldcPWGS6pg
 - APK SHA-256：`cebb02018115bda2f8a6ab0b5ad4da52c68adcb123177e66f8cb28950074e72b`
-- 源码 ZIP SHA-256：`54183ba67115b5f2af28206c022588c85db1630b2d368e4ca222716f72c03ad5`
+- 源码 ZIP SHA-256：`15c6e24c2f6a7f1a9e9b6006d4ee900578306b68f1b65dfd41eb592aec893222`
 
 ## 更新内容
 
