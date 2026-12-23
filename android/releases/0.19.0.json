@@ -1,0 +1,12 @@
+{
+  "tag": "android-v0.19.0",
+  "title": "MOM Android 0.19.0",
+  "version": "0.19.0",
+  "build": 19,
+  "apk_url": "https://my.feishu.cn/file/SNMRbVUSaok7fqxg1Y4cj7xg6jb",
+  "source_zip_url": "https://my.feishu.cn/file/DFIVb83H9oUQ10xensuctBpp6Ff",
+  "report_url": "https://my.feishu.cn/file/Q420bCMW8op7WvxAG11cTHIO6uh",
+  "apk_sha256": "fe53bda18c1a813a2738f43e3fb84badad8babef8322c32c00f079030c1db655",
+  "source_zip_sha256": "78bd230c6cd7eb78bbe58902d7bcf5d55641daad8eacf813dcc5ca67e80a7d92",
+  "notes": "MOM Android 0.19.0（build 19）更新内容：\n1. 新增 115 产物上传队列：刮削完成后自动入队，按番号归档目录、同名文件跳过、逐文件断点续传并共享 OSS 票据，遇到 405/429 自动熔断 30 秒，支持续传全部、失败重试、停止保留断点与清除已完成。\n2. 新增本地视频截帧识图：按 4 个时间比例抽帧并上传 avscan.cc，解析番号、置信度与相似度摘要，帧图与识图记录本地持久化，可在条目详情页一键触发「识图找番号」。\n3. 新增翻牌抽选：仅从 115 已刮削且有封面的条目中随机抽取，自动避开上一轮结果，抽选历史最多保留 20 轮，支持查看详情与清空历史。\n4. 新增 UiUi 上传队列页、翻牌抽选页、识图记录页，并在媒体库首页、条目详情页与发现页接入对应入口。\n5. 版本与构建号递增至 0.19.0（19），宿主机单测 38 个测试函数全过、静态检查 5/5、干净重建成功；真机、115 实网上传与 avscan.cc 实网识图验收未执行。\n下载：[APK](https://my.feishu.cn/file/SNMRbVUSaok7fqxg1Y4cj7xg6jb) · [源码 ZIP](https://my.feishu.cn/file/DFIVb83H9oUQ10xensuctBpp6Ff) · [验收报告](https://my.feishu.cn/file/Q420bCMW8op7WvxAG11cTHIO6uh)\nSHA-256：APK `fe53bda18c1a813a2738f43e3fb84badad8babef8322c32c00f079030c1db655` · 源码 ZIP `78bd230c6cd7eb78bbe58902d7bcf5d55641daad8eacf813dcc5ca67e80a7d92`"
+}

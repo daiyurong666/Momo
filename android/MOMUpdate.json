@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "version": "0.18.0",
-  "build": 18,
-  "source_hash": "9855e53202cdedc1301e954a9582b75209f18935548e3c1531658c227dacc8d3",
-  "apk_sha256": "c439cf02ab499c73f913f63bc3d7f47adbd6c8b2aaf113e9af2a603417c666a5",
-  "apk_url": "https://my.feishu.cn/file/DAArbPySmoLbRmxI488cEZzs6Xd",
-  "source_zip_url": "https://my.feishu.cn/file/POsfbXNQuoaftbxUqAEcq6Qz62d",
-  "report_url": "https://my.feishu.cn/file/WgFwbjJOCo6NElxHKX5ccSuc6Yd",
-  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.18.0",
-  "published_at": "2026-12-23T10:28:45Z",
-  "updated_at": "2026-12-23T10:28:45Z",
-  "notes": "MOM Android 0.18.0（build 18）更新内容：\n1. 新增 Peach 媒体库数据层：文件名番号解析、女优姓名净化、流派分类映射、Kodi/Jellyfin 兼容 NFO 解析与写出，并以稳定 ID 持久化媒体库与扫描暂存。\n2. 新增本地与 115 网盘挂载目录递归扫描：支持扩展名/体积/隐藏目录/符号链接过滤、分页与深度上限，自动识别 NFO/封面/剧照齐全的条目。\n3. 新增多源刮削与产物写出：覆盖 r18.dev、JavBus、JavDB、JAVLibrary、Jable、MissAV、whos.tv、FC2、1pondo、AVBase 十个源，内置缓存与主机冷却、源链回退，自动写出 NFO、封面与剧照。\n4. 新增 UiUi 媒体库首页与条目详情页：统计卡、扫描/入库/刮削/收藏筛选、实时搜索、NFO 预览、收藏与重新刮削、手动搜索采用、本地与 115 云播、删除。\n5. 版本与构建号递增至 0.18.0（18），宿主机单测 37 个测试函数全过、静态检查 5/5、干净重建成功；真机、真实刮削源与 115 实网验收未执行。"
+  "version": "0.19.0",
+  "build": 19,
+  "source_hash": "78bd230c6cd7eb78bbe58902d7bcf5d55641daad8eacf813dcc5ca67e80a7d92",
+  "apk_sha256": "fe53bda18c1a813a2738f43e3fb84badad8babef8322c32c00f079030c1db655",
+  "apk_url": "https://my.feishu.cn/file/SNMRbVUSaok7fqxg1Y4cj7xg6jb",
+  "source_zip_url": "https://my.feishu.cn/file/DFIVb83H9oUQ10xensuctBpp6Ff",
+  "report_url": "https://my.feishu.cn/file/Q420bCMW8op7WvxAG11cTHIO6uh",
+  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.19.0",
+  "published_at": "2026-12-23T11:07:46Z",
+  "updated_at": "2026-12-23T11:07:46Z",
+  "notes": "MOM Android 0.19.0（build 19）更新内容：\n1. 新增 115 产物上传队列：刮削完成后自动入队，按番号归档目录、同名文件跳过、逐文件断点续传并共享 OSS 票据，遇到 405/429 自动熔断 30 秒，支持续传全部、失败重试、停止保留断点与清除已完成。\n2. 新增本地视频截帧识图：按 4 个时间比例抽帧并上传 avscan.cc，解析番号、置信度与相似度摘要，帧图与识图记录本地持久化，可在条目详情页一键触发「识图找番号」。\n3. 新增翻牌抽选：仅从 115 已刮削且有封面的条目中随机抽取，自动避开上一轮结果，抽选历史最多保留 20 轮，支持查看详情与清空历史。\n4. 新增 UiUi 上传队列页、翻牌抽选页、识图记录页，并在媒体库首页、条目详情页与发现页接入对应入口。\n5. 版本与构建号递增至 0.19.0（19），宿主机单测 38 个测试函数全过、静态检查 5/5、干净重建成功；真机、115 实网上传与 avscan.cc 实网识图验收未执行。"
 }
