@@ -1,0 +1,14 @@
+{
+  "tag": "android-v0.31.0",
+  "title": "MOM Android 0.31.0",
+  "version": "0.31.0",
+  "build": 31,
+  "apk_url": "https://my.feishu.cn/file/DwWnbgBhjodPXtxXFm9cwpTC6nf",
+  "source_zip_url": "https://my.feishu.cn/file/Xa2qb9DsHoxYh0xqNpmcKWQF6ab",
+  "report_url": "https://my.feishu.cn/file/UTdlbQ7iFoBKZVxCALzc9cNV6ke",
+  "apk_sha256": "bf9033e59cb509b29d657f5e09b1db55d957de79f6f77b01e7b61888e4097692",
+  "source_zip_sha256": "34861be8f8e30dff083ba34c64b1edaa3086e8f936b26ad6fdad5af640b3d15a",
+  "published_at": "2026-12-24T13:26:47Z",
+  "updated_at": "2026-12-24T13:26:47Z",
+  "notes": "MOM Android 0.31.0（build 31）更新内容：\n1. 修复 0.30.0 真机启动失败：0.30.0 新增的标题栏、分区标题、居中容器、菜单行与玻璃分组在构造阶段提前触发了 UiUi 的共享所有权检查，导致根界面初始化异常；现已全部改为两段式初始化，媒体库、发现、订阅与设置页组件可正常创建。\n2. 启动失败提示不再一律显示“Vulkan 设备不可用”：原生层会回传具体原因（根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败），并同步写入运行日志，便于后续定位。\n3. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；当前环境无真机，0.31.0 已完成构建与静态检查，真机启动与页面显示待覆盖安装确认。"
+}
