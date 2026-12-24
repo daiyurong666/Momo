@@ -1,0 +1,14 @@
+{
+  "tag": "android-v0.33.0",
+  "title": "MOM Android 0.33.0",
+  "version": "0.33.0",
+  "build": 33,
+  "apk_url": "https://my.feishu.cn/file/WVq0b7v1soZB2Gx5XqlcuKRp66g",
+  "source_zip_url": "https://my.feishu.cn/file/BrFfbETCVoCpcGx2YZncj8V96PH",
+  "report_url": "https://my.feishu.cn/file/G8TZbnbFQof82HxSvF5c5Vea6vh",
+  "apk_sha256": "98b77143882f578145c8d8e0b32a9f9db447af69a42e1fbdc5447981a3bd518b",
+  "source_zip_sha256": "17d164780a0077b7203629b4e81dcc2709e69b60ef277b772f5054323b11ce66",
+  "published_at": "2026-12-24T15:52:00Z",
+  "updated_at": "2026-12-24T15:52:00Z",
+  "notes": "MOM Android 0.33.0（build 33）更新内容：\n1. 恢复默认背景：动态渐变背景默认关闭，启动即使用深/浅色默认画布，仍可在设置中手动开启。\n2. 全量液态玻璃：底栏、开关、按钮、卡片、列表行与搜索框统一升级为真实液态玻璃效果。\n3. 适配深浅模式：文字、图标、玻璃填充与品牌强调色随系统深浅色自动切换，浅色模式清晰可读。\n4. 改用 Android 原生风格：全局采用系统默认字体，自绘 PNG 与字符图标替换为 Material 原生图标。\n5. 对齐 iOS 源码布局：底栏恢复“媒体库 / 快闪 / 发现 / 搜索 / 设置”，补齐独立搜索页、发现页“订阅 / 模块”切换、媒体库翻牌页几何与设置页行高。\n6. 修复动态背景关闭后顶部与内容区底色不同步的问题。"
+}
