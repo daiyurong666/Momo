@@ -1,21 +1,21 @@
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.10.18（内部构建号 126）
-- 安装包：[MOM-0.10.18.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.18/MOM-0.10.18.ipa)
-- 飞书安装包：[MOM-0.10.18.ipa](https://my.feishu.cn/file/PuAbbzJ26oRb2Ix89EpcID5c6Wl)
-- 实测报告：[MOM-0.10.18-实测报告.md](https://my.feishu.cn/file/Etu5bqbyXojUzkxhTdgcYdoT6Wb)
-- 源码包：[MOM 0.10.18 源码.zip](https://my.feishu.cn/file/CtmzbP5qNoChcyxnHGgcvrIa6RR)
-- 实测 JSON：[MOM-0.10.18-实测报告.json](https://my.feishu.cn/file/Lr7bbuZiCoFexKxLtQNcDzvi6Ne)
-- qu.ax 镜像：[MOM-0.10.18.ipa.zip](https://qu.ax/x/jApit.zip)（Referer：https://qu.ax/jApit）
-- Release：[v0.10.18](https://github.com/daiyurong666/Momo/releases/tag/v0.10.18)
-- IPA SHA-256：`5fe96818c170d59d6cd5d0d20411518d581d47bd44f8d301636f2b60d75e1e26`
-- 源码指纹：`7899f1407ee0c852c0c35aacd561a27b5626cfe38c8fcdf45b3ddceb9b24a878`
+- 当前版本：0.11.0（内部构建号 127）
+- 安装包：[MOM-0.11.0.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.11.0/MOM-0.11.0.ipa)
+- 飞书安装包：[MOM-0.11.0.ipa](https://my.feishu.cn/file/ClXpbg3IPoEUgMxJvcGcTsUr6sd)
+- 实测报告：[MOM-0.11.0-实测报告.md](https://my.feishu.cn/file/PGQXb87N4oVXqQxNypfcym8761c)
+- 源码包：[MOM 0.11.0 源码.zip](https://my.feishu.cn/file/PJPXbw20qowAG6xr1kncCBs06Oe)
+- 实测 JSON：[MOM-0.11.0-实测报告.json](https://my.feishu.cn/file/INeGbwXxioZJHkxK2Pycpv3w6PU)
+- qu.ax 镜像：[MOM-0.11.0.ipa.zip](https://qu.ax/x/0H7dA.zip)（Referer：https://qu.ax/0H7dA）
+- Release：[v0.11.0](https://github.com/daiyurong666/Momo/releases/tag/v0.11.0)
+- IPA SHA-256：`e726c2ff51cbc006f156f615e13199c0552be333b78f5052efe3e16b89304d14`
+- 源码指纹：`01c01c5a13f39c220b58674b7f9a2c13480dbe4c51bd5ce04574b109c63656aa`
 
-MOM 0.10.18 更新内容：
-1. 重构媒体库三张封面卡动效：改用独立动画引擎 + TimelineView 逐帧计算，三张卡各自按随机振幅、响应与阻尼做原生弹簧上下浮动；移除了场景状态、刷新打断和隐式动画事务等失效路径，入库数量变化不再打断轮换。
-2. 三张卡各自随机更换卡面：每张卡独立按 4.2～8.0 秒随机间隔挑卡（优先避开另两张当前卡面），随机左右方向 3D 翻转后弹簧回弹；媒体库与 JAV 翻牌来源均生效。
-3. 修复卡池变化后残留旧卡面的问题：卡池收缩或来源切换时自动剔除失效卡面并补位，避免点到已不存在的影片。
-4. WMPlayer 按钮统一为 iOS 原生 44pt 点击区：圆形按钮 44×44（图标 18pt），恢复缩放按钮 88×44，画面尺寸菜单与 AirPlay 均为 44×44，并收紧顶底栏间距防窄屏溢出。
-5. WMPlayer 按钮深浅模式统一 UIKit 原生玻璃底座：iOS 26+ 使用系统原生液态玻璃按钮，旧系统使用系统模糊材质兜底；图标和文字使用动态系统前景色，浅色黑、深色白，切换主题时同步刷新。
+MOM 0.11.0 更新内容：
+1. 媒体库翻牌三张卡改为独立原生弹簧浮动：每张卡各自随机振幅、响应与阻尼，由原生弹簧动画连续驱动上下浮动，三卡节奏互不同步，观感更自然顺滑。
+2. 三张卡各自随机更换卡面，换成更柔和的纵向漂移与缩放交叉溶解过渡，代替原 3D 翻转，换面更轻盈优雅，并继续优先避开另外两张当前卡面。
+3. 抽奖最终结果页的彩带、彩纸、星星与烟花移到放大卡片外侧全屏展示，不再被封面裁剪，围绕卡片四周绽放。
+4. 庆祝特效配色升级为高饱和亮黄、玫红、电光青、亮橙、荧光绿与亮紫，全部从画面中心爆开，并取消原地呼吸明暗，改为持续向外扩散的放射光束与光环。
+5. 金光揭晓阶段同步加入持续向外发散的柔光与光环，减少原地明暗造成的闪烁感；开启减弱动态效果时保留静态庆祝画面。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
