@@ -2,39 +2,30 @@
 
 本目录为 MOM Android 版独立更新通道，**不修改仓库根目录 iOS 使用的 `MOMUpdate.json` / `ReleasePlan.json`**，避免破坏 iOS 更新链路。
 
-- 最新版本：0.30.0（build 30）
+- 最新版本：0.31.0（build 31）
 - 更新清单：android/MOMUpdate.json
-- Release：[android-v0.30.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.30.0)
-- APK：https://my.feishu.cn/file/SS1ObVCSOosHcXxihrmcnTNn65U
-- 源码 ZIP：https://my.feishu.cn/file/XkaqbezWwo2YRKxN60EciDad65c
-- 验收报告：https://my.feishu.cn/file/Symybdb46oFus7xGPIUc0wU762d
-- APK SHA-256：`5839e076b41b463b762148a1f847d194ef8bc11f86f00c2dd6384265b1da45c8`
-- 源码 ZIP SHA-256：`2892f1fe98951508e0b725b2692377c2abfcfb2e9b2b726ddc16b20a8785c240`
+- Release：[android-v0.31.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.31.0)
+- APK：https://my.feishu.cn/file/DwWnbgBhjodPXtxXFm9cwpTC6nf
+- 源码 ZIP：https://my.feishu.cn/file/Xa2qb9DsHoxYh0xqNpmcKWQF6ab
+- 验收报告：https://my.feishu.cn/file/UTdlbQ7iFoBKZVxCALzc9cNV6ke
+- APK SHA-256：`bf9033e59cb509b29d657f5e09b1db55d957de79f6f77b01e7b61888e4097692`
+- 源码 ZIP SHA-256：`34861be8f8e30dff083ba34c64b1edaa3086e8f936b26ad6fdad5af640b3d15a`
 
 ## 更新内容
 
-MOM Android 0.30.0（build 30）更新内容：
-1. 全局界面按 iOS 0.10.17 截图重排：应用全屏采用黄绿到紫的动态渐变背景，页面与滚动区域透明，底栏升级为图标加中文标签的五项悬浮胶囊，选中态使用亮青绿色，并在快闪页自动隐藏底栏。
-2. 媒体库翻牌页重构：新增大标题与右上角玻璃胶囊“库”入口，三张叠放占位卡改为左蓝、中墨绿、右暗红配色，抽卡按钮居中，继续播放与随机区域改为标题加玻璃卡片的空态与内容布局。
-3. 快闪页与视频卡片重排：移除返回、标题、时间、提示和上一首/下一首等旧控件，改为左上角刷新胶囊、右侧静音/收藏/下载/全屏四枚圆形玻璃按钮和左下角闪电按钮，视频区域改为卡片并避开控制区。
-4. 发现页与订阅页对齐：发现页改为五条全宽玻璃模块入口卡片；订阅页改为标题加“订阅广场”“导入订阅”并排胶囊，导入弹层支持 Hub JSON、BOX WeBox 与取消，列表行统一为玻璃菜单行。
-5. 设置页分组卡片化：按媒体任务、配置、外观、自动化、关于分组展示，每行提供彩色圆角图标块、标题副标题、右侧箭头或开关、分段控件与版本号，保留本地文件夹、缓存管理、诊断导出、过门能力与检查更新入口。
-6. 验证与边界：已完成 Debug 与 Release 构建、宿主机单测、8 项静态检查和 64 项 Peach 网关测试，保持单一 arm64-v8a；当前环境无 adb 设备与模拟器能力，真机界面渲染、视频卡片与控制按钮交互尚未真机验收。
+MOM Android 0.31.0（build 31）更新内容：
+1. 修复 0.30.0 真机启动失败：0.30.0 新增的标题栏、分区标题、居中容器、菜单行与玻璃分组在构造阶段提前触发了 UiUi 的共享所有权检查，导致根界面初始化异常；现已全部改为两段式初始化，媒体库、发现、订阅与设置页组件可正常创建。
+2. 启动失败提示不再一律显示“Vulkan 设备不可用”：原生层会回传具体原因（根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败），并同步写入运行日志，便于后续定位。
+3. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；当前环境无真机，0.31.0 已完成构建与静态检查，真机启动与页面显示待覆盖安装确认。
 
-## 0.30.0 界面说明
+## 0.31.0 修复说明
 
-- 对应 5 张目标截图：媒体库翻牌页、快闪页、发现页、订阅页、设置页（长截图）。
-- 快闪页因 Android 原生视频 SurfaceView 层级高于 UiUi 控件，视频卡右侧留出约 70pt 控制列、顶部/底部留出刷新与闪电按钮区，确保按钮可见可点。
-- 设置页「数据」分组额外保留「本地文件夹」行，用于访问日志、崩溃记录、下载与诊断 ZIP（上一轮用户明确要求，截图本身未含该行）。
-
-## 相对 0.10.17 仍未完全移植
-
-- MOMGoSpeed 仅完成统一下载目录、原子写入与快闪下载接入，尚未实现全套分段队列、HLS 合并入统一队列与断点续传。
-- MOMHub 0.10.7 的持久 Cookie Jar、独立 HubSiteAccessView、HubPostDetailView、HubSeriesLinkView、HubWatchStore 尚未逐项拆分移植。
-- 快闪识图仍先下载视频后本地截帧，仅新增按当前播放比例优先选帧。
-- BOX 线上源、应用图标切换、播放器比例与设置扩展页尚未真机验收。
+- 0.29.0 可正常运行，说明设备 Vulkan 驱动与 UiUi Android 宿主可用。
+- 0.30.0 的启动失败弹窗是误导性文案：实际根因是 0.30.0 新增的 `MomTitleBarView`、`MomSectionHeaderView`、`MomCenteredHostView`、`MomMenuRowView`、`MomGlassGroupView` 在构造函数中直接调用 `addSubview` / `setBackgroundColor`，而对象尚未由 `shared_ptr` 接管，UiUi 内部 `shared_from_this()` 抛出 `std::bad_weak_ptr`，最终被 `nativeCreateSession` 外层 catch 转成返回 0。
+- 0.31.0 将所有构建/背景/子视图挂载迁移到 `initialize()`，由 `create()` 在共享所有权建立后调用；同时新增“构造函数禁止裸调 addSubview / addAction / setBackgroundColor”的静态守卫。
+- 启动失败弹窗改为显示真实原生错误；若仍失败，可直接查看弹窗中的“根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败”原因。
 
 ## 验证边界
 
-- 已执行：静态检查 8/8、host 单测、Peach 回环网关 64 项、过门 JS Node VM 单测、Release/Debug 构建、16 KB ELF 对齐、zipalign 与 apksigner 校验。
-- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`、宿主无 `CONFIG_ANDROID_BINDER_IPC`，真机/Waydroid/Android 模拟器安装启动、动态背景与玻璃卡渲染、快闪视频卡片与控制按钮交互、页面跳转均未真机验收。
+- 已执行：Linux 宿主机 UiUi + momui 复现工程定位 `bad_weak_ptr` 并回归 6 个新增组件 `create()`；静态检查 8/8；Release 构建、单 `arm64-v8a`、16 KB ELF 对齐、zipalign 与 apksigner 校验。
+- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`、宿主无 Android Binder，0.31.0 真机启动、页面显示与交互未真机验收。
