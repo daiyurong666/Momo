@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "version": "0.30.0",
-  "build": 30,
-  "source_hash": "2892f1fe98951508e0b725b2692377c2abfcfb2e9b2b726ddc16b20a8785c240",
-  "apk_sha256": "5839e076b41b463b762148a1f847d194ef8bc11f86f00c2dd6384265b1da45c8",
-  "apk_url": "https://my.feishu.cn/file/SS1ObVCSOosHcXxihrmcnTNn65U",
-  "source_zip_url": "https://my.feishu.cn/file/XkaqbezWwo2YRKxN60EciDad65c",
-  "report_url": "https://my.feishu.cn/file/Symybdb46oFus7xGPIUc0wU762d",
-  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.30.0",
-  "published_at": "2026-12-24T12:14:00Z",
-  "updated_at": "2026-12-24T12:14:00Z",
-  "notes": "MOM Android 0.30.0（build 30）更新内容：\n1. 全局界面按 iOS 0.10.17 截图重排：应用全屏采用黄绿到紫的动态渐变背景，页面与滚动区域透明，底栏升级为图标加中文标签的五项悬浮胶囊，选中态使用亮青绿色，并在快闪页自动隐藏底栏。\n2. 媒体库翻牌页重构：新增大标题与右上角玻璃胶囊“库”入口，三张叠放占位卡改为左蓝、中墨绿、右暗红配色，抽卡按钮居中，继续播放与随机区域改为标题加玻璃卡片的空态与内容布局。\n3. 快闪页与视频卡片重排：移除返回、标题、时间、提示和上一首/下一首等旧控件，改为左上角刷新胶囊、右侧静音/收藏/下载/全屏四枚圆形玻璃按钮和左下角闪电按钮，视频区域改为卡片并避开控制区。\n4. 发现页与订阅页对齐：发现页改为五条全宽玻璃模块入口卡片；订阅页改为标题加“订阅广场”“导入订阅”并排胶囊，导入弹层支持 Hub JSON、BOX WeBox 与取消，列表行统一为玻璃菜单行。\n5. 设置页分组卡片化：按媒体任务、配置、外观、自动化、关于分组展示，每行提供彩色圆角图标块、标题副标题、右侧箭头或开关、分段控件与版本号，保留本地文件夹、缓存管理、诊断导出、过门能力与检查更新入口。\n6. 验证与边界：已完成 Debug 与 Release 构建、宿主机单测、8 项静态检查和 64 项 Peach 网关测试，保持单一 arm64-v8a；当前环境无 adb 设备与模拟器能力，真机界面渲染、视频卡片与控制按钮交互尚未真机验收。"
+  "version": "0.31.0",
+  "build": 31,
+  "source_hash": "34861be8f8e30dff083ba34c64b1edaa3086e8f936b26ad6fdad5af640b3d15a",
+  "apk_sha256": "bf9033e59cb509b29d657f5e09b1db55d957de79f6f77b01e7b61888e4097692",
+  "apk_url": "https://my.feishu.cn/file/DwWnbgBhjodPXtxXFm9cwpTC6nf",
+  "source_zip_url": "https://my.feishu.cn/file/Xa2qb9DsHoxYh0xqNpmcKWQF6ab",
+  "report_url": "https://my.feishu.cn/file/UTdlbQ7iFoBKZVxCALzc9cNV6ke",
+  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.31.0",
+  "published_at": "2026-12-24T13:26:47Z",
+  "updated_at": "2026-12-24T13:26:47Z",
+  "notes": "MOM Android 0.31.0（build 31）更新内容：\n1. 修复 0.30.0 真机启动失败：0.30.0 新增的标题栏、分区标题、居中容器、菜单行与玻璃分组在构造阶段提前触发了 UiUi 的共享所有权检查，导致根界面初始化异常；现已全部改为两段式初始化，媒体库、发现、订阅与设置页组件可正常创建。\n2. 启动失败提示不再一律显示“Vulkan 设备不可用”：原生层会回传具体原因（根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败），并同步写入运行日志，便于后续定位。\n3. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；当前环境无真机，0.31.0 已完成构建与静态检查，真机启动与页面显示待覆盖安装确认。"
 }
