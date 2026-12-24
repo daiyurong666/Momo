@@ -1,20 +1,20 @@
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.11.3（内部构建号 130）
-- 安装包：[MOM-0.11.3.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.11.3/MOM-0.11.3.ipa)
-- 飞书安装包：[MOM-0.11.3.ipa](https://my.feishu.cn/file/DjMvbIHAYoksPZxhsEvcheQa6ae)
-- 实测报告：[MOM-0.11.3-实测报告.md](https://my.feishu.cn/file/VvzIbyGagozYpfxr80Tc6ITp6Qc)
-- 源码包：[MOM 0.11.3 源码.zip](https://my.feishu.cn/file/ErRCbBbWXonFedx9zAEcT4eY6Vd)
-- 实测 JSON：[MOM-0.11.3-实测报告.json](https://my.feishu.cn/file/VCaYbw7JQoCubSxLtYUc7y4O67L)
-- qu.ax 镜像：[MOM-0.11.3.ipa.zip](https://qu.ax/x/aGOkN.zip)（Referer：https://qu.ax/aGOkN）
-- Release：[v0.11.3](https://github.com/daiyurong666/Momo/releases/tag/v0.11.3)
-- IPA SHA-256：`7fdc60b313f5199eea3a64df7010fe73bb5ccf2c8bb962e5a866224a49104978`
-- 源码指纹：`6345297bccf9f1b138cd768e48dc49cfae5d54f1b9703d774e75649a498309f9`
+- 当前版本：0.11.4（内部构建号 131）
+- 安装包：[MOM-0.11.4.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.11.4/MOM-0.11.4.ipa)
+- 飞书安装包：[MOM-0.11.4.ipa](https://my.feishu.cn/file/BuKKbtbEno1UVfxfHRockwIC66f)
+- 实测报告：[MOM-0.11.4-实测报告.md](https://my.feishu.cn/file/MFo6b2z3Vo00ncxDeX0cXAh261d)
+- 源码包：[MOM 0.11.4 源码.zip](https://my.feishu.cn/file/OV1tb8FELofmMZxiL28cuMxB6Ub)
+- 实测 JSON：[MOM-0.11.4-实测报告.json](https://my.feishu.cn/file/MOuBbf2kEoqx6gxX24dcmeqR6xg)
+- qu.ax 镜像：[MOM-0.11.4.ipa.zip](https://qu.ax/x/kkzNF.zip)（Referer：https://qu.ax/kkzNF）
+- Release：[v0.11.4](https://github.com/daiyurong666/Momo/releases/tag/v0.11.4)
+- IPA SHA-256：`63eb7ca6a08b056849558fbb92e34a760857d3034840d651e63eda4288dc062b`
+- 源码指纹：`6301a3ff1f17e97e8dcc0f7c1f7d8838cccf5a0d7275fddff88c88d6fd5391ca`
 
-MOM 0.11.3 更新内容：
-1. 动态背景全新升级为流动渐变：5 个柔光色团沿正弦轨迹缓慢漂移，半径柔和呼吸，色团在画面内自然交融，观感比原极光竖帘更柔和通透。
-2. 浅色模式按模板还原：#F8F7FC 浅底搭配淡紫、粉紫、淡蓝、淡青四色云团与 0.80 柔光强度，整体轻盈明亮。
-3. 深色模式独立适配：#0F0E17 深底搭配提亮紫、粉、蓝、青四色云团与 0.68 强度，在暗色下保留层次且不泛白。
-4. 保留既有设置与行为：30fps 节流、减弱动态效果静态帧、关闭开关回退基色、原生 Sheet 透明，以及后台、重任务与转场暂停后自动恢复流动。
+MOM 0.11.4 更新内容：
+1. 设置新增动态背景风格选择：在「设置 → 外观 → 动态背景风格」中并排查看两张实时动态缩略图，点击即可切换，无需重启页面。
+2. 新增「虹彩流光」动态背景：完整移植 Iridescence 实时着色器，珀彩折射波纹持续流动，并分别适配浅色与深色模式的底色、亮度与对比度。
+3. 保留「流动渐变」并设为默认：原柔光粉彩云团效果与升级前保持一致，老版本升级后观感不变。
+4. 完善细节体验：缩略图实时预览并显示选中描边与轻触反馈，延续减弱动态效果静态帧、关闭开关回退基色，以及重任务、转场与后台返回后的暂停恢复。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
