@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "version": "0.33.0",
-  "build": 33,
-  "source_hash": "17d164780a0077b7203629b4e81dcc2709e69b60ef277b772f5054323b11ce66",
-  "apk_sha256": "98b77143882f578145c8d8e0b32a9f9db447af69a42e1fbdc5447981a3bd518b",
-  "apk_url": "https://my.feishu.cn/file/WVq0b7v1soZB2Gx5XqlcuKRp66g",
-  "source_zip_url": "https://my.feishu.cn/file/BrFfbETCVoCpcGx2YZncj8V96PH",
-  "report_url": "https://my.feishu.cn/file/G8TZbnbFQof82HxSvF5c5Vea6vh",
-  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.33.0",
-  "published_at": "2026-12-24T15:52:00Z",
-  "updated_at": "2026-12-24T15:52:00Z",
-  "notes": "MOM Android 0.33.0（build 33）更新内容：\n1. 恢复默认背景：动态渐变背景默认关闭，启动即使用深/浅色默认画布，仍可在设置中手动开启。\n2. 全量液态玻璃：底栏、开关、按钮、卡片、列表行与搜索框统一升级为真实液态玻璃效果。\n3. 适配深浅模式：文字、图标、玻璃填充与品牌强调色随系统深浅色自动切换，浅色模式清晰可读。\n4. 改用 Android 原生风格：全局采用系统默认字体，自绘 PNG 与字符图标替换为 Material 原生图标。\n5. 对齐 iOS 源码布局：底栏恢复“媒体库 / 快闪 / 发现 / 搜索 / 设置”，补齐独立搜索页、发现页“订阅 / 模块”切换、媒体库翻牌页几何与设置页行高。\n6. 修复动态背景关闭后顶部与内容区底色不同步的问题。"
+  "version": "0.34.0",
+  "build": 34,
+  "source_hash": "6924e7276ffa25eb17119e8a712800578b2187829111bb15df11a44b458d3f4b",
+  "apk_sha256": "0b2c95342a0d40025c61f723a305a8a8a4572ea859bba3bf2e2d72620ec31f91",
+  "apk_url": "https://my.feishu.cn/file/B1gObSIKpop29nxZYtrcRW8G6tI",
+  "source_zip_url": "https://my.feishu.cn/file/Xeusbo8QQoFaNwxnfxMc1pRT6WB",
+  "report_url": "https://my.feishu.cn/file/KNzGbC91eoa5mMx2jHEcUNNF6rO",
+  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.34.0",
+  "published_at": "2026-12-24T16:42:00Z",
+  "updated_at": "2026-12-24T16:42:00Z",
+  "notes": "MOM Android 0.34.0（build 34）更新内容：\n1. 底栏改为“媒体库 / 快闪 / 发现 / 订阅 / 设置”五栏，取消底栏搜索入口，订阅独立成页。\n2. 发现页收敛为 5 个模块卡片，订阅页重排 Hub 与 BOX 列表，点击卡片即可进入对应源。\n3. 媒体库移除固定扫描暂存区与统计行，扫描暂存仅在有待入库内容时显示。\n4. 全工程圆角升级为连续圆角，并限制 Pad 内容宽度居中显示，改善大屏与横屏布局。\n5. 修复 HLS 回环网关将密钥与分片误判为播放清单的问题，新增 JAV 广告分片过滤与专用租约。\n6. 黄果封面解密、黄果/JAV/LTX/买瓜/ONE 播放链路统一接入回环网关，提升取流稳定性。"
 }
