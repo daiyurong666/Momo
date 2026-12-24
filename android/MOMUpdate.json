@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "version": "0.32.0",
-  "build": 32,
-  "source_hash": "141fc80f93b8b3d50d044e8a4e451740b9e2c1c1a283ccb155bf0a2dad6cd35b",
-  "apk_sha256": "22d062c38964e5a3c97ad99b1a8d14d9f12b986577e0ae0e9ef213fc2421c5fa",
-  "apk_url": "https://my.feishu.cn/file/QKQ9bLFxSoKl83xHGHxcse4w6Hh",
-  "source_zip_url": "https://my.feishu.cn/file/Fy29bbKnRorticxe4oocoQlH6cf",
-  "report_url": "https://my.feishu.cn/file/W7UcbJKdxocEkdxhWQLcVrYi6wd",
-  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.32.0",
-  "published_at": "2026-12-24T14:50:30Z",
-  "updated_at": "2026-12-24T14:50:30Z",
-  "notes": "MOM Android 0.32.0（build 32）更新内容：\n1. 修复 0.31.0 真机启动仍闪退的高风险点：移除 0.31.0 新增的 IPR GradientLayer 径向渐变（其水平轴为 0 会触发除零并产生异常着色器坐标），动态背景改为在 CPU 上按原配色栅格化生成图片，复用 0.29.0 已验证的普通图片渲染路径。\n2. 新增原生启动阶段记录：启动链路的每个关键节点都会写入 trace，发生原生崩溃时自动内嵌到崩溃记录中，便于精确定位最后停在哪一步。\n3. 让崩溃记录找得到、发得出：日志同步镜像到手机文件管理器可见的 Download/MOM 目录并改为扁平文件、逐行即时写入；桌面新增独立的“MOM 诊断”入口，即使主程序闪退也能打开，一键分享或复制全部日志。\n4. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；0.32.0 已完成 Release 构建、静态检查与宿主机全页面构造回归，真机启动与页面显示待覆盖安装确认。"
+  "version": "0.33.0",
+  "build": 33,
+  "source_hash": "17d164780a0077b7203629b4e81dcc2709e69b60ef277b772f5054323b11ce66",
+  "apk_sha256": "98b77143882f578145c8d8e0b32a9f9db447af69a42e1fbdc5447981a3bd518b",
+  "apk_url": "https://my.feishu.cn/file/WVq0b7v1soZB2Gx5XqlcuKRp66g",
+  "source_zip_url": "https://my.feishu.cn/file/BrFfbETCVoCpcGx2YZncj8V96PH",
+  "report_url": "https://my.feishu.cn/file/G8TZbnbFQof82HxSvF5c5Vea6vh",
+  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.33.0",
+  "published_at": "2026-12-24T15:52:00Z",
+  "updated_at": "2026-12-24T15:52:00Z",
+  "notes": "MOM Android 0.33.0（build 33）更新内容：\n1. 恢复默认背景：动态渐变背景默认关闭，启动即使用深/浅色默认画布，仍可在设置中手动开启。\n2. 全量液态玻璃：底栏、开关、按钮、卡片、列表行与搜索框统一升级为真实液态玻璃效果。\n3. 适配深浅模式：文字、图标、玻璃填充与品牌强调色随系统深浅色自动切换，浅色模式清晰可读。\n4. 改用 Android 原生风格：全局采用系统默认字体，自绘 PNG 与字符图标替换为 Material 原生图标。\n5. 对齐 iOS 源码布局：底栏恢复“媒体库 / 快闪 / 发现 / 搜索 / 设置”，补齐独立搜索页、发现页“订阅 / 模块”切换、媒体库翻牌页几何与设置页行高。\n6. 修复动态背景关闭后顶部与内容区底色不同步的问题。"
 }
