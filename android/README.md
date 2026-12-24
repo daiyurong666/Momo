@@ -2,25 +2,25 @@
 
 本目录为 MOM Android 版独立更新通道，**不修改仓库根目录 iOS 使用的 `MOMUpdate.json` / `ReleasePlan.json`**，避免破坏 iOS 更新链路。
 
-- 最新版本：0.26.0（build 26）
+- 最新版本：0.27.0（build 27）
 - 更新清单：android/MOMUpdate.json
-- Release：[android-v0.26.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.26.0)
-- APK：https://my.feishu.cn/file/KX5ibY3k0oDHsSxiVJmcDYPl6Ae
-- 源码 ZIP：https://my.feishu.cn/file/PvsIbuiXvoGkw2xBOODckdLX6kh
-- 验收报告：https://my.feishu.cn/file/CwJib5CYfoOYEjxLwfucEvsR6me
-- APK SHA-256：`758c1176a44d8db7e47e7df645cdd6902d8bec3f7fe23786f99ac1045e87b085`
-- 源码 ZIP SHA-256：`31994c64a1093d87323364720a1bfacae7aac6596b7b18c386896d1216d4a239`
+- Release：[android-v0.27.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.27.0)
+- APK：https://my.feishu.cn/file/ZfKSbEmAPoi3I2xEP0gc373c6uh
+- 源码 ZIP：https://my.feishu.cn/file/SiYDbtrqHoIP02xG6sdcLhHo6oh
+- 验收报告：https://my.feishu.cn/file/XUERbiC5WoTCzyxUr7ZcpxqV6Vh
+- APK SHA-256：`7be9dfecb58d3e855cca8b0f8572d4b5bfc29b6609849a78213e33e868b114d4`
+- 源码 ZIP SHA-256：`7fcade5dff2b37413ea18ad0cccd7528ad175c26c63d90193c2249bb755da458`
 
 ## 更新内容
 
-MOM Android 0.26.0（build 26）更新内容：
-1. 修复全部 11 项 P0 功能缺口：PikPak 统一文件源入口、本地媒体导入、115 凭证导入、ONE 整月日历/远程配置/完整评论、JAV 磁力面板与 JPVR 直出播放、Hub 喜欢、Peach 封面裁切与剧照、在线字幕落盘、播放器手势/视频信息/切线路。
-2. 修复全部 6 项 P1 差异：买瓜分享页面、账本备份列表与导入恢复、媒体库已刮削/未刮削/全部入口、刮削配置项补齐、浅色/深色应用图标随系统外观切换、系统分享与本地文件选择链路。
-3. 对齐界面视觉：卡片圆角统一为 22、操作按钮改为胶囊圆角，设计 token 与 Swift 源工程保持一致；补齐浅色图标资源并保留深色夜间图标。
-4. 修复编译期问题并完成 Debug/Release 构建与静态检查：宿主单测、UiUi-only 守卫、Peach 网关 64 项、两阶段构造守卫全部通过。
-5. 经代理完成实网采样：订阅拉取 104 个节点；Flash 50/50 封面与播放、黄果 50/50、JAV 封面 50/50 播放 39/50、ONE 封面 50/50 播放 12/50；真实 Hub 订阅因缺少登录密钥未验收，真机交互未验收。
+MOM Android 0.27.0（build 27）更新内容：
+1. 安装包恢复单一 arm64-v8a，Release 体积由双 ABI 的 35 MB 回落到约 17.3 MB，并同步收紧静态检查为单 ABI 断言。
+2. 冷启动闪退加固：过门 WebView 相关类改为按需加载，冷启动不再触碰 WebView；原生层全部 JNI 入口增加异常兜底，图形表面或渲染会话失败时改为弹出可读诊断说明。
+3. 新增本地崩溃诊断：Java 未捕获异常与 native 致命信号会写入应用私有目录，并在下次启动时弹出异常摘要，便于真机定位。
+4. 保留隐藏系统 WebView 自动过门（Hentai-Park 风格 Turnstile 点击）、12 小时 Cookie + UA 凭据库、清除联动、过门能力中心与 LTX 自动过门状态。
+5. 静态检查 8/8、host 单测、Peach 网关 64 项、过门 JS 单测及 Release/Debug 构建全部通过；当前构建环境无 adb/模拟器/binder，真机启动与交互验收未执行，请安装后确认。
 
 ## 验证边界
 
-- 已执行：静态检查、Debug/Release 构建、host 代理实网采样、离线 20 包 Hub 导入探针。
-- 未执行：Android 真机点击/渲染/MediaPlayer 首帧验收；真实 Hub 订阅 20 个导入（缺少登录密钥，接口返回 401）。
+- 已执行：静态检查 8/8、host 单测、Peach 回环网关 64 项、过门 JS Node VM 单测、Release/Debug 构建、16 KB ELF 对齐、zipalign 与 apksigner 校验。
+- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`、宿主无 `CONFIG_ANDROID_BINDER_IPC`，真机/Waydroid/Android 模拟器安装启动、过门点击、页面交互与 MediaPlayer 首帧均未真机验收。
