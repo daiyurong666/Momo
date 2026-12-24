@@ -1,22 +1,21 @@
-# MOM
-
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.10.17（内部构建号 125）
-- 安装包：[MOM-0.10.17.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.17/MOM-0.10.17.ipa)
-- 飞书安装包：[MOM-0.10.17.ipa](https://my.feishu.cn/file/LEylb5YecohZafxwQEkcrd1w6bf)
-- 实测报告：[MOM-0.10.17-实测报告.md](https://my.feishu.cn/file/EtdcbhrUPo4FRexU2cIc2vn069c)
-- 源码包：[MOM 0.10.17 源码.zip](https://my.feishu.cn/file/EquNbkQOOot4CsxtXp7cPxPN6Mb)
-- 实测 JSON：[MOM-0.10.17-实测报告.json](https://my.feishu.cn/file/UxVqbnLUxoDmqxxtMVmcvhGU6Fd)
-- qu.ax 镜像：[MOM-0.10.17.ipa.zip](https://qu.ax/x/oDqh1.zip)（Referer：https://qu.ax/oDqh1）
-- Release：[v0.10.17](https://github.com/daiyurong666/Momo/releases/tag/v0.10.17)
-- IPA SHA-256：`ac9aa64e25a6cb07980f78773ebd5757681242508ff4c1f0efba13775f0b32de`
-- 源码指纹：`24c3ddec6b6eea45d2c2436291f3be68000d891f07e9084ff55c96ac117dad36`
+- 当前版本：0.10.18（内部构建号 126）
+- 安装包：[MOM-0.10.18.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.18/MOM-0.10.18.ipa)
+- 飞书安装包：[MOM-0.10.18.ipa](https://my.feishu.cn/file/PuAbbzJ26oRb2Ix89EpcID5c6Wl)
+- 实测报告：[MOM-0.10.18-实测报告.md](https://my.feishu.cn/file/Etu5bqbyXojUzkxhTdgcYdoT6Wb)
+- 源码包：[MOM 0.10.18 源码.zip](https://my.feishu.cn/file/CtmzbP5qNoChcyxnHGgcvrIa6RR)
+- 实测 JSON：[MOM-0.10.18-实测报告.json](https://my.feishu.cn/file/Lr7bbuZiCoFexKxLtQNcDzvi6Ne)
+- qu.ax 镜像：[MOM-0.10.18.ipa.zip](https://qu.ax/x/jApit.zip)（Referer：https://qu.ax/jApit）
+- Release：[v0.10.18](https://github.com/daiyurong666/Momo/releases/tag/v0.10.18)
+- IPA SHA-256：`5fe96818c170d59d6cd5d0d20411518d581d47bd44f8d301636f2b60d75e1e26`
+- 源码指纹：`7899f1407ee0c852c0c35aacd561a27b5626cfe38c8fcdf45b3ddceb9b24a878`
 
-MOM 0.10.17 更新内容：
-1. 媒体库「立即开抽」上方三张封面卡改用 SwiftUI 原生弹簧动画，三张卡各自异步上下浮动：每张卡独立随机目标位移（±5～11pt）、随机响应时长与阻尼，回弹节奏完全独立，不再共用固定正弦时间线；开启减弱动态或页面不可见时立即归零。
-2. 三张卡片各自独立随机更换卡面：三个槽位分别按 4.2～8.0 秒随机间隔挑选下一张卡（优先避开另外两张当前展示的卡），各自随机左右方向 3D 翻转并以原生弹簧回弹，媒体库与 JAV 两种翻牌来源同样生效。
-3. WMPlayer 页面按钮改用 iOS 26 原生 UIKit 液态玻璃按钮（UIButton.Configuration.glass()），圆形按钮、恢复缩放胶囊、画面尺寸菜单与 AirPlay 玻璃底座全部按按钮真实 34pt 尺寸由系统绘制玻璃透镜、高光与按压回弹；浅色/深色模式统一为原生液态玻璃，不再依赖 SwiftUI ButtonStyle 的尺寸推断。
-4. 按钮图标随深浅模式自适应：使用动态 UIColor.label，浅色模式原生黑、深色模式原生白，并同步 App 内深浅主题；快闪暂停页面中央 72pt 播放指示器同步换用 UIKit 原生玻璃圆片。
+MOM 0.10.18 更新内容：
+1. 重构媒体库三张封面卡动效：改用独立动画引擎 + TimelineView 逐帧计算，三张卡各自按随机振幅、响应与阻尼做原生弹簧上下浮动；移除了场景状态、刷新打断和隐式动画事务等失效路径，入库数量变化不再打断轮换。
+2. 三张卡各自随机更换卡面：每张卡独立按 4.2～8.0 秒随机间隔挑卡（优先避开另两张当前卡面），随机左右方向 3D 翻转后弹簧回弹；媒体库与 JAV 翻牌来源均生效。
+3. 修复卡池变化后残留旧卡面的问题：卡池收缩或来源切换时自动剔除失效卡面并补位，避免点到已不存在的影片。
+4. WMPlayer 按钮统一为 iOS 原生 44pt 点击区：圆形按钮 44×44（图标 18pt），恢复缩放按钮 88×44，画面尺寸菜单与 AirPlay 均为 44×44，并收紧顶底栏间距防窄屏溢出。
+5. WMPlayer 按钮深浅模式统一 UIKit 原生玻璃底座：iOS 26+ 使用系统原生液态玻璃按钮，旧系统使用系统模糊材质兜底；图标和文字使用动态系统前景色，浅色黑、深色白，切换主题时同步刷新。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
