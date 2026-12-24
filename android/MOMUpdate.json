@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "version": "0.31.0",
-  "build": 31,
-  "source_hash": "34861be8f8e30dff083ba34c64b1edaa3086e8f936b26ad6fdad5af640b3d15a",
-  "apk_sha256": "bf9033e59cb509b29d657f5e09b1db55d957de79f6f77b01e7b61888e4097692",
-  "apk_url": "https://my.feishu.cn/file/DwWnbgBhjodPXtxXFm9cwpTC6nf",
-  "source_zip_url": "https://my.feishu.cn/file/Xa2qb9DsHoxYh0xqNpmcKWQF6ab",
-  "report_url": "https://my.feishu.cn/file/UTdlbQ7iFoBKZVxCALzc9cNV6ke",
-  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.31.0",
-  "published_at": "2026-12-24T13:26:47Z",
-  "updated_at": "2026-12-24T13:26:47Z",
-  "notes": "MOM Android 0.31.0（build 31）更新内容：\n1. 修复 0.30.0 真机启动失败：0.30.0 新增的标题栏、分区标题、居中容器、菜单行与玻璃分组在构造阶段提前触发了 UiUi 的共享所有权检查，导致根界面初始化异常；现已全部改为两段式初始化，媒体库、发现、订阅与设置页组件可正常创建。\n2. 启动失败提示不再一律显示“Vulkan 设备不可用”：原生层会回传具体原因（根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败），并同步写入运行日志，便于后续定位。\n3. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；当前环境无真机，0.31.0 已完成构建与静态检查，真机启动与页面显示待覆盖安装确认。"
+  "version": "0.32.0",
+  "build": 32,
+  "source_hash": "141fc80f93b8b3d50d044e8a4e451740b9e2c1c1a283ccb155bf0a2dad6cd35b",
+  "apk_sha256": "22d062c38964e5a3c97ad99b1a8d14d9f12b986577e0ae0e9ef213fc2421c5fa",
+  "apk_url": "https://my.feishu.cn/file/QKQ9bLFxSoKl83xHGHxcse4w6Hh",
+  "source_zip_url": "https://my.feishu.cn/file/Fy29bbKnRorticxe4oocoQlH6cf",
+  "report_url": "https://my.feishu.cn/file/W7UcbJKdxocEkdxhWQLcVrYi6wd",
+  "release_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.32.0",
+  "published_at": "2026-12-24T14:49:53Z",
+  "updated_at": "2026-12-24T14:49:53Z",
+  "notes": "MOM Android 0.32.0（build 32）更新内容：\n1. 修复 0.31.0 真机启动仍闪退的高风险点：移除 0.31.0 新增的 IPR GradientLayer 径向渐变（其水平轴为 0 会触发除零并产生异常着色器坐标），动态背景改为在 CPU 上按原配色栅格化生成图片，复用 0.29.0 已验证的普通图片渲染路径。\n2. 新增原生启动阶段记录：启动链路的每个关键节点都会写入 trace，发生原生崩溃时自动内嵌到崩溃记录中，便于精确定位最后停在哪一步。\n3. 让崩溃记录找得到、发得出：日志同步镜像到手机文件管理器可见的 Download/MOM 目录并改为扁平文件、逐行即时写入；桌面新增独立的“MOM 诊断”入口，即使主程序闪退也能打开，一键分享或复制全部日志。\n4. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；0.32.0 已完成 Release 构建、静态检查与宿主机全页面构造回归，真机启动与页面显示待覆盖安装确认。"
 }
