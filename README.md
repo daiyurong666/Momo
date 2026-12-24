@@ -2,20 +2,21 @@
 
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.10.16（内部构建号 124）
-- 安装包：[MOM-0.10.16.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.16/MOM-0.10.16.ipa)
-- 飞书安装包：[MOM-0.10.16.ipa](https://my.feishu.cn/file/PUZFbBGmGoyIDVxdo1Xc0BVm6qc)
-- 实测报告：[MOM-0.10.16-实测报告.md](https://my.feishu.cn/file/IQdsbFz5zobujixPCwycTzgU6Jh)
-- 源码包：[MOM 0.10.16 源码.zip](https://my.feishu.cn/file/Me0kb91BWoinC7xNSpYcV00p6Eg)
-- 实测 JSON：[MOM-0.10.16-实测报告.json](https://my.feishu.cn/file/ZwvNbm6wTox6sDxAVZtcGznM662)
-- qu.ax 镜像：[MOM-0.10.16.ipa.zip](https://qu.ax/x/t8G7W.zip)（Referer：https://qu.ax/t8G7W）
-- Release：[v0.10.16](https://github.com/daiyurong666/Momo/releases/tag/v0.10.16)
-- IPA SHA-256：`f4c3fe6ed19d1728f7ee4de43c491e0a21c649433a983cd3ba121a685e890083`
-- 源码指纹：`10cdbf14165ac8efc8c2d7019228c28894d3d4a84fcb693f919ad85b401a6467`
+- 当前版本：0.10.17（内部构建号 125）
+- 安装包：[MOM-0.10.17.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.17/MOM-0.10.17.ipa)
+- 飞书安装包：[MOM-0.10.17.ipa](https://my.feishu.cn/file/LEylb5YecohZafxwQEkcrd1w6bf)
+- 实测报告：[MOM-0.10.17-实测报告.md](https://my.feishu.cn/file/EtdcbhrUPo4FRexU2cIc2vn069c)
+- 源码包：[MOM 0.10.17 源码.zip](https://my.feishu.cn/file/EquNbkQOOot4CsxtXp7cPxPN6Mb)
+- 实测 JSON：[MOM-0.10.17-实测报告.json](https://my.feishu.cn/file/UxVqbnLUxoDmqxxtMVmcvhGU6Fd)
+- qu.ax 镜像：[MOM-0.10.17.ipa.zip](https://qu.ax/x/oDqh1.zip)（Referer：https://qu.ax/oDqh1）
+- Release：[v0.10.17](https://github.com/daiyurong666/Momo/releases/tag/v0.10.17)
+- IPA SHA-256：`ac9aa64e25a6cb07980f78773ebd5757681242508ff4c1f0efba13775f0b32de`
+- 源码指纹：`24c3ddec6b6eea45d2c2436291f3be68000d891f07e9084ff55c96ac117dad36`
 
-MOM 0.10.16 更新内容：
-1. WMPlayer 播放器全部按钮升级为 iOS 26 原生玻璃按钮样式：圆形与胶囊控件分别使用系统原生玻璃边框，浅色、深色模式下均呈现真正的液态玻璃质感与原生按压反馈，并随系统深浅模式自动适配图标颜色。
-2. 播放器统一覆盖返回、选集、画面尺寸、视频信息、画中画、AirPlay、播放/暂停、静音、字幕、全屏与恢复缩放按钮；AirPlay 改为原生玻璃底座承接系统选择器，移除按钮外层自定义玻璃包裹。
-3. 快闪暂停时页面中央的播放指示器同步改为原生玻璃按钮样式，保持居中醒目且不遮挡手势操作；旧系统与“降低透明度”环境自动回退到清晰可读的材质底色。
+MOM 0.10.17 更新内容：
+1. 媒体库「立即开抽」上方三张封面卡改用 SwiftUI 原生弹簧动画，三张卡各自异步上下浮动：每张卡独立随机目标位移（±5～11pt）、随机响应时长与阻尼，回弹节奏完全独立，不再共用固定正弦时间线；开启减弱动态或页面不可见时立即归零。
+2. 三张卡片各自独立随机更换卡面：三个槽位分别按 4.2～8.0 秒随机间隔挑选下一张卡（优先避开另外两张当前展示的卡），各自随机左右方向 3D 翻转并以原生弹簧回弹，媒体库与 JAV 两种翻牌来源同样生效。
+3. WMPlayer 页面按钮改用 iOS 26 原生 UIKit 液态玻璃按钮（UIButton.Configuration.glass()），圆形按钮、恢复缩放胶囊、画面尺寸菜单与 AirPlay 玻璃底座全部按按钮真实 34pt 尺寸由系统绘制玻璃透镜、高光与按压回弹；浅色/深色模式统一为原生液态玻璃，不再依赖 SwiftUI ButtonStyle 的尺寸推断。
+4. 按钮图标随深浅模式自适应：使用动态 UIColor.label，浅色模式原生黑、深色模式原生白，并同步 App 内深浅主题；快闪暂停页面中央 72pt 播放指示器同步换用 UIKit 原生玻璃圆片。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
