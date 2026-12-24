@@ -2,22 +2,21 @@
 
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.10.12（内部构建号 120）
-- 安装包：[MOM-0.10.12.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.12/MOM-0.10.12.ipa)
-- 飞书安装包：[MOM-0.10.12.ipa](https://my.feishu.cn/file/DDRabhmc6oe82GxIp2BcMlSu6Ue)
-- 实测报告：[MOM-0.10.12-实测报告.md](https://my.feishu.cn/file/MdblbZ5Vooh806xN0Qsc0sMx6Cc)
-- 源码包：[MOM 0.10.12 源码.zip](https://my.feishu.cn/file/L3k0bbN0SoE2sZxF4BkcNhiY6Ch)
-- 实测 JSON：[MOM-0.10.12-实测报告.json](https://my.feishu.cn/file/S6UYbdAjAonMWKxwjMvch4456se)
-- qu.ax 镜像：[MOM-0.10.12.ipa.zip](https://qu.ax/x/4HEzK.zip)（Referer：https://qu.ax/4HEzK）
-- Release：[v0.10.12](https://github.com/daiyurong666/Momo/releases/tag/v0.10.12)
-- IPA SHA-256：`c7cd4cf5beaf10dd7d00712b149ea89d72eb58318b134b8c72f4722a1fd3d8a4`
-- 源码指纹：`def87b431d9ba70ffd4fa1c115960fa8bcfebaecea91c43505f7cf317e464ef9`
+- 当前版本：0.10.14（内部构建号 122）
+- 安装包：[MOM-0.10.14.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.14/MOM-0.10.14.ipa)
+- 飞书安装包：[MOM-0.10.14.ipa](https://my.feishu.cn/file/F8xEbCJpQoa0vJxxunPc5ign6kh)
+- 实测报告：[MOM-0.10.14-实测报告.md](https://my.feishu.cn/file/BJxobHK3uo1ydrxwA7Xc8t2R6me)
+- 源码包：[MOM 0.10.14 源码.zip](https://my.feishu.cn/file/CDWZb35YYoHbrXxfmLSch5ku6Bf)
+- 实测 JSON：[MOM-0.10.14-实测报告.json](https://my.feishu.cn/file/KUaKbVqyMoUjzzxmDV8cSzE366c)
+- qu.ax 镜像：[MOM-0.10.14.ipa.zip](https://qu.ax/x/80aBj.zip)（Referer：https://qu.ax/80aBj）
+- Release：[v0.10.14](https://github.com/daiyurong666/Momo/releases/tag/v0.10.14)
+- IPA SHA-256：`191ae0105574bcc9a9f76d97c35ac9714f5002b72ec2e2dd52f07b5f44ba2396`
+- 源码指纹：`81c00824922f263852e28573f03a62eb523f770571d2f9662fb0ca33f51bc0b8`
 
-MOM 0.10.12 更新内容：
-1. 抽奖结果庆祝动效修复：飘带、彩带、烟花与星星直接叠加在最大化封面上方展示，不再被封面遮挡，且不遮挡关闭按钮、标题与操作按钮；开启“减弱动态效果”时保留一帧静态庆祝画面。
-2. WMPlayer 自动横竖屏与稳定续播：按视频轨真实宽高自动切换横屏或竖屏，切集、切源后重新判定；点击或拖动进度条、快进后稳定自动继续播放。
-3. 媒体库首页三张翻牌卡恢复各自轮换动效：移除会吞掉动画事务的全局时间线，改用原生弹簧浮动与翻牌过渡，卡片不足时保持循环轮换，减弱动态效果下使用柔和淡入。
-4. 动态背景升级：冷启动随机红色或绿色主色调，并自动搭配高对比副色；重做流场动效，双色块自然交融与分离。
-5. 快闪暂停时中央播放图标改为原生液态玻璃样式，浅色与深色模式下均保持清晰可读。
+MOM 0.10.14 更新内容：
+1. 媒体库首页三张翻牌卡按 0.6.0 原实现恢复各自轮换：恢复 30fps 时间线、±4pt 正弦浮动与中间卡锚定翻牌过渡，三张卡按各自节奏交替翻转。
+2. 动态背景重做为 4×4 网格流动：冷启动红/绿主色与高对比副色在画布上持续游走、交融与分离，约 7 秒完成一轮明显起伏；转场、后台与重任务时自动暂停，减弱动态效果时保持静态。
+3. 全局彩色功能图标升级荧光填充：深色模式用更亮的荧光色、浅色模式用同色系深一档，叠加顶部灯管高光、内沿亮边与同色外发光；亮色底配纯黑前景、深色底配纯白前景，深浅模式均保持高对比可读。
+4. 既有订阅源详情比例封面、深浅模式图标文字修复与液态玻璃一致性能力全部保留，源码质量、构建质量与行为门禁复验通过。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
