@@ -1,0 +1,14 @@
+{
+  "tag": "android-v0.34.0",
+  "title": "MOM Android 0.34.0",
+  "version": "0.34.0",
+  "build": 34,
+  "apk_url": "https://my.feishu.cn/file/B1gObSIKpop29nxZYtrcRW8G6tI",
+  "source_zip_url": "https://my.feishu.cn/file/Xeusbo8QQoFaNwxnfxMc1pRT6WB",
+  "report_url": "https://my.feishu.cn/file/KNzGbC91eoa5mMx2jHEcUNNF6rO",
+  "apk_sha256": "0b2c95342a0d40025c61f723a305a8a8a4572ea859bba3bf2e2d72620ec31f91",
+  "source_zip_sha256": "6924e7276ffa25eb17119e8a712800578b2187829111bb15df11a44b458d3f4b",
+  "published_at": "2026-12-24T16:42:00Z",
+  "updated_at": "2026-12-24T16:42:00Z",
+  "notes": "MOM Android 0.34.0（build 34）更新内容：\n1. 底栏改为“媒体库 / 快闪 / 发现 / 订阅 / 设置”五栏，取消底栏搜索入口，订阅独立成页。\n2. 发现页收敛为 5 个模块卡片，订阅页重排 Hub 与 BOX 列表，点击卡片即可进入对应源。\n3. 媒体库移除固定扫描暂存区与统计行，扫描暂存仅在有待入库内容时显示。\n4. 全工程圆角升级为连续圆角，并限制 Pad 内容宽度居中显示，改善大屏与横屏布局。\n5. 修复 HLS 回环网关将密钥与分片误判为播放清单的问题，新增 JAV 广告分片过滤与专用租约。\n6. 黄果封面解密、黄果/JAV/LTX/买瓜/ONE 播放链路统一接入回环网关，提升取流稳定性。"
+}
