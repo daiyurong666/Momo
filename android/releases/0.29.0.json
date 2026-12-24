@@ -1,0 +1,14 @@
+{
+  "tag": "android-v0.29.0",
+  "title": "MOM Android 0.29.0",
+  "version": "0.29.0",
+  "build": 29,
+  "apk_url": "https://my.feishu.cn/file/A0nqbIsnGolG1explgCclhtC6Db",
+  "source_zip_url": "https://my.feishu.cn/file/O0p7ba0wgou13txvRQgcIWUU68c",
+  "report_url": "https://my.feishu.cn/file/CoRwbTkLWotkupxYlc6chvGy6se",
+  "apk_sha256": "04a2e7a31def553b2507c7766fefd714c1f40db37ea6bcc8ba7b74f13b749f70",
+  "source_zip_sha256": "ab180cbdf837d9aefcf02fe79733464549b0337663d0985623752b0f753c6892",
+  "published_at": "2026-12-24T11:34:34Z",
+  "updated_at": "2026-12-24T11:34:34Z",
+  "notes": "MOM Android 0.29.0（build 29）更新内容：\n1. 对齐 MOM 0.10.17 底栏与订阅体系：底栏调整为媒体库、快闪、ONE、订阅、设置五项，发现页专注模块入口；订阅页拆分 Hub JSON 与 BOX WeBox 两个独立分区，支持导入、打开、详情、分享与删除确认。\n2. 新增 MOMBox 独立订阅模块：内置 QuickJS 运行时与 WeBox 官方脚本，支持目录浏览、筛选、分页、详情选集与播放入口，支持合集 JSON、单项 JS 与 WBXJS1 加密脚本，数据独立存放在 MOMBox 目录。\n3. 播放器与快闪增强：新增适应、铺满、拉伸画面比例切换并按真实视频宽高计算画面区域；快闪识图优先按当前播放位置比例截帧，下载统一写入 Documents/Downloads，支持分享与保存相册。\n4. 设置与媒体库补齐：设置页新增本地文件夹浏览、缓存管理、检查更新与默认/深色/浅色图标切换；媒体库继续播放卡片改为读取真实播放进度并可直接打开续播。\n5. Hub 站点验证与缓存治理：Hub 详情与来源页新增站点验证入口，帖子频道不再跳过，Cloudflare 403 提示引导验证；新增版本化缓存命名空间并清理旧缓存。\n6. 验证与边界：已完成 Release/Debug 构建、宿主机单测、8 项静态检查与 64 项 Peach 网关测试，保持单一 arm64-v8a；当前环境无 adb 设备与模拟器能力，真机启动、图标切换、BOX 播放与站点验证交互尚未真机验收。"
+}
