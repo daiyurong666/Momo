@@ -2,30 +2,22 @@
 
 MOM iOS 客户端公开更新仓库。
 
-- 当前版本：0.10.11（内部构建号 119）
-- 安装包：[MOM-0.10.11.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.11/MOM-0.10.11.ipa)
-- 飞书安装包：[MOM-0.10.11.ipa](https://my.feishu.cn/file/P1KUbL55voWN5IxxB7WcX8Hd6ad)
-- 实测报告：[MOM-0.10.11-实测报告.md](https://my.feishu.cn/file/W7Tbb6GMVoTCOYxkCzrcihkD6Bb)
-- 源码包：[MOM 0.10.11 源码.zip](https://my.feishu.cn/file/FHTSbwn2Ao8ddwxtdCcc1SSy6Qf)
-- 实测 JSON：[MOM-0.10.11-实测报告.json](https://my.feishu.cn/file/UebObjXhWoq9n4xs8jKcrw9g6Bf)
-- qu.ax 镜像：[MOM-0.10.11.ipa.zip](https://qu.ax/x/LrNND.zip)（Referer：https://qu.ax/LrNND）
-- Release：[v0.10.11](https://github.com/daiyurong666/Momo/releases/tag/v0.10.11)
-- IPA SHA-256：`79b6989bc666bbbff7af9a69a6548a0e914b9a24222832bb0db1c66ae149be57`
-- 源码指纹：`bd3cfa77dcdcd881be29ab5a70a67a79330b16266160b2a89377fad1ba69c7cc`
+- 当前版本：0.10.12（内部构建号 120）
+- 安装包：[MOM-0.10.12.ipa](https://github.com/daiyurong666/Momo/releases/download/v0.10.12/MOM-0.10.12.ipa)
+- 飞书安装包：[MOM-0.10.12.ipa](https://my.feishu.cn/file/DDRabhmc6oe82GxIp2BcMlSu6Ue)
+- 实测报告：[MOM-0.10.12-实测报告.md](https://my.feishu.cn/file/MdblbZ5Vooh806xN0Qsc0sMx6Cc)
+- 源码包：[MOM 0.10.12 源码.zip](https://my.feishu.cn/file/L3k0bbN0SoE2sZxF4BkcNhiY6Ch)
+- 实测 JSON：[MOM-0.10.12-实测报告.json](https://my.feishu.cn/file/S6UYbdAjAonMWKxwjMvch4456se)
+- qu.ax 镜像：[MOM-0.10.12.ipa.zip](https://qu.ax/x/4HEzK.zip)（Referer：https://qu.ax/4HEzK）
+- Release：[v0.10.12](https://github.com/daiyurong666/Momo/releases/tag/v0.10.12)
+- IPA SHA-256：`c7cd4cf5beaf10dd7d00712b149ea89d72eb58318b134b8c72f4722a1fd3d8a4`
+- 源码指纹：`def87b431d9ba70ffd4fa1c115960fa8bcfebaecea91c43505f7cf317e464ef9`
 
-MOM 0.10.11 更新内容：
-1. 隐私模式全面升级：锁图标改为原生液态玻璃样式，隐私模糊覆盖订阅、JAV、黄果、LTX、One、买瓜与媒体库等详情页背景。
-2. 深浅模式可读性优化：主操作与播放按钮统一为深强调玻璃底配纯白图标文字，修复深色模式下按钮图标与文字发黑的问题。
-3. WMPlayer 浅色模式补齐液态玻璃效果，按钮、进度条与面板层次更清晰，深色模式保持白色前景。
-4. 订阅源详情页升级：封面按原图横竖比例展示，标签最多两行不再横滑，选集默认 4 列 5 行并支持加载更多。
-5. 订阅源广场支持右滑展示分享与导入按钮，修复导入按钮在浅色模式下变白块的问题。
-6. 动态背景改为冷启动随机高对比双色，双色块快速无规则交融与分离。
-7. 文件源右上角加号改为原生菜单，可快速选择 115 网盘、PikPak 或本地媒体。
-8. 快闪页面移除右下角观看与喜欢统计，横屏恢复竖屏按钮与静音按钮对齐同高。
-9. One 账号页优化：接口与远程配置页改用原生推入并扩大账号面板高度，修复点击偶发无响应与转场卡顿。
-10. 51 吃瓜分类与刷新按钮整体居中，分类按钮恢复系统默认图标与文字颜色。
-11. JAV 页面移除全部“计算规则”入口，界面更简洁。
-12. 快闪、买瓜图片与 One 下载文件名改为原文件标题，继续由 GoSpeed 下载到本地 Downloads 文件夹。
-13. 抽奖结果页封面最大化展示且不遮挡文字按钮，开奖结束新增飘带、彩带、烟花与星星庆祝动效。
+MOM 0.10.12 更新内容：
+1. 抽奖结果庆祝动效修复：飘带、彩带、烟花与星星直接叠加在最大化封面上方展示，不再被封面遮挡，且不遮挡关闭按钮、标题与操作按钮；开启“减弱动态效果”时保留一帧静态庆祝画面。
+2. WMPlayer 自动横竖屏与稳定续播：按视频轨真实宽高自动切换横屏或竖屏，切集、切源后重新判定；点击或拖动进度条、快进后稳定自动继续播放。
+3. 媒体库首页三张翻牌卡恢复各自轮换动效：移除会吞掉动画事务的全局时间线，改用原生弹簧浮动与翻牌过渡，卡片不足时保持循环轮换，减弱动态效果下使用柔和淡入。
+4. 动态背景升级：冷启动随机红色或绿色主色调，并自动搭配高对比副色；重做流场动效，双色块自然交融与分离。
+5. 快闪暂停时中央播放图标改为原生液态玻璃样式，浅色与深色模式下均保持清晰可读。
 
 App 内“检查更新”读取仓库根的 `MOMUpdate.json`；同版本号时按 `build` → `source_hash` 判定内容更新。
