@@ -1,0 +1,14 @@
+{
+  "tag": "android-v0.27.0",
+  "title": "MOM Android 0.27.0",
+  "version": "0.27.0",
+  "build": 27,
+  "apk_url": "https://my.feishu.cn/file/ZfKSbEmAPoi3I2xEP0gc373c6uh",
+  "source_zip_url": "https://my.feishu.cn/file/SiYDbtrqHoIP02xG6sdcLhHo6oh",
+  "report_url": "https://my.feishu.cn/file/XUERbiC5WoTCzyxUr7ZcpxqV6Vh",
+  "apk_sha256": "7be9dfecb58d3e855cca8b0f8572d4b5bfc29b6609849a78213e33e868b114d4",
+  "source_zip_sha256": "7fcade5dff2b37413ea18ad0cccd7528ad175c26c63d90193c2249bb755da458",
+  "published_at": "2026-12-24T09:50:00Z",
+  "updated_at": "2026-12-24T09:50:00Z",
+  "notes": "MOM Android 0.27.0（build 27）更新内容：\n1. 安装包恢复单一 arm64-v8a，Release 体积由双 ABI 的 35 MB 回落到约 17.3 MB，并同步收紧静态检查为单 ABI 断言。\n2. 冷启动闪退加固：过门 WebView 相关类改为按需加载，冷启动不再触碰 WebView；原生层全部 JNI 入口增加异常兜底，图形表面或渲染会话失败时改为弹出可读诊断说明。\n3. 新增本地崩溃诊断：Java 未捕获异常与 native 致命信号会写入应用私有目录，并在下次启动时弹出异常摘要，便于真机定位。\n4. 保留隐藏系统 WebView 自动过门（Hentai-Park 风格 Turnstile 点击）、12 小时 Cookie + UA 凭据库、清除联动、过门能力中心与 LTX 自动过门状态。\n5. 静态检查 8/8、host 单测、Peach 网关 64 项、过门 JS 单测及 Release/Debug 构建全部通过；当前构建环境无 adb/模拟器/binder，真机启动与交互验收未执行，请安装后确认。"
+}
