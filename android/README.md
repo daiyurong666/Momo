@@ -2,30 +2,31 @@
 
 本目录为 MOM Android 版独立更新通道，**不修改仓库根目录 iOS 使用的 `MOMUpdate.json` / `ReleasePlan.json`**，避免破坏 iOS 更新链路。
 
-- 最新版本：0.31.0（build 31）
+- 最新版本：0.32.0（build 32）
 - 更新清单：android/MOMUpdate.json
-- Release：[android-v0.31.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.31.0)
-- APK：https://my.feishu.cn/file/DwWnbgBhjodPXtxXFm9cwpTC6nf
-- 源码 ZIP：https://my.feishu.cn/file/Xa2qb9DsHoxYh0xqNpmcKWQF6ab
-- 验收报告：https://my.feishu.cn/file/UTdlbQ7iFoBKZVxCALzc9cNV6ke
-- APK SHA-256：`bf9033e59cb509b29d657f5e09b1db55d957de79f6f77b01e7b61888e4097692`
-- 源码 ZIP SHA-256：`34861be8f8e30dff083ba34c64b1edaa3086e8f936b26ad6fdad5af640b3d15a`
+- Release：[android-v0.32.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.32.0)
+- APK：https://my.feishu.cn/file/QKQ9bLFxSoKl83xHGHxcse4w6Hh
+- 源码 ZIP：https://my.feishu.cn/file/Fy29bbKnRorticxe4oocoQlH6cf
+- 验收报告：https://my.feishu.cn/file/W7UcbJKdxocEkdxhWQLcVrYi6wd
+- APK SHA-256：`22d062c38964e5a3c97ad99b1a8d14d9f12b986577e0ae0e9ef213fc2421c5fa`
+- 源码 ZIP SHA-256：`141fc80f93b8b3d50d044e8a4e451740b9e2c1c1a283ccb155bf0a2dad6cd35b`
 
 ## 更新内容
 
-MOM Android 0.31.0（build 31）更新内容：
-1. 修复 0.30.0 真机启动失败：0.30.0 新增的标题栏、分区标题、居中容器、菜单行与玻璃分组在构造阶段提前触发了 UiUi 的共享所有权检查，导致根界面初始化异常；现已全部改为两段式初始化，媒体库、发现、订阅与设置页组件可正常创建。
-2. 启动失败提示不再一律显示“Vulkan 设备不可用”：原生层会回传具体原因（根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败），并同步写入运行日志，便于后续定位。
-3. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；当前环境无真机，0.31.0 已完成构建与静态检查，真机启动与页面显示待覆盖安装确认。
+MOM Android 0.32.0（build 32）更新内容：
+1. 修复 0.31.0 真机启动仍闪退的高风险点：移除 0.31.0 新增的 IPR GradientLayer 径向渐变（其水平轴为 0 会触发除零并产生异常着色器坐标），动态背景改为在 CPU 上按原配色栅格化生成图片，复用 0.29.0 已验证的普通图片渲染路径。
+2. 新增原生启动阶段记录：启动链路的每个关键节点都会写入 trace，发生原生崩溃时自动内嵌到崩溃记录中，便于精确定位最后停在哪一步。
+3. 让崩溃记录找得到、发得出：日志同步镜像到手机文件管理器可见的 Download/MOM 目录并改为扁平文件、逐行即时写入；桌面新增独立的“MOM 诊断”入口，即使主程序闪退也能打开，一键分享或复制全部日志。
+4. 本次为修复版发布，保留 0.30.0 的界面重排与全部功能；0.32.0 已完成 Release 构建、静态检查与宿主机全页面构造回归，真机启动与页面显示待覆盖安装确认。
 
-## 0.31.0 修复说明
+## 0.32.0 修复说明
 
-- 0.29.0 可正常运行，说明设备 Vulkan 驱动与 UiUi Android 宿主可用。
-- 0.30.0 的启动失败弹窗是误导性文案：实际根因是 0.30.0 新增的 `MomTitleBarView`、`MomSectionHeaderView`、`MomCenteredHostView`、`MomMenuRowView`、`MomGlassGroupView` 在构造函数中直接调用 `addSubview` / `setBackgroundColor`，而对象尚未由 `shared_ptr` 接管，UiUi 内部 `shared_from_this()` 抛出 `std::bad_weak_ptr`，最终被 `nativeCreateSession` 外层 catch 转成返回 0。
-- 0.31.0 将所有构建/背景/子视图挂载迁移到 `initialize()`，由 `create()` 在共享所有权建立后调用；同时新增“构造函数禁止裸调 addSubview / addAction / setBackgroundColor”的静态守卫。
-- 启动失败弹窗改为显示真实原生错误；若仍失败，可直接查看弹窗中的“根界面初始化失败 / 原生初始化异常 / 图形宿主创建失败”原因。
+- 0.31.0 修掉了 0.30.0 原型构造期 `std::bad_weak_ptr` 并让启动弹窗显示真实原因，但真机仍闪退；当前怀疑点是 0.31.0 中唯一新增的 IPR 渲染原语 `ipr::GradientLayer`：`blueGlow_` 径向渐变 `start.x == end.x`，`nearX / axisX` 除零生成 inf/NaN，进入 shader 的 `textureLod` 坐标后可能触发 Android 17 GPU 驱动异常。
+- 0.32.0 已将动态背景改为 CPU 像素栅格化的 `MomBackgroundImageSource`（保留原配色与两处光晕），通过 0.29.0 已验证的 `uiui::ImageView` 普通图片路径显示；静态检查禁止 `native/momui/src` 再使用 `ipr::GradientLayer`。
+- 原生启动链路每阶段写入 `last_native_crash.txt.trace`，SIGSEGV 崩溃处理会把它内嵌进 `last_native_crash.txt`；Java 归档时也会合并上一轮 trace。
+- 日志公开镜像改为 `Download/MOM/` 扁平文件（`MOM-runtime.log`、`java-*.txt`、`native-*.txt`、`MOM-日志位置说明.txt`），每追加一行立即刷新；新增独立「MOM 诊断」启动入口（纯 Canvas 绘制、不加载原生库），可查看并分享/复制私有目录中的全部日志。
 
 ## 验证边界
 
-- 已执行：Linux 宿主机 UiUi + momui 复现工程定位 `bad_weak_ptr` 并回归 6 个新增组件 `create()`；静态检查 8/8；Release 构建、单 `arm64-v8a`、16 KB ELF 对齐、zipalign 与 apksigner 校验。
-- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`、宿主无 Android Binder，0.31.0 真机启动、页面显示与交互未真机验收。
+- 已执行：Linux 宿主机基于 UiUi + IPR + momcore + momui 的页面回归（shell/library/flash/discover/subs/settings 全页面 `view()` + `viewWillAppear(false)` + `layoutIfNeeded()`，结果 `ALL PAGES OK`）；静态检查 8/8（含禁用 GradientLayer 与诊断入口守卫）；Release 构建、单 `arm64-v8a`、16 KB ELF 对齐、zipalign 与 apksigner 校验；APK Manifest 版本/启动入口核验。
+- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`，0.32.0 真机启动、页面显示、诊断入口与日志分享未真机验收；0.31.0 真机闪退根因尚未被真机日志最终证实。
