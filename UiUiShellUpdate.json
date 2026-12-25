@@ -4,11 +4,11 @@
   "package": "com.hzs.mo",
   "version": "0.4.3",
   "build": 7,
-  "source_hash": "1fe92f517f88af368f031c9ca9f351aa5f186edb6f09b255ace95a3cdb0bcfc1",
-  "apk_sha256": "61e449fb5a5048e5c8a8ec3899368703ff18771c165c56eb9991214079d3a8c8",
+  "source_hash": "7d9b57211c63e3bfb67a7f15720eaa40c13aadb415f8d82baf086005cdd63504",
+  "apk_sha256": "d1676610e0d19c565acb962b580c90cde39679bedc67e7e1b70d9e6f6eabb8a6",
   "apk_url": "https://my.feishu.cn/file/PRmSbjkV3o9FExxlSRkco3vK6df",
   "source_zip_url": "https://my.feishu.cn/file/LQmibUvHMoLKRLxOSEkc0hLT6dc",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-25T16:10:39Z",
-  "notes": "MOM 0.4.3（build 7）更新内容：\n1. 底栏全面接入 UiUi 官方 TabBar：恢复原生液态玻璃面板、LiquidLens 选中透镜、接触按压形变与按住滑动切换交互。\n2. 点按与切换更顺畅：完整底栏与最小化药丸统一由官方 TabBar 承载，选中态由状态层下发并保持双向同步。\n3. 底栏图标与文字重绘：按官方组件规范生成 94×54 模板，图标居中、标题选中加粗，显示更清晰。\n4. 既有修复继续生效：设置页分段控件材质冲突已消除，首次启动仍由系统处理联网与文件访问权限，日志与崩溃记录继续保存到内部存储 mom 文件夹。"
+  "updated_at": "2026-12-25T17:05:00Z",
+  "notes": "MOM 0.4.3（build 7）更新内容：\n1. 快闪页全面对齐 MOM 0.12.1：新增识图半屏液态玻璃面板，支持本机画面与匹配画面对比、识别候选切换。\n2. 新增识图搜索：同步检索 JAV 全站索引与 LTX 目录，支持分页加载、关键词重搜和结果详情预览。\n3. 体验优化：开启隐私模式后自动模糊视频画面，新增多播放器预热、触觉反馈与 60 秒自动刷新，横屏时自动隐藏底栏。\n4. 存储与权限更规范：日志、崩溃记录与下载统一保存到内部存储 mom 文件夹，首次启动由系统完成联网与文件访问授权。"
 }
