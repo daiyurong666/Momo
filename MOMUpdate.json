@@ -4,7 +4,7 @@
   "source_hash": "b46f29500cbb8131c502f34dec33347eb016cdcc767e3675b69c76703f223ea0",
   "ipa_sha256": "92881c8a38e0175a838bb74afa7ff20239794fd51547a86ee1673123af5a68c5",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.1/MOM-0.12.1.ipa",
-  "published_at": "2026-12-25T08:12:26Z",
-  "updated_at": "2026-12-25T08:12:26Z",
+  "published_at": "2026-12-25T08:13:06Z",
+  "updated_at": "2026-12-25T08:13:06Z",
   "notes": "MOM 0.12.1 更新内容：\n1. 新增 iPad 原生大屏导航：同一安装包同时支持 iPhone 与 iPad，iPad 自动启用侧边栏；iPadOS 18 及以上使用系统可折叠侧边栏，iPadOS 15–17 使用固定侧栏。\n2. 优化 iPad 大屏内容布局：大窗口下媒体库、发现、订阅等页面内容限宽提升至 1040，横竖屏与分屏宽度自适应；iPhone 仍保持原有底栏与布局路径不变。\n3. 补齐 iPad 构建门禁：新增安装形态、设备分流、壳层回退与宽屏隔离检查，并接入每次发布构建。"
 }
