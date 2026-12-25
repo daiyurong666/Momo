@@ -2,37 +2,32 @@
 
 本目录为 MOM Android 版独立更新通道，**不修改仓库根目录 iOS 使用的 `MOMUpdate.json` / `ReleasePlan.json`**，避免破坏 iOS 更新链路。
 
-- 最新版本：0.34.0（build 34）
+- 最新版本：0.35.0（build 35）
 - 更新清单：android/MOMUpdate.json
-- Release：[android-v0.34.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.34.0)
-- APK：https://my.feishu.cn/file/B1gObSIKpop29nxZYtrcRW8G6tI
-- 源码 ZIP：https://my.feishu.cn/file/Xeusbo8QQoFaNwxnfxMc1pRT6WB
-- 验收报告：https://my.feishu.cn/file/KNzGbC91eoa5mMx2jHEcUNNF6rO
-- APK SHA-256：`0b2c95342a0d40025c61f723a305a8a8a4572ea859bba3bf2e2d72620ec31f91`
-- 源码 ZIP SHA-256：`6924e7276ffa25eb17119e8a712800578b2187829111bb15df11a44b458d3f4b`
+- Release：[android-v0.35.0](https://github.com/daiyurong666/Momo/releases/tag/android-v0.35.0)
+- APK：https://my.feishu.cn/file/PTJKbeHs1oTvekxZfm8cpLRf6vb
+- 源码 ZIP：https://my.feishu.cn/file/Dam0beAflonhNkxCqtdcsZQz6ag
+- 验收报告：https://my.feishu.cn/file/HAkxbxsBsoHhVlxIbu6c9fbN6ye
+- APK SHA-256：`9191a0a45120ea96e2747c318790d11be91fd5b6e0901675159641735cdf56d3`
+- 源码 ZIP SHA-256：`d2c112f242c6e53fc7857b4c21e377b90c5e08870b20d55f69fc05720bcc55e8`
 
 ## 更新内容
 
-MOM Android 0.34.0（build 34）更新内容：
-1. 底栏改为“媒体库 / 快闪 / 发现 / 订阅 / 设置”五栏，取消底栏搜索入口，订阅独立成页。
-2. 发现页收敛为 5 个模块卡片，订阅页重排 Hub 与 BOX 列表，点击卡片即可进入对应源。
-3. 媒体库移除固定扫描暂存区与统计行，扫描暂存仅在有待入库内容时显示。
-4. 全工程圆角升级为连续圆角，并限制 Pad 内容宽度居中显示，改善大屏与横屏布局。
-5. 修复 HLS 回环网关将密钥与分片误判为播放清单的问题，新增 JAV 广告分片过滤与专用租约。
-6. 黄果封面解密、黄果/JAV/LTX/买瓜/ONE 播放链路统一接入回环网关，提升取流稳定性。
+MOM Android 0.35.0（build 35）更新内容：
+1. 媒体库按 iOS 0.11.5 补齐“已入库 · 待刮削”横向封面卡片、随机两列封面网格与 Hero 动态高度，并支持加载本地海报。
+2. ONE 点播详情移植 3 轮 × 3 路并发取流重试，优先获取完整正片，提升点播条目可播率。
+3. 抽样探针改为与 App 一致的影视/点播整月抽样口径，并完善 JAV 多线路遍历与失败归类。
 
-## 0.34.0 整改说明
+## 0.35.0 整改说明
 
-- 底栏与导航：`TabKind` 改为 `Library / Flash / One / Subscriptions / Settings`，第 4 项替换为已有订阅页控制器；新增底栏订阅图标。
-- 发现与订阅：发现页去掉“订阅 / 模块”胶囊与内嵌订阅面板，仅保留 ONE、黄果、JAV、LTX、买瓜五张卡片；订阅页重排“订阅广场 / 导入订阅”和 Hub/BOX 列表，Hub 卡片图标槽 44、BOX 48、卡片高 96。
-- 媒体库：移除固定扫描暂存区、媒体库统计行与媒体库管理按钮；扫描暂存仅在 `inbox > 0` 时显示。
-- 连续圆角与 Pad：所有圆角设置补齐 `ipr::CornerCurve::Continuous`；页面内容宽度限制 `min(width - 40, 700)` 并居中。
-- 回环网关：修复 `MomHubHlsProxy.isPlaylist` 误判 `/hls/` 下 key 与 ts 的问题；新增 `MomJavPlaylistFilter` 与 `leaseJavHls` 专用租约及回退。
-- 播放与封面：黄果列表/详情封面接入解密转换与 cover headers，黄果、JAV、LTX PikPak、买瓜 MP4/HLS 播放接入回环租约；ONE 沿用既有 `leaseHlsAny` 链路。
+- 媒体库：新增「已入库 · 待刮削」横向 116×162 封面卡片、随机 2 列封面网格（间距 12，宽高比 0.724）、按屏高计算的 Hero 高度 `min(max(h*0.74,520),620)`；本地海报文件加载与自动高度栈视图接入。
+- ONE：`loadDetail` 新增整条文章重载，`modelId == 6` 按 iOS 0.11.5 `detailWithLegacyFullVideo` 实现 3 轮 × 3 路并发详情请求，命中完整 `video_download` 立即返回。
+- 探针：抽样范围修正为与 App 一致的影视(3)/点播(6) 整月数据（100 条/页，最多 12 页），修复旧探针混入非展示 model 且未覆盖点播的问题。
+- 版本：versionCode 35 / versionName 0.35.0，单 ABI arm64-v8a。
 
 ## 验证边界
 
-- 已执行：Release 构建成功；`scripts/static_checks.sh` 全步骤通过（含 momcore 单测、UiUi-only、16KB ELF、单 ABI、Peach 网关 64 项、新增 `MomHubHlsProxyTest` 回环/JAV 过滤/Range 测试、构造期守卫、gate JS 单测）；APK 20,146,012 字节，SHA-256 与上表一致。
-- 实网抽样未达 50/50：ONE 分类 41/50、封面 50/50、取流 10/50；快闪分类 49/50、封面 0/50、取流 0/50（上游 503）；黄果 50/50、50/50、27/50；JAV 50/50、50/50、38/50。买瓜与 LTX 未纳入探针（LTX 需登录），不能视为五模块功能完整可用。
-- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`；真机与模拟器启动、液态玻璃与连续圆角渲染、Pad 横竖屏、深浅模式、逐页布局与播放器起播均未验收。
-- 已知差异：媒体库“已入库 · 待刮削”横向卡片、随机 2 列封面网格、Hero 动态高度未完成；LTX 115 云播未移植；订阅卡片分享/删除入口待补；其余页面尚未逐页按 iOS 0.11.5 复核。
+- 已执行：Release 构建成功（zipalign 16KB、apksigner 校验通过）；`scripts/static_checks.sh` 全步骤通过。
+- 实网抽样（seed 20261225）：ONE 分类 50/50、封面 50/50、可播 44/50（6 条为上游预览 `_PRU.mp4` 404）；快闪分类 50/50、封面 0/50、可播 0/50（上游 CDN 503）；黄果池 20 条全抽、分类 20/20、封面 20/20、可播 10/20；JAV 分类 50/50、封面 50/50、可播 38/50。买瓜与 LTX 未纳入探针。
+- 未执行：当前执行环境无 adb 设备、无 `/dev/kvm`；真机与模拟器启动、渲染、深浅模式、Pad 与播放器起播均未验收。
+- 已知差异：LTX 115 云播未移植；订阅卡片分享/删除入口待补；其余页面尚未逐页按 iOS 0.11.5 全量复核。

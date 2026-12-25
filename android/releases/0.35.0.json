@@ -1,0 +1,14 @@
+{
+  "tag": "android-v0.35.0",
+  "title": "MOM Android 0.35.0",
+  "version": "0.35.0",
+  "build": 35,
+  "apk_url": "https://my.feishu.cn/file/PTJKbeHs1oTvekxZfm8cpLRf6vb",
+  "source_zip_url": "https://my.feishu.cn/file/Dam0beAflonhNkxCqtdcsZQz6ag",
+  "report_url": "https://my.feishu.cn/file/HAkxbxsBsoHhVlxIbu6c9fbN6ye",
+  "apk_sha256": "9191a0a45120ea96e2747c318790d11be91fd5b6e0901675159641735cdf56d3",
+  "source_zip_sha256": "d2c112f242c6e53fc7857b4c21e377b90c5e08870b20d55f69fc05720bcc55e8",
+  "published_at": "2026-12-25T00:02:39Z",
+  "updated_at": "2026-12-25T00:02:39Z",
+  "notes": "MOM Android 0.35.0（build 35）更新内容：\n1. 媒体库按 iOS 0.11.5 补齐“已入库 · 待刮削”横向封面卡片、随机两列封面网格与 Hero 动态高度，并支持加载本地海报。\n2. ONE 点播详情移植 3 轮 × 3 路并发取流重试，优先获取完整正片，提升点播条目可播率。\n3. 抽样探针改为与 App 一致的影视/点播整月抽样口径，并完善 JAV 多线路遍历与失败归类。"
+}
