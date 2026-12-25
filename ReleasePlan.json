@@ -1,9 +1,9 @@
 {
-  "tag": "v0.12.0",
-  "asset_name": "MOM-0.12.0.ipa",
-  "asset_url": "https://qu.ax/x/il0un.zip",
-  "referer": "https://qu.ax/il0un",
-  "sha256": "588e88dd2d1ef77b9dcd7e27fa2808b4d20f85bc86bef5d5b4da9582586cb67a",
-  "title": "MOM 0.12.0",
-  "notes": "MOM 0.12.0 更新内容：\n1. 新增 STRM 索引能力：115 侧使用独立平铺目录 /MOM_STRM，仅保存带 code / original_dir / nfo / poster / stills / complete 字段的 <番号>.strm 映射单，NFO、封面、剧照保留在原视频目录。\n2. 任务中心在「刮削与同步」下方新增「STRM 索引」入口，支持独立「生成」「上传」「生成并上传」「重建映射」与「全量水化」，行内显示已回写、已生成、待上传、失败计数。\n3. 扫描 /MOM_STRM 时批量读取映射单并自动判定已入库（待水化）或待刮削；详情页按 original_dir 回 115 原目录读取产物，仅索引条目不提供播放入口，播放继续走现有 115 原视频链路。\n4. 上传按远端同名文件 SHA1 跳过未变化项，同名内容变化先删旧再上传；内置分批、限速与 405/429 冷却保护。"
+  "tag": "v0.12.1",
+  "asset_name": "MOM-0.12.1.ipa",
+  "asset_url": "https://qu.ax/x/wQvF0.zip",
+  "referer": "https://qu.ax/wQvF0",
+  "sha256": "92881c8a38e0175a838bb74afa7ff20239794fd51547a86ee1673123af5a68c5",
+  "title": "MOM 0.12.1",
+  "notes": "MOM 0.12.1 更新内容：\n1. 新增 iPad 原生大屏导航：同一安装包同时支持 iPhone 与 iPad，iPad 自动启用侧边栏；iPadOS 18 及以上使用系统可折叠侧边栏，iPadOS 15–17 使用固定侧栏。\n2. 优化 iPad 大屏内容布局：大窗口下媒体库、发现、订阅等页面内容限宽提升至 1040，横竖屏与分屏宽度自适应；iPhone 仍保持原有底栏与布局路径不变。\n3. 补齐 iPad 构建门禁：新增安装形态、设备分流、壳层回退与宽屏隔离检查，并接入每次发布构建。"
 }
