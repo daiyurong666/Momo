@@ -1,14 +1,14 @@
 {
   "platform": "android",
-  "app": "UiUiShell",
+  "app": "MOM",
   "package": "com.uiui.shell",
   "version": "0.4.3",
   "build": 7,
-  "source_hash": "75d4274537b3a7fec57b2cb5246476ed20ea68afa1324919e764bbf26c20ec30",
-  "apk_sha256": "0078fc0953ac7d587664e9b27427f1fdafb28ec3ee449078ff2259570ca3ee67",
+  "source_hash": "2c6e28b07639890a41b28a864782b366cb4e0a0b3bf46c0bbbf05509d5742346",
+  "apk_sha256": "186a39daf3486f76e8d826f40eac1eb8164959dc61b60bff1276afd03aeb5614",
   "apk_url": "https://my.feishu.cn/file/PRmSbjkV3o9FExxlSRkco3vK6df",
   "source_zip_url": "https://my.feishu.cn/file/LQmibUvHMoLKRLxOSEkc0hLT6dc",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-25T07:14:00Z",
-  "notes": "UiUiShell 0.4.3（build 7）更新内容：\n1. 设置页完整移植：按 MOM 0.12.0 重做设置主页面与 16 个二级/三级页面，卡片、按钮、图标与弹层统一采用 UiUi 液态玻璃风格。\n2. 新增底部 Sheet、UIMenu、Alert 与 Toast 交互：媒体任务中心支持未刮削、识图记录、媒体库、下载与磁力、STRM 与影片去重子页，菜单、确认框与提示均与 iOS 逻辑对齐。\n3. 接通本地功能链路：主题与动态背景、本地媒体扫描与入库、文件源目录、缓存管理、账本备份、诊断日志导出、检查更新均可在本机闭环；播放设置、115/PikPak 云端凭证等空壳未接入项会给出明确提示。\n4. 优化设置页稳定性与更新检查：修复手势回调中重建视图的生命周期风险，补齐设置页自动化门禁与 16 条状态层单测；检查更新改读 UiUiShell 专属更新清单，避免误判版本。"
+  "updated_at": "2026-12-25T08:10:17Z",
+  "notes": "MOM 0.4.3（build 7）更新内容：\n1. 设置页完整移植：按 MOM 0.12.0 重做设置主页面与 16 个二级/三级页面，卡片、按钮、图标与弹层统一采用 UiUi 液态玻璃风格。\n2. 新增底部 Sheet、UIMenu、Alert 与 Toast 交互：媒体任务中心支持未刮削、识图记录、媒体库、下载与磁力、STRM 与影片去重子页，菜单、确认框与提示均与 iOS 逻辑对齐。\n3. 接通本地功能链路：主题与动态背景、本地媒体扫描与入库、文件源目录、缓存管理、账本备份、诊断日志导出、检查更新均可在本机闭环；播放设置、115/PikPak 云端凭证等空壳未接入项会给出明确提示。\n4. 优化设置页稳定性与更新检查：修复手势回调中重建视图的生命周期风险，补齐设置页自动化门禁与 16 条状态层单测；检查更新改读 MOM 专属更新清单，避免误判版本。\n5. 应用显示名称与项目名称统一改为 MOM，包名、版本号保持不变，可直接覆盖安装。"
 }
