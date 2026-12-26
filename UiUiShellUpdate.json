@@ -4,11 +4,11 @@
   "package": "com.hzs.mo",
   "version": "0.4.3",
   "build": 7,
-  "source_hash": "7ff73ef18fe4ddb5731fca5388f8993a7ce9776faf836f82bf2653d03d177795",
-  "apk_sha256": "b641aeee9afa623a6f26ffdeaf9e7b346b591f488951c1492c9054e2f276ac3e",
+  "source_hash": "4f62082b0d2de4c9d6e6722499b8861d22b12f330a47d76bcb6cd1f0c98fbbd2",
+  "apk_sha256": "531f8257727efd132a5048ab15187e697c541c6d0c6e5504116929bce67abd9d",
   "apk_url": "https://my.feishu.cn/file/PRmSbjkV3o9FExxlSRkco3vK6df",
   "source_zip_url": "https://my.feishu.cn/file/LQmibUvHMoLKRLxOSEkc0hLT6dc",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-26T05:32:00Z",
-  "notes": "MOM 0.4.3（build 7）第十二轮更新内容：\n1. 流畅度修复：设置、发现、订阅三页动态背景离开标签后立即停止并释放 4 组循环动画，消除隐藏页后台重绘导致的掉帧。\n2. 发现页按 0.12.1 源码重做入口卡片与品牌图标：96pt 玻璃卡片、48pt mark 按模块光学校正、原文案与间距，5 个模块入口与按钮功能齐全。\n3. 订阅页重做 Hub/BOX 玻璃卡片、长按分享/删除、删除确认，以及支持订阅地址、剪贴板和本地文件的导入面板，Hub 广场每 180 秒自动同步。\n4. LTX 专区接入 Hentai-Park 过门，并新增加密 API 全量目录同步、本地持久目录、详情补链与公开通道回退。\n5. 快闪继续保留首帧门控、画面方向修正、手势层与流畅播放管线修复；新增 BH24/BH25 共 40 项门禁、20 类 143 条单测全部通过。\n6. 已知边界：真机帧率/黑块/画面方向/控件与实网过门、LTX 加密同步未真机验收；发现子模块内页、LTX 更多菜单/导出与订阅详情来源页尚未逐页对齐源码。"
+  "updated_at": "2026-12-26T08:56:00Z",
+  "notes": "MOM 0.4.3（build 7）第十三轮更新内容：\n1. LTX 专区按 0.12.1 源码补齐双列 3:2 封面网格、4K 徽标与右上「•••」更多菜单（过门/刷新/刷新封面列表/导出）。\n2. 新增 LTX 全站 TXT 导出（统计、按女优→番号→链接分组、去重并落盘 mom/Downloads）与封面缓存清空刷新。\n3. LTX 加密接口改走代理实网验证，新增 429 限流按 retry_after 退避重试与 1.1 秒分页节流。\n4. BOX 内嵌 WeBox 官方 JS 运行时：隐藏 WebView 宿主、MomBoxBridge 原生桥、列表/搜索/详情/播放解析，并接入 BOX 单源详情与来源页。\n5. 修正 LTX 内页 C++ 编译问题；新增 BH26/BH27 门禁，42 项门禁全通过，22 个测试类 153 条单测 0 失败。\n6. 已知边界：真机帧率、快闪黑块/画面方向/控件、App 内 WebView 过门与 BOX 运行时尚未真机验收；LTX 导出暂未批量补链，发现其余内页与订阅详情/来源页仍待继续逐页对齐。"
 }
