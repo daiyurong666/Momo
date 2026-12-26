@@ -4,11 +4,11 @@
   "package": "com.hzs.mo",
   "version": "0.4.3",
   "build": 7,
-  "source_hash": "4f62082b0d2de4c9d6e6722499b8861d22b12f330a47d76bcb6cd1f0c98fbbd2",
-  "apk_sha256": "531f8257727efd132a5048ab15187e697c541c6d0c6e5504116929bce67abd9d",
+  "source_hash": "481594cca1e253ee66a0d24da2fc91c97c3d2113b64f7e20cadffb1ae7f6ba26",
+  "apk_sha256": "e5f1e1e17fae94e96b318252f65a571f6556ee8818648a128e453ed6af37e024",
   "apk_url": "https://my.feishu.cn/file/PRmSbjkV3o9FExxlSRkco3vK6df",
   "source_zip_url": "https://my.feishu.cn/file/LQmibUvHMoLKRLxOSEkc0hLT6dc",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-26T08:56:00Z",
-  "notes": "MOM 0.4.3（build 7）第十三轮更新内容：\n1. LTX 专区按 0.12.1 源码补齐双列 3:2 封面网格、4K 徽标与右上「•••」更多菜单（过门/刷新/刷新封面列表/导出）。\n2. 新增 LTX 全站 TXT 导出（统计、按女优→番号→链接分组、去重并落盘 mom/Downloads）与封面缓存清空刷新。\n3. LTX 加密接口改走代理实网验证，新增 429 限流按 retry_after 退避重试与 1.1 秒分页节流。\n4. BOX 内嵌 WeBox 官方 JS 运行时：隐藏 WebView 宿主、MomBoxBridge 原生桥、列表/搜索/详情/播放解析，并接入 BOX 单源详情与来源页。\n5. 修正 LTX 内页 C++ 编译问题；新增 BH26/BH27 门禁，42 项门禁全通过，22 个测试类 153 条单测 0 失败。\n6. 已知边界：真机帧率、快闪黑块/画面方向/控件、App 内 WebView 过门与 BOX 运行时尚未真机验收；LTX 导出暂未批量补链，发现其余内页与订阅详情/来源页仍待继续逐页对齐。"
+  "updated_at": "2026-12-26T10:00:00Z",
+  "notes": "MOM 0.4.3（build 7）第十四轮更新内容：\n1. LTX 导出前自动批量补链：每批 50 条调用加密查询接口，24 路并发共享 0.8 秒节流，收到 429 时全局冷却并按 retry_after 退避，401/403 立即停止当前批次。\n2. LTX 详情页新增「刷新磁力 / ed2k 链接」按钮，重新走加密接口补齐缺失链接并合并回写本地目录。\n3. BOX 合集详情自动安装 JS 内容源：最高 6 路并发下载、单文件 3 MB 上限、校验 WeBox 定义与脚本结构、本地缓存复用。\n4. BOX 合集安装后直接进入首个内容源的封面列表，可在来源页切换不同内容源，退出时清理运行时状态。\n5. 全量构建成功，23 个测试类 156 条单测 0 失败，43 项门禁全部通过；新增 BH28 门禁与 3 条补链单测。\n6. 已知边界：以下为真机未验收、实网未验收范围——本轮新增补链、合集下载与运行时行为，以及发现其余内页、LTX 详情完整结构、订阅详情/来源页逐页对齐与 BOX 高级能力仍在继续补齐。"
 }
