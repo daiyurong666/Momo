@@ -1,19 +1,19 @@
 {
   "tag": "android-v0.4.3",
-  "title": "MOM Android 0.4.3 (build 7) — GitHub-only 更新通道",
+  "title": "MOM Android 0.4.3 (build 7) — 发现秒开 / 应用内播放 / 快闪秒播",
   "version": "0.4.3",
   "build": 7,
-  "notes": "MOM Android 0.4.3（build 7）第二十四轮更新内容：\n1. 更新检测与安装包下载改为仅走 GitHub 与 GitHub 直连镜像：清单读取 GitHub raw 并并发 gh-proxy、ghproxy.net 与 jsDelivr 镜像，安装包只使用 GitHub Release 资产及 gh-proxy、ghproxy.net 下载，不再引用豆包 CDN 或 Feishu 链接。\n2. 新增更新地址白名单：APK 与源码 ZIP 链接必须是 HTTPS 的 GitHub 地址或回源到 GitHub 的直连镜像，清单里若混入豆包 CDN、Feishu 或其它非 GitHub 地址会被直接丢弃。\n3. 清理不可达旧镜像，内置下载候选收敛为 gh-proxy 与 ghproxy.net；GitHub Release 资产自带 SHA-256 与文件大小校验，失败仍逐镜像自动回退。\n4. GitHub Release 同时托管 APK 与源码 ZIP，更新清单的 apk_url、apk_mirrors、source_zip_url 与 page_url 全部指向 daiyurong666/Momo 的 GitHub Release；保留此前应用内下载、校验、系统安装器与未知来源授权续接流程。\n5. 版本保持 0.4.3（build 7）；新增 UpdateRound24Test 与 BH38 GitHub-only 更新通道门禁，全量 38 个测试类 219 条单测（5 条实网探针默认跳过）、三大门禁 53 项全部通过；真机安装与实机镜像连通性仍待真机复测。",
+  "notes": "MOM Android 0.4.3（build 7）第二十五轮更新内容：\n1. 修复 ONE 封面不显示：放行封面 HTTP 镜像明文访问，封面下载补齐 ONE 请求头并记录实际镜像 host；同时修复 ONE 播放期帧源数据竞争与 loading 闪烁，详情页支持缓存命中后后台刷新。\n2. 发现全模块详情秒开：新增详情内存 + 磁盘双级缓存，列表加载后后台预取前 4–6 条详情；打开详情先用列表标题/封面骨架即时渲染，过期内容先显示旧详情再后台更新。\n3. 黄果、买瓜与 JAV 详情资源统一走应用内播放：黄果分集走加密 playback 接口解析并支持自动下一集，JAV 正片接入 JavPlayPro 解析，买瓜视频直链直接内播，不再跳转浏览器；详情操作按钮按资源类型显示播放/复制/浏览器。\n4. 优化快闪秒见视频：App 启动即恢复快照、拉取首屏并后台预加载首条为暂停就绪态，打开快闪直接起播；离开快闪只暂停不销毁，再次进入直接恢复；暂停时停止进度 ticker。\n5. 播放器控制继续对齐 MOMPlayerView：补齐画面适应/填充切换、视频信息面板与选集入口；修复快闪/发现视频帧源无锁竞争，封面单张就绪后按路径直推只替换该图、不再重建整页。\n6. 版本保持 0.4.3（build 7）；新增 BH39 门禁与 54 项全量门禁；真机安装、ONE 封面恢复、黄果/JAV 实网播放与快闪首屏体感仍待真机验收。",
   "release_assets": [
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
-      "sha256": "714299612a572636a5ee80294ef4753d9a893637e7f0dffb1d793cd3f36fdfc1"
+      "url": "https://aka.doubaocdn.com/s/INP8JIDPfj",
+      "sha256": "a282fd10feccc58956cea5dcd05ed7ba034ea1acf6673c871272dc10c0eddc85"
     },
     {
       "name": "UiUiShell-0.4.3-source.zip",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-0.4.3-source.zip",
-      "sha256": "671833b1a195faea8d7a5d20f1d29daf3680ec1a52d62fad5c4a2fb335953a14"
+      "url": "https://aka.doubaocdn.com/s/ZOP0mdyeTB",
+      "sha256": "126a0136e6896fa4ac16a646c2368fa15cfdb56ab8a01c30af4279a6d1b2468b"
     }
   ]
 }
