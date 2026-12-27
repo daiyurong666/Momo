@@ -22,7 +22,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import glob, json, subprocess
+          import glob, hashlib, json, os, subprocess, tempfile
           for path in sorted(glob.glob("android/releases/*.json")):
               with open(path, encoding="utf-8") as handle:
                   plan = json.load(handle)
@@ -32,4 +32,21 @@ jobs:
                   subprocess.run(["gh", "release", "edit", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
               else:
                   subprocess.run(["gh", "release", "create", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
+              assets = plan.get("release_assets") or []
+              if assets:
+                  with tempfile.TemporaryDirectory() as tmp:
+                      for asset in assets:
+                          name = os.path.basename(asset["name"])
+                          dest = os.path.join(tmp, name)
+                          subprocess.run(["curl", "-fL", "--retry", "3", "--retry-delay", "2", "-o", dest, asset["url"]], check=True)
+                          digest = hashlib.sha256()
+                          with open(dest, "rb") as handle:
+                              for chunk in iter(lambda: handle.read(1024 * 1024), b""):
+                                  digest.update(chunk)
+                          actual = digest.hexdigest()
+                          expected = str(asset.get("sha256", "")).lower()
+                          if actual != expected:
+                              raise SystemExit(f"sha256 mismatch for {name}: {actual} != {expected}")
+                          print(f"verified {name} sha256={actual}")
+                          subprocess.run(["gh", "release", "upload", tag, dest, "--clobber"], check=True)
           PY
