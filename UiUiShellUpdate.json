@@ -4,7 +4,7 @@
   "package": "com.hzs.mo",
   "version": "0.4.3",
   "build": 7,
-  "source_hash": "de124eff6ed973b61852b1542b95b998aa9b81a81e9c1fdd070cd64e81ccb1c9",
+  "source_hash": "671833b1a195faea8d7a5d20f1d29daf3680ec1a52d62fad5c4a2fb335953a14",
   "apk_sha256": "714299612a572636a5ee80294ef4753d9a893637e7f0dffb1d793cd3f36fdfc1",
   "apk_size": 13040833,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
@@ -15,6 +15,6 @@
   "source_zip_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-0.4.3-source.zip",
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.3",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-27T02:20:00Z",
+  "updated_at": "2026-12-27T02:25:00Z",
   "notes": "MOM Android 0.4.3（build 7）第二十四轮更新内容：\n1. 更新检测与安装包下载改为仅走 GitHub 与 GitHub 直连镜像：清单读取 GitHub raw 并并发 gh-proxy、ghproxy.net 与 jsDelivr 镜像，安装包只使用 GitHub Release 资产及 gh-proxy、ghproxy.net 下载，不再引用豆包 CDN 或 Feishu 链接。\n2. 新增更新地址白名单：APK 与源码 ZIP 链接必须是 HTTPS 的 GitHub 地址或回源到 GitHub 的直连镜像，清单里若混入豆包 CDN、Feishu 或其它非 GitHub 地址会被直接丢弃。\n3. 清理不可达旧镜像，内置下载候选收敛为 gh-proxy 与 ghproxy.net；GitHub Release 资产自带 SHA-256 与文件大小校验，失败仍逐镜像自动回退。\n4. GitHub Release 同时托管 APK 与源码 ZIP，更新清单的 apk_url、apk_mirrors、source_zip_url 与 page_url 全部指向 daiyurong666/Momo 的 GitHub Release；保留此前应用内下载、校验、系统安装器与未知来源授权续接流程。\n5. 版本保持 0.4.3（build 7）；新增 UpdateRound24Test 与 BH38 GitHub-only 更新通道门禁，全量 38 个测试类 219 条单测（5 条实网探针默认跳过）、三大门禁 53 项全部通过；真机安装与实机镜像连通性仍待真机复测。"
 }
