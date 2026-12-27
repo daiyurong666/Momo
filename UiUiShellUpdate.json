@@ -4,9 +4,9 @@
   "package": "com.hzs.mo",
   "version": "0.4.3",
   "build": 7,
-  "source_hash": "126a0136e6896fa4ac16a646c2368fa15cfdb56ab8a01c30af4279a6d1b2468b",
-  "apk_sha256": "a282fd10feccc58956cea5dcd05ed7ba034ea1acf6673c871272dc10c0eddc85",
-  "apk_size": 13073601,
+  "source_hash": "7fce9049d46812573828e2b4199a605f08b431a79364085a3dfd50a96a07ac07",
+  "apk_sha256": "ad919ae2f6c6ce422b748a90d67ea8bf1af6410f64f92a5ae80588c3018595c3",
+  "apk_size": 13089985,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
@@ -15,6 +15,6 @@
   "source_zip_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-0.4.3-source.zip",
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.3",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-27T08:25:00Z",
-  "notes": "MOM Android 0.4.3（build 7）第二十五轮更新内容：\n1. 修复 ONE 封面不显示：放行封面 HTTP 镜像明文访问，封面下载补齐 ONE 请求头并记录实际镜像 host；同时修复 ONE 播放期帧源数据竞争与 loading 闪烁，详情页支持缓存命中后后台刷新。\n2. 发现全模块详情秒开：新增详情内存 + 磁盘双级缓存，列表加载后后台预取前 4–6 条详情；打开详情先用列表标题/封面骨架即时渲染，过期内容先显示旧详情再后台更新。\n3. 黄果、买瓜与 JAV 详情资源统一走应用内播放：黄果分集走加密 playback 接口解析并支持自动下一集，JAV 正片接入 JavPlayPro 解析，买瓜视频直链直接内播，不再跳转浏览器；详情操作按钮按资源类型显示播放/复制/浏览器。\n4. 优化快闪秒见视频：App 启动即恢复快照、拉取首屏并后台预加载首条为暂停就绪态，打开快闪直接起播；离开快闪只暂停不销毁，再次进入直接恢复；暂停时停止进度 ticker。\n5. 播放器控制继续对齐 MOMPlayerView：补齐画面适应/填充切换、视频信息面板与选集入口；修复快闪/发现视频帧源无锁竞争，封面单张就绪后按路径直推只替换该图、不再重建整页。\n6. 版本保持 0.4.3（build 7）；新增 BH39 门禁与 54 项全量门禁；真机安装、ONE 封面恢复、黄果/JAV 实网播放与快闪首屏体感仍待真机验收。"
+  "updated_at": "2026-12-27T13:55:00Z",
+  "notes": "MOM Android 0.4.3（build 7）第二十五轮续更新内容：\n1. 快闪打开即见视频：启动期预加载首条并主动渲染首帧读回缓存；进入快闪保留已缓存首帧与进度，首帧早于页面构建到达也先缓存，不再闪空白黑块。\n2. 播放器字幕补齐：支持 SRT / WebVTT / ASS / SSA 字幕解析与叠层显示，字幕菜单提供搜索字幕、导入本地字幕、切换轨道、延后 +0.5 秒、提前 -0.5 秒、偏移归零与关闭字幕，偏移和轨道自动保存。\n3. 实时网速与错误态切换线路：播放器底栏显示实时网速；多线路播放失败时在重试旁提供切换线路并按当前进度续播。\n4. 画面尺寸扩展为「适应 / 铺满 / 拉伸」三态循环，信息面板同步展示当前模式；新增 BH40 门禁与 55 项全量门禁。\n5. 版本保持 0.4.3（build 7）；真机快闪首帧、字幕与网速显示尚未真机验收。"
 }
