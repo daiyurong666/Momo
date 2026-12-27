@@ -7,12 +7,12 @@
   "release_assets": [
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
-      "url": "https://aka.doubaocdn.com/s/INP8JIDPfj",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
       "sha256": "a282fd10feccc58956cea5dcd05ed7ba034ea1acf6673c871272dc10c0eddc85"
     },
     {
       "name": "UiUiShell-0.4.3-source.zip",
-      "url": "https://aka.doubaocdn.com/s/ZOP0mdyeTB",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-0.4.3-source.zip",
       "sha256": "126a0136e6896fa4ac16a646c2368fa15cfdb56ab8a01c30af4279a6d1b2468b"
     }
   ]
