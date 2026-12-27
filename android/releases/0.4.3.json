@@ -1,19 +1,14 @@
 {
   "tag": "android-v0.4.3",
-  "title": "MOM Android 0.4.3 (build 7) — 快闪秒见视频 / WMPlayer 字幕与线路补齐",
+  "title": "MOM Android 0.4.3 (build 7) — WMPlayer 手势/字幕/健康检查补齐 + 同版本重建更新检测",
   "version": "0.4.3",
   "build": 7,
-  "notes": "MOM Android 0.4.3（build 7）第二十五轮续更新内容：\n1. 快闪打开即见视频：启动期预加载首条并主动渲染首帧读回缓存；进入快闪保留已缓存首帧与进度，首帧早于页面构建到达也先缓存，不再闪空白黑块。\n2. 播放器字幕补齐：支持 SRT / WebVTT / ASS / SSA 字幕解析与叠层显示，字幕菜单提供搜索字幕、导入本地字幕、切换轨道、延后 +0.5 秒、提前 -0.5 秒、偏移归零与关闭字幕，偏移和轨道自动保存。\n3. 实时网速与错误态切换线路：播放器底栏显示实时网速；多线路播放失败时在重试旁提供切换线路并按当前进度续播。\n4. 画面尺寸扩展为「适应 / 铺满 / 拉伸」三态循环，信息面板同步展示当前模式；新增 BH40 门禁与 55 项全量门禁。\n5. 版本保持 0.4.3（build 7）；真机快闪首帧、字幕与网速显示尚未真机验收。",
+  "notes": "MOM Android 0.4.3（build 7）第二十六轮更新内容：\n1. WMPlayer 补全手势与自动隐藏：单击显隐控制层、播放中 3 秒自动隐藏、双击播放/暂停、横屏双指 1–3x 缩放与“恢复”玻璃按钮、竖屏下拉退出，并在拖动与手势操作时自动暂停隐藏计时。\n2. 字幕与播放信息对齐源码：字幕菜单改为逐条列出全部轨道并勾选当前轨道；新增播放结束模式（默认/重播/下一集/停止/播完关闭）；信息面板展示片名、状态、进度、分辨率、帧率、码率、编码、缓冲健康、倍速、观测吞吐与播放健康。\n3. 新增视频健康检查：起播后后台预检编码与设备解码器，同源候选内自动切换；播放中持续黑屏会在同源线路内切换，不跨源切到内置线路。\n4. 修复检查更新检测不到新版本：同版本号重建改为对比清单与已安装 APK 的 SHA-256，哈希不可用时回退比较 build/versionCode，提示同版本新构建。\n5. GitHub 仓库与 Release 全面去除源码：清理已有 Release 源码压缩包，发布工作流禁止上传源码并自动清理历史源码资产；更新清单不再包含源码地址与源码哈希，更新检测与下载仍只走 GitHub 与 GitHub 直连镜像。\n6. 玻璃材质按“UiUi 为主、LiquidDroid 取长补短”落地：继续使用 UiUi/IPR 交互式 Regular 玻璃，不引入 LiquidDroid 运行时；新增 GLASS_MATERIAL 说明与 BH41 门禁。\n7. 版本保持 0.4.3（build 7）；已通过 JVM 单测、Kotlin/C++ 零告警构建、56 项门禁与 APK 静态校验，真机手势/缩放/健康检查尚未真机验收。",
   "release_assets": [
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
-      "sha256": "ad919ae2f6c6ce422b748a90d67ea8bf1af6410f64f92a5ae80588c3018595c3"
-    },
-    {
-      "name": "UiUiShell-0.4.3-source.zip",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-0.4.3-source.zip",
-      "sha256": "7fce9049d46812573828e2b4199a605f08b431a79364085a3dfd50a96a07ac07"
+      "url": "https://aka.doubaocdn.com/s/uYI2fxih46",
+      "sha256": "1f1c2a48085e00d44d95f84718e6cb103b839d79b65bb19c853f9cdf769abd34"
     }
   ]
 }
