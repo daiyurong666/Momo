@@ -5,14 +5,14 @@
   "version": "0.4.3",
   "build": 7,
   "source_hash": "0188637e2d87b8d88de4179ff2a4fd94af5c26af8a402c5ef72dc9c25a018142",
-  "apk_sha256": "45deb744e366e9de3793c2161c5c426038e8c68f92b6baed4d0ba1975a14c585",
+  "apk_sha256": "811eed0a4cb172f646dd89a272ea8e007013953be6f69ef8f9129824263a76f9",
   "apk_size": 13040833,
-  "apk_url": "https://aka.doubaocdn.com/s/LD61fitJAr",
+  "apk_url": "https://aka.doubaocdn.com/s/pfVLnUs5Kb",
   "apk_mirrors": [
-    "https://aka.doubaocdn.com/s/mUQfEAxA3u"
+    "https://aka.doubaocdn.com/s/Vgh3whMU2i"
   ],
   "source_zip_url": "https://my.feishu.cn/file/LQmibUvHMoLKRLxOSEkc0hLT6dc",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-27T00:04:28Z",
+  "updated_at": "2026-12-27T00:12:37Z",
   "notes": "MOM 0.4.3（build 7）第二十三轮更新内容：\n1. 检查更新新增内置镜像：gh-proxy、ghproxy.net、jsDelivr 与 GitHub 主源并发请求，手机直连无需代理即可检查更新。\n2. 新增应用内下载安装：更新弹层展示更新说明、安装包大小与更新源，下载过程实时显示进度，完成后自动调起系统安装器；无未知来源权限时跳转系统设置，返回后自动继续安装。\n3. 安装包按清单主地址与备用镜像逐个下载并校验 SHA-256 与文件大小，失败自动切换下一镜像，校验不通过拒绝安装。\n4. 更新弹层提供立即下载更新、立即安装、重新下载安装包与当前版本重装入口，下载或校验失败直接显示原因。\n5. 版本保持 0.4.3（build 7）；全量构建零告警，37 个测试类 214 条单测通过，三大门禁 52 项全部通过（新增 BH37）；真机安装与实网下载待真机复测。"
 }
