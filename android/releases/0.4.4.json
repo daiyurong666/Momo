@@ -3,12 +3,12 @@
   "title": "MOM-Android 0.4.4 (build 8) — 性能日志与原生液态玻璃",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 发现和订阅页的卡片恢复完整的 UiUi 原生液态玻璃效果，质感更通透。\n2. 优化长列表上下滑动体验，减少卡顿和掉帧，滚动更顺滑。\n3. 新增运行性能记录，方便定位和持续优化卡顿与掉帧问题。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化上下滑动流畅度，减少卡顿和掉帧。\n2. 修复买瓜等视频点击播放无反应的问题，并补充播放记录，异常时能更快定位原因。\n3. 优化页面性能记录，可直接看到真实帧率和卡顿原因。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "e680fc48259641924e5c8aadc38a870942b431edb84109b64db0ebf1135ef02a"
+      "url": "https://aka.doubaocdn.com/s/oCJZsi0DvU",
+      "sha256": "93cf84b36cfca1846859719afce8066819a2c7b1c083a3ed04e6ca04dd1dae61"
     }
   ]
 }
