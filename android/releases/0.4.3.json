@@ -8,11 +8,7 @@
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
       "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
-      "sha256": "a695734808f1da032025d917657dc7d53c4258ba421d6c2a809bdde6e3a5c51f",
-      "part_urls": [
-        "https://envs.sh/1XXn1RpF.bin",
-        "https://envs.sh/CNNOxxD4.bin"
-      ]
+      "sha256": "a695734808f1da032025d917657dc7d53c4258ba421d6c2a809bdde6e3a5c51f"
     }
   ]
 }
