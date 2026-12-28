@@ -8,17 +8,17 @@
 - APK：https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk
 - 源码 ZIP：https://my.feishu.cn/file/LQmibUvHMoLKRLxOSEkc0hLT6dc
 - 验收报告：https://my.feishu.cn/file/FGhobPiSWoECsoxPAmscmJ7f6Cb
-- APK SHA-256：`7249405b7f32ea8b9b62466a914fdd4181618fcc8db94e0ab729530f37295f1a`
-- 源码 ZIP SHA-256：`d3c4f3915f5b72d5239e0c7fc4aa0447c50cea4e9913e4faa33fa9fede85505c`
+- APK SHA-256：`5347eac4ed176fce4daf138ee33cd4841c50832f3d3542720c01c6e60c97cabf`
+- 源码 ZIP SHA-256：`2e8a57750c451f832b2829979f5eb5762f1f28e42e9a27a6898977cb201b8027`
 
 ## 更新内容
 
 MOM Android 0.4.3（build 7）更新内容：
-1. 发现页的 JAV 喜欢改为独立保存：喜欢状态会保留，重新打开详情仍会显示。
-2. 黄果短剧详情新增选集正序/倒序和自动下一集开关，播完按集号自动接下一集。
-3. 设置中的“翻牌来源”调整为“媒体库 / JAV”两种模式，旧设置会自动兼容。
-4. 设置新增“过门能力”页面：可查看站点验证状态与刮削源清单，打开验证页、清除单站或全部凭据。
-5. 优化黄果短剧详情播放入口与选集切换体验。
+1. 源广场会显示登录账号昵称，并新增「刷新认证状态」按钮，关注官方频道后可恢复订阅导入。
+2. 源广场导入失败时会直接显示具体原因，便于排查。
+3. 发现页 JAV 喜欢改为独立保存，重新打开详情仍会保留。
+4. 黄果短剧详情支持选集正序/倒序与自动下一集。
+5. 设置支持「媒体库 / JAV」翻牌来源与「过门能力」页面。
 6. 版本保持 0.4.3（build 7），本次为同版本更新。
 
 ## 版本说明
