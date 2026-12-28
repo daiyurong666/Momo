@@ -7,8 +7,7 @@
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://qu.ax/x/Izycb.zip",
-      "referer": "https://qu.ax/Izycb",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
       "sha256": "d990c0a9550e7165d06b834983d5c2b70e0abc618169f73602a8610ea8e30d5e"
     }
   ]
