@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.3",
-  "title": "MOM Android 0.4.3 (build 7) — Liquid 玻璃材质与性能保护",
+  "title": "MOM Android 0.4.3 (build 7) — 延伸能力补齐与过门能力页",
   "version": "0.4.3",
   "build": 7,
-  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 底栏、分段控件、播放器与底部控制条升级为 Liquid 玻璃材质：新增边缘折射、连续圆角、高光与按压接触反馈，外观更接近 iOS 原生质感。\n2. 新增玻璃材质性能保护：限制同屏玻璃层数量，遇到嵌套透明玻璃、低端设备或帧耗时偏高时自动回退更轻的常规玻璃，减少掉帧和耗电。\n3. 新增玻璃材质视觉与性能回归检查，包含开关关闭与异常回退场景，确保回退后界面外观稳定一致。\n4. 版本保持 0.4.3（build 7），本次为同版本重建更新。",
+  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 发现页的 JAV 喜欢改为独立保存：喜欢状态会保留，重新打开详情仍会显示。\n2. 黄果短剧详情新增选集正序/倒序和自动下一集开关，播完按集号自动接下一集。\n3. 设置中的“翻牌来源”调整为“媒体库 / JAV”两种模式，旧设置会自动兼容。\n4. 设置新增“过门能力”页面：可查看站点验证状态与刮削源清单，打开验证页、清除单站或全部凭据。\n5. 优化黄果短剧详情播放入口与选集切换体验。\n6. 版本保持 0.4.3（build 7），本次为同版本更新。",
   "release_assets": [
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
-      "sha256": "efcaf11addc84fed076f125340b1dc35038b937fc017cb98ac46c7f298cdea7f"
+      "url": "https://aka.doubaocdn.com/s/8zgPo86mwP",
+      "sha256": "7249405b7f32ea8b9b62466a914fdd4181618fcc8db94e0ab729530f37295f1a"
     }
   ]
 }
