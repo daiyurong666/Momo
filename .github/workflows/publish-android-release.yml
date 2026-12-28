@@ -83,4 +83,8 @@ jobs:
                               raise SystemExit(f"sha256 mismatch for {name}: {actual} != {expected}")
                           print(f"verified {name} sha256={actual}")
                           subprocess.run(["gh", "release", "upload", tag, dest, "--clobber"], check=True)
+              for stale in plan.get("remove_assets") or []:
+                  stale = os.path.basename(str(stale))
+                  if stale and all(os.path.basename(str(a["name"])) != stale for a in assets):
+                      subprocess.run(["gh", "release", "delete-asset", tag, stale, "--yes"], check=False)
           PY
