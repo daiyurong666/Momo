@@ -4,16 +4,16 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "d38308bd7b155d3dd3f461133bf480e7ab9a1a0c793c8747eb31d4121bd72e04",
-  "apk_size": 13499585,
+  "apk_sha256": "e680fc48259641924e5c8aadc38a870942b431edb84109b64db0ebf1135ef02a",
+  "apk_size": 13515969,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
     "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk"
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
-  "published_at": "2026-12-28T07:56:00Z",
-  "updated_at": "2026-12-28T22:56:00+08:00",
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化发现和订阅页上下滑动体验，长列表滚动更顺滑，减少卡顿和掉帧。\n2. 保留液态玻璃效果与高刷新率体验，页面切换和滑动更跟手。\n3. 继续优化页面滚动时的性能表现，整体使用更流畅。",
-  "build_id": "4a94b173acfa610d"
+  "published_at": "2026-12-28T15:52:00Z",
+  "updated_at": "2026-12-28T23:52:20+08:00",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 发现和订阅页的卡片恢复完整的 UiUi 原生液态玻璃效果，质感更通透。\n2. 优化长列表上下滑动体验，减少卡顿和掉帧，滚动更顺滑。\n3. 新增运行性能记录，方便定位和持续优化卡顿与掉帧问题。",
+  "build_id": "bf042fe475ef3754"
 }
