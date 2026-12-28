@@ -1,14 +1,15 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 发现与订阅显示修复",
+  "title": "MOM-Android 0.4.4 (build 8) — 120Hz 高刷流畅度优化",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 修复发现和订阅页面在部分设备上显示空白的问题，页面内容恢复正常显示。\n2. 优化页面状态刷新，修复更新后发现、订阅内容未及时显示的问题。\n3. 版本更新至 0.4.4（build 8），建议所有用户升级。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化高刷新率屏幕下的动画与滑动流畅度，支持 120Hz 高刷体验。\n2. 保持液态玻璃视觉与按压反馈，优化动态背景和多页面切换时的性能表现。\n3. 优化设置页下载更新时的进度刷新，减少卡顿，建议所有用户升级。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "02a503fc079ff428dd76d992339687fe81b366e399c2b8cce7c7f6c6963630f2"
+      "url": "https://qu.ax/x/Izycb.zip",
+      "referer": "https://qu.ax/Izycb",
+      "sha256": "d990c0a9550e7165d06b834983d5c2b70e0abc618169f73602a8610ea8e30d5e"
     }
   ]
 }
