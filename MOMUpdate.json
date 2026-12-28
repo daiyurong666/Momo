@@ -1,10 +1,10 @@
 {
-  "version": "0.12.2",
-  "build": 139,
-  "source_hash": "6ac9d5630ff0a3c24b913a34a83fc6c895de111f035b63c1d86dd97990741f90",
-  "ipa_sha256": "32425c9844de44107a95c4d7648c01cd4f6f0f7eb14a1cc16071a9862e5690cd",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.2/MOM-0.12.2.ipa",
-  "published_at": "2026-12-26T16:07:51Z",
-  "updated_at": "2026-12-28T15:17:10Z",
-  "notes": "MOM 0.12.2 更新内容：\n1. 修复 115 只挂载部分目录时，扫描不会读取 115 根目录下 STRM 映射单的问题；现在扫描会自动发现并读取 MOM_STRM。\n2. 修复增量扫描或断点续扫后，新上传的 STRM 映射单不生效的问题；未变化的映射单会直接复用，不再重复下载。\n3. 修复自定义视频扩展名不含 strm 时映射单被过滤，以及部分映射单缺少取链信息导致读取变慢或卡住的问题。\n4. 任务中心 STRM 索引面板新增「扫描并读取 STRM」入口，普通扫描也会自动读取。\n"
+  "version": "0.12.3",
+  "build": 140,
+  "source_hash": "5d85f96067a647f8292e68400378fa93124412d1009dce2acc1d949c4273a3d5",
+  "ipa_sha256": "3aaede49cf7d8f176149f811f05cb230243de892b6dafa4d4d6d1cfd37ba6f43",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.3/MOM-0.12.3.ipa",
+  "published_at": "2026-12-28T16:49:29Z",
+  "updated_at": "2026-12-28T16:49:29Z",
+  "notes": "MOM 0.12.3 更新内容：\n1. 云端模式新增支持 JavPlayPro、JavDay、Jable、123AV 四个播放源，打开详情即可自动解析并切换线路。\n2. 优化云端播放线路的播放列表与分片缓存，热门线路首段起播更快、重复播放更顺畅。\n3. 修复部分番号在云端补抓播放源后不返回作品信息的问题。\n4. 优化 123AV 云端播放兼容性，手机端会自动带上播放所需的请求信息。\n"
 }
