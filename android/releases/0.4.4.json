@@ -7,11 +7,8 @@
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/UiUiShell-Android-0.4.4-release.apk",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
       "sha256": "02a503fc079ff428dd76d992339687fe81b366e399c2b8cce7c7f6c6963630f2"
     }
-  ],
-  "remove_assets": [
-    "UiUiShell-Android-0.4.4-release.apk"
   ]
 }
