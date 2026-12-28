@@ -2,18 +2,18 @@
   "platform": "android",
   "app": "MOM",
   "package": "com.hzs.mo",
-  "version": "0.4.3",
-  "build": 7,
-  "apk_sha256": "63a3b0ff935f5306e29ef645e5220d2325d0883d93f1c231d04c804296a5cf2b",
+  "version": "0.4.4",
+  "build": 8,
+  "apk_sha256": "02a503fc079ff428dd76d992339687fe81b366e399c2b8cce7c7f6c6963630f2",
   "apk_size": 13401281,
-  "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
+  "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/UiUiShell-Android-0.4.4-release.apk",
   "apk_mirrors": [
-    "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
-    "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk"
+    "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/UiUiShell-Android-0.4.4-release.apk",
+    "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/UiUiShell-Android-0.4.4-release.apk"
   ],
-  "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.3",
-  "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-28T15:24:00+08:00",
-  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 修复部分设备上发现和订阅页面显示空白的问题，页面内容恢复正常显示。\n2. 修复更新后订阅与发现页面状态未及时刷新的问题，切换页面内容更稳定。\n3. 版本保持 0.4.3（build 7），本次为同版本修复更新。",
-  "build_id": "a249cd8723359cbb"
+  "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
+  "published_at": "2026-12-28T07:56:00Z",
+  "updated_at": "2026-12-28T15:56:00+08:00",
+  "notes": "MOM Android 0.4.4（build 8）更新内容：\n1. 修复发现和订阅页面在部分设备上显示空白的问题，页面内容恢复正常显示。\n2. 优化页面状态刷新，修复更新后发现、订阅内容未及时显示的问题。\n3. 版本更新至 0.4.4（build 8），建议所有用户升级。",
+  "build_id": "dbaa6d6bd92103ca"
 }
