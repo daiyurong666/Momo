@@ -60,17 +60,7 @@ jobs:
                       for asset in assets:
                           name = os.path.basename(asset["name"])
                           dest = os.path.join(tmp, name)
-                          parts = asset.get("part_urls") or []
-                          if parts:
-                              with open(dest, "wb") as out:
-                                  for index, part_url in enumerate(parts):
-                                      part = f"{dest}.part{index}"
-                                      subprocess.run(["curl", "-fL", "--retry", "3", "--retry-delay", "2", "-o", part, part_url], check=True)
-                                      with open(part, "rb") as handle:
-                                          out.write(handle.read())
-                                      os.remove(part)
-                          else:
-                              subprocess.run(["curl", "-fL", "--retry", "3", "--retry-delay", "2", "-o", dest, asset["url"]], check=True)
+                          subprocess.run(["curl", "-fL", "--retry", "3", "--retry-delay", "2", "-o", dest, asset["url"]], check=True)
                           digest = hashlib.sha256()
                           with open(dest, "rb") as handle:
                               for chunk in iter(lambda: handle.read(1024 * 1024), b""):
