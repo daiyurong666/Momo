@@ -1,14 +1,15 @@
 {
   "tag": "android-v0.4.3",
-  "title": "MOM Android 0.4.3 (build 7) — 更新检测修复",
+  "title": "MOM Android 0.4.3 (build 7) — 性能与体验优化",
   "version": "0.4.3",
   "build": 7,
-  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 修复检查更新有时一直显示“当前已是最新版本”的问题，同版本发布新安装包也能及时提示更新。\n2. 优化更新检查连接的多个镜像，自动选择最新发布信息，减少旧缓存造成的漏检。\n3. 优化新版本提示，发现同版本新安装包时会显示“新构建”标识，方便确认已检测到本次更新。\n4. 版本保持 0.4.3（build 7），本次为同版本更新。",
+  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 优化设置页与发现、订阅页面的刷新逻辑，减少重复重绘，页面切换和滑动更流畅。\n2. 改进下载更新时的进度刷新方式，仅原地更新进度文字，减少下载过程中的卡顿。\n3. 优化日志记录方式，改为后台整理写入，降低日常使用时的卡顿。\n4. 版本保持 0.4.3（build 7），本次为同版本性能与体验更新。",
   "release_assets": [
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
-      "sha256": "63a3b0ff935f5306e29ef645e5220d2325d0883d93f1c231d04c804296a5cf2b"
+      "url": "https://qu.ax/x/Bwg71.zip",
+      "referer": "https://qu.ax/Bwg71",
+      "sha256": "ad9b17f3dff895f0197552809120d87400af370237ad75e1fc57a8a9bef38c5b"
     }
   ]
 }
