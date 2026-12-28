@@ -1,4 +1,5 @@
 name: Publish MOM Android Release
+# Supports MOM-Android release asset migration (remove_assets)
 
 on:
   push:
