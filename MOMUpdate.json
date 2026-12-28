@@ -1,10 +1,10 @@
 {
   "version": "0.12.2",
   "build": 139,
-  "source_hash": "104d66acfb77cf8c8b313c794f8d9f76f60e3821251808ad962e38c887e299df",
-  "ipa_sha256": "6b3f87a25bef3fed2849d7ed5d2353f45fdacb13d1672b20c507e1b47d6ded54",
+  "source_hash": "5a13ae59e694e07f70e1aacc3c2b1ff637bb363c922ee1108bd1ddc145aef47a",
+  "ipa_sha256": "a9716e6a94cda14f2c1fd054b07eb86f9166317ec3b2660c30536419a724699e",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.2/MOM-0.12.2.ipa",
   "published_at": "2026-12-26T16:07:51Z",
-  "updated_at": "2026-12-28T06:56:08Z",
-  "notes": "MOM 0.12.2 更新内容：\n1. 新增“MOM-Cloud”开关：开启后可通过云端加载 JAV、LTX 的列表、搜索、详情与封面，关闭后继续使用本机原有方式。\n2. 开启后 JAV 的 JavPlayPro、123AV 播放地址改由云端获取，无需在手机上重复过门；LTX 支持云端分页浏览和搜索。\n3. 优化云端与本机缓存隔离，切换开关后会自动刷新当前内容，避免旧数据混用。\n"
+  "updated_at": "2026-12-28T08:35:34Z",
+  "notes": "MOM 0.12.2 更新内容：\n1. 开启 MOM-Cloud 后，LTX 详情现在可以直接获取磁力与 ed2k 链接；缺少链接时打开详情会自动补全，领取次数用尽时会给出清晰提示。\n2. LTX 云端目录改为自动更新：定时拉取站点最新条目与总数，及时补充新增内容，并定期核对已下架内容，不再固定停留在旧数量。\n3. 云端封面加载提速，列表与详情封面显示更快；后台新增链接就绪数量、领取额度显示和手动刷新入口，日常管理更方便。\n"
 }

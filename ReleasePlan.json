@@ -1,9 +1,9 @@
 {
   "tag": "v0.12.2",
   "asset_name": "MOM-0.12.2.ipa",
-  "asset_url": "https://qu.ax/x/xijp2.zip",
-  "referer": "https://qu.ax/xijp2",
-  "sha256": "6b3f87a25bef3fed2849d7ed5d2353f45fdacb13d1672b20c507e1b47d6ded54",
+  "asset_url": "https://qu.ax/x/fU0fE.zip",
+  "referer": "https://qu.ax/fU0fE",
+  "sha256": "a9716e6a94cda14f2c1fd054b07eb86f9166317ec3b2660c30536419a724699e",
   "title": "MOM 0.12.2",
-  "notes": "MOM 0.12.2 更新内容：\n1. 新增“MOM-Cloud”开关：开启后可通过云端加载 JAV、LTX 的列表、搜索、详情与封面，关闭后继续使用本机原有方式。\n2. 开启后 JAV 的 JavPlayPro、123AV 播放地址改由云端获取，无需在手机上重复过门；LTX 支持云端分页浏览和搜索。\n3. 优化云端与本机缓存隔离，切换开关后会自动刷新当前内容，避免旧数据混用。\n"
+  "notes": "MOM 0.12.2 更新内容：\n1. 开启 MOM-Cloud 后，LTX 详情现在可以直接获取磁力与 ed2k 链接；缺少链接时打开详情会自动补全，领取次数用尽时会给出清晰提示。\n2. LTX 云端目录改为自动更新：定时拉取站点最新条目与总数，及时补充新增内容，并定期核对已下架内容，不再固定停留在旧数量。\n3. 云端封面加载提速，列表与详情封面显示更快；后台新增链接就绪数量、领取额度显示和手动刷新入口，日常管理更方便。\n"
 }
