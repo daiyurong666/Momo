@@ -1,14 +1,15 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 120Hz 高刷流畅度优化",
+  "title": "MOM-Android 0.4.4 (build 8) — 文件夹权限液态玻璃弹窗",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化高刷新率屏幕下的动画与滑动流畅度，支持 120Hz 高刷体验。\n2. 保持液态玻璃视觉与按压反馈，优化动态背景和多页面切换时的性能表现。\n3. 优化设置页下载更新时的进度刷新，减少卡顿，建议所有用户升级。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 首次启动的文件夹权限提示改为液态玻璃弹窗，界面更精致，观感与 iOS 保持一致。\n2. 点击「开启权限」后再进入系统授权，点「稍后再说」可暂时跳过，不再一启动就生硬跳转系统设置页。\n3. 优化弹窗显示与返回逻辑，从系统授权返回后自动判断权限状态。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "d990c0a9550e7165d06b834983d5c2b70e0abc618169f73602a8610ea8e30d5e"
+      "url": "https://qu.ax/x/qWw9V.zip",
+      "referer": "https://qu.ax/qWw9V",
+      "sha256": "492493ea2e86cd4a8cce0d75181df2bd6aca5020058c1d38c39abd987315a352"
     }
   ]
 }
