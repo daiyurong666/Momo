@@ -4,16 +4,16 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "e680fc48259641924e5c8aadc38a870942b431edb84109b64db0ebf1135ef02a",
-  "apk_size": 13515969,
+  "apk_sha256": "93cf84b36cfca1846859719afce8066819a2c7b1c083a3ed04e6ca04dd1dae61",
+  "apk_size": 13532353,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
     "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk"
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
-  "published_at": "2026-12-28T15:52:00Z",
-  "updated_at": "2026-12-28T23:52:20+08:00",
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 发现和订阅页的卡片恢复完整的 UiUi 原生液态玻璃效果，质感更通透。\n2. 优化长列表上下滑动体验，减少卡顿和掉帧，滚动更顺滑。\n3. 新增运行性能记录，方便定位和持续优化卡顿与掉帧问题。",
-  "build_id": "bf042fe475ef3754"
+  "published_at": "2026-12-28T17:10:00Z",
+  "updated_at": "2026-12-29T01:10:00+08:00",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化上下滑动流畅度，减少卡顿和掉帧。\n2. 修复买瓜等视频点击播放无反应的问题，并补充播放记录，异常时能更快定位原因。\n3. 优化页面性能记录，可直接看到真实帧率和卡顿原因。",
+  "build_id": "217651a1db52a0d8"
 }
