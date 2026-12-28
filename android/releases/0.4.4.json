@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 120Hz 卡顿优化",
+  "title": "MOM-Android 0.4.4 (build 8) — 上下滑动流畅优化",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化发现和订阅页面的封面加载，滚动更顺滑，减少卡顿和掉帧。\n2. 详情页和瀑布流排版加载更稳定，快速滑动时画面更跟手。\n3. 高刷新率屏幕适配更稳定，保留液态玻璃效果，整体操作更流畅。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化发现和订阅页上下滑动体验，长列表滚动更顺滑，减少卡顿和掉帧。\n2. 保留液态玻璃效果与高刷新率体验，页面切换和滑动更跟手。\n3. 继续优化页面滚动时的性能表现，整体使用更流畅。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "23601dac109fcdfc8ca275de9fb63a42e514b06c80afaf6c0c4c8850856e267e"
+      "url": "https://aka.doubaocdn.com/s/UbQ7DRB9Nw",
+      "sha256": "d38308bd7b155d3dd3f461133bf480e7ab9a1a0c793c8747eb31d4121bd72e04"
     }
   ]
 }
