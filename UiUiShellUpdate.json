@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.3",
   "build": 7,
-  "apk_sha256": "a695734808f1da032025d917657dc7d53c4258ba421d6c2a809bdde6e3a5c51f",
-  "apk_size": 13384897,
+  "apk_sha256": "e6b480e44c780a572778c71c78dd552600d91a683e66dac6d362200774d68d8a",
+  "apk_size": 13401281,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
@@ -13,6 +13,6 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.3",
   "published_at": "2026-12-25T07:14:00Z",
-  "updated_at": "2026-12-28T10:17:22+08:00",
-  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 修复黄果短剧排行无法显示的问题，热播、推荐、潜力榜单可正常加载。\n2. 黄果短剧线路按钮支持测速、自动选择、刷新线路、核对发布页和自定义线路，并可检测或删除失效线路。\n3. 黄果短剧详情页补齐播放按钮、封面信息、喜欢与设置、标签简介和选集网格。\n4. 51吃瓜详情页按新布局展示文章、播放视频与下载按钮、图文内容和分享。\n5. 源广场首次下载或导入需要积分时自动确认解锁，导入失败会显示余额或原因提示。\n6. 修复部分订阅包下载后解析失败的问题。\n7. 版本保持 0.4.3（build 7），本次为同版本更新。"
+  "updated_at": "2026-12-28T11:45:11+08:00",
+  "notes": "MOM Android 0.4.3（build 7）更新内容：\n1. 优化多个网站的人机验证与访问体验，遇到年龄确认、服务验证或风险检查时可以更顺畅地完成。\n2. 改进网站登录状态的保存与恢复，切换页面或重新进入后无需频繁重复验证。\n3. 提升验证页面的加载稳定性，减少卡顿与失败重试。\n4. 版本保持 0.4.3（build 7），本次为同版本更新。"
 }
