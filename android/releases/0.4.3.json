@@ -7,8 +7,7 @@
   "release_assets": [
     {
       "name": "UiUiShell-Android-0.4.3-release.apk",
-      "url": "https://qu.ax/x/Bwg71.zip",
-      "referer": "https://qu.ax/Bwg71",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.3/UiUiShell-Android-0.4.3-release.apk",
       "sha256": "ad9b17f3dff895f0197552809120d87400af370237ad75e1fc57a8a9bef38c5b"
     }
   ]
