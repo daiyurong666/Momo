@@ -70,8 +70,9 @@ jobs:
                                   member = next((n for n in archive.namelist() if os.path.basename(n) == name), None)
                                   if not member:
                                       raise SystemExit(f"archive does not contain {name}")
-                                  with open(dest, "wb") as handle:
-                                      handle.write(archive.read(member))
+                                  payload = archive.read(member)
+                              with open(dest, "wb") as handle:
+                                  handle.write(payload)
                           digest = hashlib.sha256()
                           with open(dest, "rb") as handle:
                               for chunk in iter(lambda: handle.read(1024 * 1024), b""):
