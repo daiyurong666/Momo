@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import glob, hashlib, json, os, subprocess, tempfile
+          import glob, hashlib, json, os, subprocess, tempfile, zipfile
           for path in sorted(glob.glob("android/releases/*.json")):
               with open(path, encoding="utf-8") as handle:
                   plan = json.load(handle)
@@ -60,7 +60,18 @@ jobs:
                       for asset in assets:
                           name = os.path.basename(asset["name"])
                           dest = os.path.join(tmp, name)
-                          subprocess.run(["curl", "-fL", "--retry", "3", "--retry-delay", "2", "-o", dest, asset["url"]], check=True)
+                          cmd = ["curl", "-fL", "--retry", "3", "--retry-delay", "2"]
+                          if asset.get("referer"):
+                              cmd += ["-e", str(asset["referer"]), "-A", "Mozilla/5.0"]
+                          cmd += ["-o", dest, asset["url"]]
+                          subprocess.run(cmd, check=True)
+                          if asset["url"].split("?")[0].lower().endswith(".zip"):
+                              with zipfile.ZipFile(dest) as archive:
+                                  member = next((n for n in archive.namelist() if os.path.basename(n) == name), None)
+                                  if not member:
+                                      raise SystemExit(f"archive does not contain {name}")
+                                  with open(dest, "wb") as handle:
+                                      handle.write(archive.read(member))
                           digest = hashlib.sha256()
                           with open(dest, "rb") as handle:
                               for chunk in iter(lambda: handle.read(1024 * 1024), b""):
