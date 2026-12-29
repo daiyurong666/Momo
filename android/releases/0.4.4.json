@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 按设备刷新率自适应与流畅度优化",
+  "title": "MOM-Android 0.4.4 (build 8) — 滚动流畅度与液态玻璃性能优化",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 按设备实际刷新率自动调节流畅度，减少卡顿和掉帧。\n2. 优化滑动与页面加载性能，保持液态玻璃效果不降级。\n3. 优化性能记录，出现卡顿时更容易看出原因。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 修复滑动时卡顿掉帧的问题，页面滚动更流畅。\n2. 优化液态玻璃效果的性能，保持原有材质与观感。\n3. 优化卡顿原因记录，方便继续排查流畅度问题。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "9e0be67352c728e45896d4c13ad1eab0303ced0d94e2a80506fe2e7409ccbe9f"
+      "url": "https://aka.doubaocdn.com/s/sU0NQbtfUM",
+      "sha256": "06d576a83a974acae5b5d4f512b1ca0883bda242ffeb7a775f70aa2f49245048"
     }
   ]
 }
