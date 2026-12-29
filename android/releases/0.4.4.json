@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 性能优化与流畅度修复",
+  "title": "MOM-Android 0.4.4 (build 8) — 播放内核与订阅体验更新",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化日志写入与页面数据读取，减少使用时的顿挫和卡顿。\n2. 优化设置、快闪与发现页面的刷新，页面切换和操作更顺滑。\n3. 保持原有液态玻璃材质与观感，使用更稳定。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 设置中新增「播放内核」，支持系统播放器、ExoPlayer 与 MPV，并可切换 MPV 硬件解码模式。\n2. 订阅页支持 BOX 条件筛选，Hub 播放更稳定。\n3. 优化页面切换与滚动流畅度，使用更顺畅。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "9c449a2bad18cca31bba934208fc6b83763175b5b3d90d44d0112ff279b26919"
+      "url": "https://aka.doubaocdn.com/s/5JHFQ5A7iV",
+      "sha256": "ae0284afb85ec6356866f0ac9311b3e0e6083095e18a09bb26ee554be8b00666"
     }
   ]
 }
