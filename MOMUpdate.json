@@ -1,10 +1,10 @@
 {
   "version": "0.12.4",
   "build": 141,
-  "source_hash": "ee899700e428c692438b6d896043d14427a7eda8ce568bd89f68a236db50e2d8",
-  "ipa_sha256": "eec08ab8462b6021be967c012c48b1d1c20b4caff902116669c1102d9e995d6f",
+  "source_hash": "9cb8c2400ee40f3970b7ca7bbf1f1d367ab6d4e08eb8cd27092ac09798c16412",
+  "ipa_sha256": "d216455e724ed59c09fa57429e19a8e46d16606be7b6cc9b257fe92150773864",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.4/MOM-0.12.4.ipa",
-  "published_at": "2026-12-29T01:25:00Z",
-  "updated_at": "2026-12-29T01:25:00Z",
-  "notes": "MOM 0.12.4 更新内容：\n1. 修复云模式下部分 LTX 资源详情一直提示暂无磁力 / ed2k 的问题，刷新链接可重新获取。\n2. 优化 JAV 详情页线路加载速度，打开详情后更快显示并允许点击播放。\n3. JavRanking 磁力资源新增支持 ed2k 与 LTX 标签，115 云播默认优先 LTX，其次无码 / 无码破解。\n4. 补充云端领取任务忙碌与额度用完时的提示，减少误以为没有资源的情况。"
+  "published_at": "2026-12-29T02:14:08Z",
+  "updated_at": "2026-12-29T02:14:08Z",
+  "notes": "MOM 0.12.4 更新内容：\n1. 修复 JAV 内置播放线路误包含 PikPak 的问题，内置线路面板更清晰。\n2. 在「115 云播」下方新增独立的「PikPak 播放」按钮，按需解析磁力/ed2k 后起播。\n3. JAV 磁力与 ed2k 资源列表新增显示「LTX 去码」等原始标签。\n4. 云端管理后台新增展示 JAV 磁力 / ed2k 链接、标签与一键复制。"
 }
