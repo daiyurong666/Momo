@@ -1,9 +1,9 @@
 {
   "tag": "v0.12.4",
   "asset_name": "MOM-0.12.4.ipa",
-  "asset_url": "https://qu.ax/x/vozbF.zip",
-  "referer": "https://qu.ax/vozbF",
-  "sha256": "eec08ab8462b6021be967c012c48b1d1c20b4caff902116669c1102d9e995d6f",
+  "asset_url": "https://qu.ax/x/qMgk5.zip",
+  "referer": "https://qu.ax/qMgk5",
+  "sha256": "d216455e724ed59c09fa57429e19a8e46d16606be7b6cc9b257fe92150773864",
   "title": "MOM 0.12.4",
-  "notes": "MOM 0.12.4 更新内容：\n1. 修复云模式下部分 LTX 资源详情一直提示暂无磁力 / ed2k 的问题，刷新链接可重新获取。\n2. 优化 JAV 详情页线路加载速度，打开详情后更快显示并允许点击播放。\n3. JavRanking 磁力资源新增支持 ed2k 与 LTX 标签，115 云播默认优先 LTX，其次无码 / 无码破解。\n4. 补充云端领取任务忙碌与额度用完时的提示，减少误以为没有资源的情况。"
+  "notes": "MOM 0.12.4 更新内容：\n1. 修复 JAV 内置播放线路误包含 PikPak 的问题，内置线路面板更清晰。\n2. 在「115 云播」下方新增独立的「PikPak 播放」按钮，按需解析磁力/ed2k 后起播。\n3. JAV 磁力与 ed2k 资源列表新增显示「LTX 去码」等原始标签。\n4. 云端管理后台新增展示 JAV 磁力 / ed2k 链接、标签与一键复制。"
 }
