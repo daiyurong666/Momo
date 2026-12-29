@@ -3,12 +3,12 @@
   "title": "MOM-Android 0.4.4 (build 8) — 性能优化与流畅度修复",
   "version": "0.4.4",
   "build": 8,
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 修复发现、订阅、快闪页面在播放与输入时反复刷新造成卡顿掉帧的问题。\n2. 优化列表与图片加载，滑动和翻页更顺滑。\n3. 保持原有液态玻璃材质与观感，播放与加载更稳定。",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 优化日志写入与页面数据读取，减少使用时的顿挫和卡顿。\n2. 优化设置、快闪与发现页面的刷新，页面切换和操作更顺滑。\n3. 保持原有液态玻璃材质与观感，使用更稳定。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "f503412bab807ae31e5d79dcfcb090e0dade7d8e7f5688c9fe0ca61af3b973ad"
+      "url": "https://aka.doubaocdn.com/s/W3RU3TqXc1",
+      "sha256": "9c449a2bad18cca31bba934208fc6b83763175b5b3d90d44d0112ff279b26919"
     }
   ]
 }
