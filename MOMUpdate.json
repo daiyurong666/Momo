@@ -1,10 +1,10 @@
 {
-  "version": "0.12.4",
-  "build": 141,
-  "source_hash": "b2ff075ce193e56e35354970ad20f81fb0ee6b591baa5c4fe6dba0c64d391abb",
-  "ipa_sha256": "45d26ae23b843343dd956e0e4880befe74375a492b4f7bc36314239d1890d011",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.4/MOM-0.12.4.ipa",
-  "published_at": "2026-12-29T03:17:27Z",
-  "updated_at": "2026-12-29T03:30:00Z",
-  "notes": "MOM 0.12.4 更新内容：\n1. JAV 详情新增 JavRanking 源站评论，可查看评分、点赞与全部评论并展开收起。\n2. JAV 磁力 / ed2k 列表默认只显示 2 条，超过 2 条支持展开全部与收起。\n3. 云端后台改用邮箱密码登录，安全性提升。\n4. 云端 JAV 支持 JavRanking 剧照与评论，后台封面按原图比例自适应显示。\n5. 云端刮削源已清理无法访问的站点，并移除 javplaypro。"
+  "version": "0.12.5",
+  "build": 142,
+  "source_hash": "92811d0f4da50717e74f8632188ffdb3f707210a2ff1a40fee99d63ee6b48402",
+  "ipa_sha256": "e23e112cf86cada622522753137a0559769acb7664fb3ea82d77d73c1ec88aeb",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.5/MOM-0.12.5.ipa",
+  "published_at": "2026-12-29T06:50:29Z",
+  "updated_at": "2026-12-29T06:50:29Z",
+  "notes": "MOM 0.12.5 更新内容：\n1. 修复开启 MOM-Cloud 后打开 JAV 偶发提示 TLS 连接失败的问题，网络异常时会自动切换可用线路。\n2. JAV 详情页评论支持长按复制整条评论，并显示复制结果提示。\n3. 评论中的磁力与 ed2k 链接会以蓝色带下划线显示，点击即可复制链接。"
 }
