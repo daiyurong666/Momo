@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "ae0284afb85ec6356866f0ac9311b3e0e6083095e18a09bb26ee554be8b00666",
-  "apk_size": 46276907,
+  "apk_sha256": "bbda022d2785e0f3d27fed0c117d779548a740fb9b09e8d6530cddd5839df0f9",
+  "apk_size": 46293291,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2026-12-29T15:50:53+08:00",
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 设置中新增「播放内核」，支持系统播放器、ExoPlayer 与 MPV，并可切换 MPV 硬件解码模式。\n2. 订阅页支持 BOX 条件筛选，Hub 播放更稳定。\n3. 优化页面切换与滚动流畅度，使用更顺畅。",
-  "build_id": "0292801013ddc76c"
+  "updated_at": "2026-12-29T16:59:52+08:00",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 修复打开 LTX 专区时长时间等待无响应的问题，列表可以更快显示。\n2. 优化加载中的提示动画，网络较慢时界面保持响应。\n3. 优化 LTX 专区大量卡片滚动与页面切换的流畅度。",
+  "build_id": "9e9c9a7f3d917bfc"
 }
