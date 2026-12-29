@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "06d576a83a974acae5b5d4f512b1ca0883bda242ffeb7a775f70aa2f49245048",
-  "apk_size": 13548737,
+  "apk_sha256": "717745ce18d72eb2cc9cf13ecb3971b40d18292f840eab758cfac35c441c477d",
+  "apk_size": 13483201,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2026-12-29T10:58:00+08:00",
-  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 修复滑动时卡顿掉帧的问题，页面滚动更流畅。\n2. 优化液态玻璃效果的性能，保持原有材质与观感。\n3. 优化卡顿原因记录，方便继续排查流畅度问题。",
-  "build_id": "b57b73bfad47bfcf"
+  "updated_at": "2026-12-29T11:10:00+08:00",
+  "notes": "MOM-Android 0.4.4（build 8）更新内容：\n1. 移除动态背景效果，界面改为简洁的系统纯色背景。\n2. 优化页面滑动流畅度，操作更顺滑。\n3. 保持原有液态玻璃材质与观感。",
+  "build_id": "fd6ad79a9dedc77a"
 }
