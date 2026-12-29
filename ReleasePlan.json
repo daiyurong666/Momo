@@ -1,9 +1,9 @@
 {
-  "tag": "v0.12.6",
-  "asset_name": "MOM-0.12.6.ipa",
-  "asset_url": "https://qu.ax/x/fsh0w.zip",
-  "referer": "https://qu.ax/fsh0w",
-  "sha256": "3e597a57de24b4572c73ca3310841ce34456d2aa40c0ba1f12d70a7676bf1b4b",
-  "title": "MOM 0.12.6",
-  "notes": "MOM 0.12.6 更新内容：\n1. 修复开启 MOM-Cloud 后 JAV 详情页剧照全部显示为同一张的问题。\n2. JAV 详情页剧照默认显示前 4 张，超过 4 张可点“更多”查看全部并左右滑动浏览。\n3. JAV 新增 SupJav 与 MissAV 播放线路，本机和云端模式都支持自动解析。\n4. JAV 首页新增 SupJav FC2 分类入口，自动归集标题含 FC2 的作品。"
+  "tag": "v0.12.7",
+  "asset_name": "MOM-0.12.7.ipa",
+  "asset_url": "https://qu.ax/x/94XOR.zip",
+  "referer": "https://qu.ax/94XOR",
+  "sha256": "e0ce562c0e8daf89b55b9fea022e94811cdb8240775fe43c10130769478dc8f3",
+  "title": "MOM 0.12.7",
+  "notes": "MOM 0.12.7 更新内容：\n1. 修复云端资源链接偶发提示任务较忙、无法领取磁力或 ed2k 的问题，等待后可直接返回链接。\n2. 修复 SupJav FC2 分类一直卡在自动过门的问题，需要人工验证时可直接打开验证页，通过后自动继续加载。\n3. 优化云模式与 SupJav 的等待体验，减少长时间转圈。"
 }

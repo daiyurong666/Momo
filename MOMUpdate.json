@@ -1,10 +1,10 @@
 {
-  "version": "0.12.6",
-  "build": 143,
-  "source_hash": "44edc415a26d3961251f77b6f6bc92e990c197d8b3cc2e09a81bb97e28b4acb8",
-  "ipa_sha256": "3e597a57de24b4572c73ca3310841ce34456d2aa40c0ba1f12d70a7676bf1b4b",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.6/MOM-0.12.6.ipa",
-  "published_at": "2026-12-29T08:03:00Z",
-  "updated_at": "2026-12-29T08:03:00Z",
-  "notes": "MOM 0.12.6 更新内容：\n1. 修复开启 MOM-Cloud 后 JAV 详情页剧照全部显示为同一张的问题。\n2. JAV 详情页剧照默认显示前 4 张，超过 4 张可点“更多”查看全部并左右滑动浏览。\n3. JAV 新增 SupJav 与 MissAV 播放线路，本机和云端模式都支持自动解析。\n4. JAV 首页新增 SupJav FC2 分类入口，自动归集标题含 FC2 的作品。"
+  "version": "0.12.7",
+  "build": 144,
+  "source_hash": "4e6801fbca83cfe258339917b9e75a8873a7e816a493a91864e2243d0d7120a6",
+  "ipa_sha256": "e0ce562c0e8daf89b55b9fea022e94811cdb8240775fe43c10130769478dc8f3",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.7/MOM-0.12.7.ipa",
+  "published_at": "2026-12-29T09:51:20Z",
+  "updated_at": "2026-12-29T09:51:20Z",
+  "notes": "MOM 0.12.7 更新内容：\n1. 修复云端资源链接偶发提示任务较忙、无法领取磁力或 ed2k 的问题，等待后可直接返回链接。\n2. 修复 SupJav FC2 分类一直卡在自动过门的问题，需要人工验证时可直接打开验证页，通过后自动继续加载。\n3. 优化云模式与 SupJav 的等待体验，减少长时间转圈。"
 }
