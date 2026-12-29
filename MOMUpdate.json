@@ -1,10 +1,10 @@
 {
   "version": "0.12.4",
   "build": 141,
-  "source_hash": "9cb8c2400ee40f3970b7ca7bbf1f1d367ab6d4e08eb8cd27092ac09798c16412",
-  "ipa_sha256": "d216455e724ed59c09fa57429e19a8e46d16606be7b6cc9b257fe92150773864",
+  "source_hash": "b2ff075ce193e56e35354970ad20f81fb0ee6b591baa5c4fe6dba0c64d391abb",
+  "ipa_sha256": "45d26ae23b843343dd956e0e4880befe74375a492b4f7bc36314239d1890d011",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.4/MOM-0.12.4.ipa",
-  "published_at": "2026-12-29T02:14:08Z",
-  "updated_at": "2026-12-29T02:14:08Z",
-  "notes": "MOM 0.12.4 更新内容：\n1. 修复 JAV 内置播放线路误包含 PikPak 的问题，内置线路面板更清晰。\n2. 在「115 云播」下方新增独立的「PikPak 播放」按钮，按需解析磁力/ed2k 后起播。\n3. JAV 磁力与 ed2k 资源列表新增显示「LTX 去码」等原始标签。\n4. 云端管理后台新增展示 JAV 磁力 / ed2k 链接、标签与一键复制。"
+  "published_at": "2026-12-29T03:17:27Z",
+  "updated_at": "2026-12-29T03:30:00Z",
+  "notes": "MOM 0.12.4 更新内容：\n1. JAV 详情新增 JavRanking 源站评论，可查看评分、点赞与全部评论并展开收起。\n2. JAV 磁力 / ed2k 列表默认只显示 2 条，超过 2 条支持展开全部与收起。\n3. 云端后台改用邮箱密码登录，安全性提升。\n4. 云端 JAV 支持 JavRanking 剧照与评论，后台封面按原图比例自适应显示。\n5. 云端刮削源已清理无法访问的站点，并移除 javplaypro。"
 }
