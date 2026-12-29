@@ -1,10 +1,10 @@
 {
-  "version": "0.12.3",
-  "build": 140,
-  "source_hash": "5d85f96067a647f8292e68400378fa93124412d1009dce2acc1d949c4273a3d5",
-  "ipa_sha256": "3aaede49cf7d8f176149f811f05cb230243de892b6dafa4d4d6d1cfd37ba6f43",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.3/MOM-0.12.3.ipa",
-  "published_at": "2026-12-28T16:49:29Z",
-  "updated_at": "2026-12-28T16:49:29Z",
-  "notes": "MOM 0.12.3 更新内容：\n1. 云端模式新增支持 JavPlayPro、JavDay、Jable、123AV 四个播放源，打开详情即可自动解析并切换线路。\n2. 优化云端播放线路的播放列表与分片缓存，热门线路首段起播更快、重复播放更顺畅。\n3. 修复部分番号在云端补抓播放源后不返回作品信息的问题。\n4. 优化 123AV 云端播放兼容性，手机端会自动带上播放所需的请求信息。\n"
+  "version": "0.12.4",
+  "build": 141,
+  "source_hash": "ee899700e428c692438b6d896043d14427a7eda8ce568bd89f68a236db50e2d8",
+  "ipa_sha256": "eec08ab8462b6021be967c012c48b1d1c20b4caff902116669c1102d9e995d6f",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.4/MOM-0.12.4.ipa",
+  "published_at": "2026-12-29T01:25:00Z",
+  "updated_at": "2026-12-29T01:25:00Z",
+  "notes": "MOM 0.12.4 更新内容：\n1. 修复云模式下部分 LTX 资源详情一直提示暂无磁力 / ed2k 的问题，刷新链接可重新获取。\n2. 优化 JAV 详情页线路加载速度，打开详情后更快显示并允许点击播放。\n3. JavRanking 磁力资源新增支持 ed2k 与 LTX 标签，115 云播默认优先 LTX，其次无码 / 无码破解。\n4. 补充云端领取任务忙碌与额度用完时的提示，减少误以为没有资源的情况。"
 }
