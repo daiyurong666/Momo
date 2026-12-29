@@ -1,9 +1,9 @@
 {
-  "tag": "v0.12.8",
-  "asset_name": "MOM-0.12.8.ipa",
-  "asset_url": "https://qu.ax/x/i4ORB.zip",
-  "referer": "https://qu.ax/i4ORB",
-  "sha256": "c43d9656fe0f0845b537569d0db70f0130d336787f04108dc445447a5197ae33",
-  "title": "MOM 0.12.8",
-  "notes": "MOM 0.12.8 更新内容：\n1. 移除 SupJav 与 MissAV 相关播放入口、快捷入口和云端解析，恢复原有播放线路。\n2. 快闪每次打开和刷新都会随机换一批视频，并自动排除重复内容。\n3. 优化云端 LTX 资源链接领取等待，提升刷新稳定性。"
+  "tag": "v0.12.9",
+  "asset_name": "MOM-0.12.9.ipa",
+  "asset_url": "https://qu.ax/x/ZKlYX.zip",
+  "referer": "https://qu.ax/ZKlYX",
+  "sha256": "e1e5d30a66bb9182398a0bc050ca7a75a56f069430354109f43ceeba16170097",
+  "title": "MOM 0.12.9",
+  "notes": "MOM 0.12.9 更新内容：\n1. 新增云端 Peach 刮削抓取与自动过门，刮削更快更稳。\n2. 新增云端快闪随机推荐，每次打开和刷新不重复；云端不可用时自动切回本机加载。\n3. 新增云端目录导入、模块解析、图片加速与远程配置开关，并清理旧版残留。"
 }
