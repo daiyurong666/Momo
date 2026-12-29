@@ -1,10 +1,10 @@
 {
-  "version": "0.12.7",
-  "build": 144,
-  "source_hash": "4e6801fbca83cfe258339917b9e75a8873a7e816a493a91864e2243d0d7120a6",
-  "ipa_sha256": "e0ce562c0e8daf89b55b9fea022e94811cdb8240775fe43c10130769478dc8f3",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.7/MOM-0.12.7.ipa",
-  "published_at": "2026-12-29T09:51:20Z",
-  "updated_at": "2026-12-29T09:51:20Z",
-  "notes": "MOM 0.12.7 更新内容：\n1. 修复云端资源链接偶发提示任务较忙、无法领取磁力或 ed2k 的问题，等待后可直接返回链接。\n2. 修复 SupJav FC2 分类一直卡在自动过门的问题，需要人工验证时可直接打开验证页，通过后自动继续加载。\n3. 优化云模式与 SupJav 的等待体验，减少长时间转圈。"
+  "version": "0.12.8",
+  "build": 145,
+  "source_hash": "63e05aaec74e87d76087d65f7bf769d049860abec92c809006a1bb0ddfcc0eb6",
+  "ipa_sha256": "c43d9656fe0f0845b537569d0db70f0130d336787f04108dc445447a5197ae33",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.8/MOM-0.12.8.ipa",
+  "published_at": "2026-12-29T13:07:25Z",
+  "updated_at": "2026-12-29T13:07:25Z",
+  "notes": "MOM 0.12.8 更新内容：\n1. 移除 SupJav 与 MissAV 相关播放入口、快捷入口和云端解析，恢复原有播放线路。\n2. 快闪每次打开和刷新都会随机换一批视频，并自动排除重复内容。\n3. 优化云端 LTX 资源链接领取等待，提升刷新稳定性。"
 }
