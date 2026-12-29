@@ -1,10 +1,10 @@
 {
   "version": "0.12.9",
   "build": 146,
-  "source_hash": "ea22905136685634685da700a54cd919f347cdc4c253a589f0597a65a0f4b233",
-  "ipa_sha256": "e1e5d30a66bb9182398a0bc050ca7a75a56f069430354109f43ceeba16170097",
+  "source_hash": "b653c20d98e1cb084bc8f127b284fcccec5c06fed149c1e09bb0002a968b6ef3",
+  "ipa_sha256": "0de86d7adf6e654defc43063a237a24debd652c6842174b75edd98d272b1fd64",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.9/MOM-0.12.9.ipa",
-  "published_at": "2026-12-29T15:24:00Z",
-  "updated_at": "2026-12-29T15:24:00Z",
-  "notes": "MOM 0.12.9 更新内容：\n1. 新增云端 Peach 刮削抓取与自动过门，刮削更快更稳。\n2. 新增云端快闪随机推荐，每次打开和刷新不重复；云端不可用时自动切回本机加载。\n3. 新增云端目录导入、模块解析、图片加速与远程配置开关，并清理旧版残留。"
+  "published_at": "2026-12-29T16:19:31Z",
+  "updated_at": "2026-12-29T16:19:31Z",
+  "notes": "MOM 0.12.9 更新内容：\n1. 优化快闪加载速度，云端不可用时直接切换本机线路，不再重复等待。\n2. 优化刮削和列表加载，网络繁忙时更快恢复，减少重复请求。\n3. 优化图片与云服务稳定性，修复部分封面缓存冲突问题。"
 }
