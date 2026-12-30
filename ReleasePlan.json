@@ -1,9 +1,9 @@
 {
   "tag": "v0.12.9",
   "asset_name": "MOM-0.12.9.ipa",
-  "asset_url": "https://qu.ax/x/ANsyB.zip",
-  "referer": "https://qu.ax/ANsyB",
-  "sha256": "7e6723dbeb3e6df01961b6cfbfe7e4ecd561fc4218429274c44f8faaef08e8ff",
+  "asset_url": "https://qu.ax/x/o0ybx.zip",
+  "referer": "https://qu.ax/o0ybx",
+  "sha256": "a2a31c9f96a3e8aebd67c7b33ce04f9e696c7b8ac2c3a91b0f93a9219567eba3",
   "title": "MOM 0.12.9",
-  "notes": "MOM 0.12.9 更新内容：\n1. 修复动态背景偶尔静止不动的问题，页面切换更自然。\n2. 优化详情页播放按钮刷新频率，减少无意义耗电与卡顿。\n3. 新增 123AV-FC2 作品列表，支持本机与云端自动获取和播放。"
+  "notes": "MOM 0.12.9 更新内容：\n1. 修复动态背景偶尔静止不动的问题，页面切换更自然。\n2. 优化详情页播放按钮刷新频率，减少无意义耗电与卡顿。\n3. 新增 123AV-FC2 作品列表，支持本机与云端自动获取和播放。\n4. MOM-Cloud 云服务改为默认开启，可在设置中随时关闭。"
 }
