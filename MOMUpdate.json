@@ -1,10 +1,10 @@
 {
   "version": "0.13.0",
   "build": 147,
-  "source_hash": "92afbb2a8c20a1272930db2a3a1c31acf3dbf0fd456e200cc3ce33cce5e721d3",
-  "ipa_sha256": "8f160688a5e0bcc878c3f326aa15affe9c63bc85fdfc750f955709d608ad93bb",
+  "source_hash": "6ed17a7b3c8d08598fa95837b34d38bb2940e954d0f966f293d25ae3beb9b78a",
+  "ipa_sha256": "d8164d4969f2a965c61ecbcc5bd9339bd776183934a08cc7868cd5ebf4067842",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.0/MOM-0.13.0.ipa",
   "published_at": "2026-12-30T04:22:04Z",
-  "updated_at": "2026-12-30T04:22:04Z",
-  "notes": "MOM 0.13.0 更新内容：\n1. 修复 LTX 封面显示灰色占位图的问题，封面加载更稳定、更清晰。\n2. 优化 LTX 详情页链接获取，打开详情后更快拿到磁力 / ed2k 链接。\n3. 修复 51吃瓜分类按钮颜色异常，恢复默认深浅色样式。\n4. 优化 LTX 详情页「115 云播」按钮排版，图标、标题与说明文字更整齐。"
+  "updated_at": "2026-12-30T10:17:30Z",
+  "notes": "MOM 0.13.0 更新内容：\n1. 新增「发现 - LTX精选」，支持日热度榜、周热度榜、销量榜三榜切换与封面瀑布流浏览。\n2. 新增 LTX 高分推荐，带 LTX 标签，支持封面、剧照、磁力与 ed2k 链接，并优先展示 LTX 线路。\n3. 优化云端线路读取与后台稳定性，后台恢复可用，详情与播放地址获取更稳定。"
 }
