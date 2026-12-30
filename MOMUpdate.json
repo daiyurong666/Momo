@@ -1,10 +1,10 @@
 {
   "version": "0.12.9",
   "build": 146,
-  "source_hash": "b653c20d98e1cb084bc8f127b284fcccec5c06fed149c1e09bb0002a968b6ef3",
-  "ipa_sha256": "0de86d7adf6e654defc43063a237a24debd652c6842174b75edd98d272b1fd64",
+  "source_hash": "e53f145bf8dac0c454a9d12ad1b6bbe7cc42a86ab12ea70334babfe92eafe6a4",
+  "ipa_sha256": "10c48196c594f48a855287b2f69e690181f30b94dd8420510191b7a5828b1533",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.9/MOM-0.12.9.ipa",
   "published_at": "2026-12-29T16:19:31Z",
-  "updated_at": "2026-12-29T16:19:31Z",
-  "notes": "MOM 0.12.9 更新内容：\n1. 优化快闪加载速度，云端不可用时直接切换本机线路，不再重复等待。\n2. 优化刮削和列表加载，网络繁忙时更快恢复，减少重复请求。\n3. 优化图片与云服务稳定性，修复部分封面缓存冲突问题。"
+  "updated_at": "2026-12-30T01:03:14Z",
+  "notes": "MOM 0.12.9 更新内容：\n1. 优化页面背景和切换动画，后台或遮挡时不再占用性能。\n2. 优化下载、快闪、搜索和列表加载，操作更顺畅。\n3. 优化播放器起播与云端访问，减少等待、提升稳定性。"
 }
