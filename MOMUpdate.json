@@ -1,10 +1,10 @@
 {
-  "version": "0.12.9",
-  "build": 146,
-  "source_hash": "0ff39eb2728d83f4b73cf7f210cfe6d9ffc002c86480dc0d6c1a9ed80c9e1def",
-  "ipa_sha256": "a2a31c9f96a3e8aebd67c7b33ce04f9e696c7b8ac2c3a91b0f93a9219567eba3",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.9/MOM-0.12.9.ipa",
-  "published_at": "2026-12-29T16:19:31Z",
-  "updated_at": "2026-12-30T03:49:10Z",
-  "notes": "MOM 0.12.9 更新内容：\n1. 修复动态背景偶尔静止不动的问题，页面切换更自然。\n2. 优化详情页播放按钮刷新频率，减少无意义耗电与卡顿。\n3. 新增 123AV-FC2 作品列表，支持本机与云端自动获取和播放。\n4. MOM-Cloud 云服务改为默认开启，可在设置中随时关闭。\n5. 云端 LTX 账号池支持自动轮换，链接领取不再受单账号每日额度限制。"
+  "version": "0.13.0",
+  "build": 147,
+  "source_hash": "92afbb2a8c20a1272930db2a3a1c31acf3dbf0fd456e200cc3ce33cce5e721d3",
+  "ipa_sha256": "8f160688a5e0bcc878c3f326aa15affe9c63bc85fdfc750f955709d608ad93bb",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.0/MOM-0.13.0.ipa",
+  "published_at": "2026-12-30T04:22:04Z",
+  "updated_at": "2026-12-30T04:22:04Z",
+  "notes": "MOM 0.13.0 更新内容：\n1. 修复 LTX 封面显示灰色占位图的问题，封面加载更稳定、更清晰。\n2. 优化 LTX 详情页链接获取，打开详情后更快拿到磁力 / ed2k 链接。\n3. 修复 51吃瓜分类按钮颜色异常，恢复默认深浅色样式。\n4. 优化 LTX 详情页「115 云播」按钮排版，图标、标题与说明文字更整齐。"
 }
