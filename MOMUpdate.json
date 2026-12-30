@@ -1,10 +1,10 @@
 {
   "version": "0.12.9",
   "build": 146,
-  "source_hash": "e53f145bf8dac0c454a9d12ad1b6bbe7cc42a86ab12ea70334babfe92eafe6a4",
-  "ipa_sha256": "10c48196c594f48a855287b2f69e690181f30b94dd8420510191b7a5828b1533",
+  "source_hash": "897d6a98bc569e9e62c778794f5f0440204ce707f5d70b84ca953d9d71d54190",
+  "ipa_sha256": "7e6723dbeb3e6df01961b6cfbfe7e4ecd561fc4218429274c44f8faaef08e8ff",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.12.9/MOM-0.12.9.ipa",
   "published_at": "2026-12-29T16:19:31Z",
-  "updated_at": "2026-12-30T01:03:14Z",
-  "notes": "MOM 0.12.9 更新内容：\n1. 优化页面背景和切换动画，后台或遮挡时不再占用性能。\n2. 优化下载、快闪、搜索和列表加载，操作更顺畅。\n3. 优化播放器起播与云端访问，减少等待、提升稳定性。"
+  "updated_at": "2026-12-30T02:03:55Z",
+  "notes": "MOM 0.12.9 更新内容：\n1. 修复动态背景偶尔静止不动的问题，页面切换更自然。\n2. 优化详情页播放按钮刷新频率，减少无意义耗电与卡顿。\n3. 新增 123AV-FC2 作品列表，支持本机与云端自动获取和播放。"
 }
