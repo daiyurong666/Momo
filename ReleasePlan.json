@@ -1,9 +1,9 @@
 {
   "tag": "v0.12.9",
   "asset_name": "MOM-0.12.9.ipa",
-  "asset_url": "https://qu.ax/x/KW27i.zip",
-  "referer": "https://qu.ax/KW27i",
-  "sha256": "10c48196c594f48a855287b2f69e690181f30b94dd8420510191b7a5828b1533",
+  "asset_url": "https://qu.ax/x/ANsyB.zip",
+  "referer": "https://qu.ax/ANsyB",
+  "sha256": "7e6723dbeb3e6df01961b6cfbfe7e4ecd561fc4218429274c44f8faaef08e8ff",
   "title": "MOM 0.12.9",
-  "notes": "MOM 0.12.9 更新内容：\n1. 优化页面背景和切换动画，后台或遮挡时不再占用性能。\n2. 优化下载、快闪、搜索和列表加载，操作更顺畅。\n3. 优化播放器起播与云端访问，减少等待、提升稳定性。"
+  "notes": "MOM 0.12.9 更新内容：\n1. 修复动态背景偶尔静止不动的问题，页面切换更自然。\n2. 优化详情页播放按钮刷新频率，减少无意义耗电与卡顿。\n3. 新增 123AV-FC2 作品列表，支持本机与云端自动获取和播放。"
 }
