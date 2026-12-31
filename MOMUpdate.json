@@ -1,15 +1,15 @@
 {
-  "version": "0.13.1",
-  "build": 148,
-  "source_hash": "5f4191f95deaf5362d2f01dc3f1d0fbde5b93e3b5b09d320942e7fd3d48f054a",
-  "ipa_sha256": "2afd0d3012ea4f2e6f395b9d3de15fada2c3c89761bfd87b58018f2e6ff45003",
-  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.1/MOM-0.13.1.ipa",
+  "version": "0.13.2",
+  "build": 149,
+  "source_hash": "ad231b6b4ef756fe47be4dee2ea8c23409922db0e7500cfc903d60d8c33802da",
+  "ipa_sha256": "f4ff73123757bfc73b6f6f63e267efe8a3af89eedc48db102894fe1fd60849cc",
+  "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa",
   "published_at": "2026-12-30T04:22:04Z",
-  "updated_at": "2026-12-31T09:32:49Z",
-  "notes": "MOM 0.13.1 更新内容：\n1. 修复主页面的动态背景不显示、变成黑色背景的问题。\n2. 修复详情页不显示动态背景的问题，详情页与列表页背景保持一致。\n3. 修复从详情页返回封面页时画面缩小、出现黑边的问题。\n4. 根页与详情页统一使用同一套动态背景，切换深浅模式或动态背景样式后立即生效。",
+  "updated_at": "2026-12-31T11:12:39Z",
+  "notes": "MOM 0.13.2 更新内容：\n1. 修复从详情页返回封面页时画面缩小、出现黑边的问题。\n2. 修复主页面动态背景在转场过程中被缩小裁切的问题，转场时背景保持铺满整屏。\n3. 修复详情页动态背景显示不一致的问题，详情页与主页面背景保持连续。\n4. 优化动态背景底板刷新，启动后及切换深浅模式、背景样式后立即生效。",
   "ipa_urls": [
-    "https://github.com/daiyurong666/Momo/releases/download/v0.13.1/MOM-0.13.1.ipa",
-    "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.1/MOM-0.13.1.ipa",
-    "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/v0.13.1/MOM-0.13.1.ipa"
+    "https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa",
+    "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa",
+    "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa"
   ]
 }
