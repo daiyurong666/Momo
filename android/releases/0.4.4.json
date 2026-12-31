@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 设置页花屏修复",
+  "title": "MOM-Android 0.4.4 (build 8) — 订阅界面与源广场流畅修复",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 修复小米15设置页花屏、文字重叠的问题，设置页显示恢复正常。",
+  "notes": "1. 修复订阅广场滑动卡顿，长列表只加载当前可见封面卡片；2. 修复订阅页与订阅广场仍显示旧版列表的问题，统一为三列海报封面；3. 修复 BOX 订阅详情无法进入来源内容的问题，并补齐分享、重新加载与删除菜单。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "578ce0b65fa4772dd69859e77f038cfdb4a0e8d7d36e63d1a9994160855dc3b7"
+      "url": "https://aka.doubaocdn.com/s/CxGzdjKUDp",
+      "sha256": "1d8ba88418a3f995efdd847ab8ef6053f7ad6e62cdf3ecba793440c2b3ed9291"
     }
   ]
 }
