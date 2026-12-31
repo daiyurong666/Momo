@@ -94,8 +94,10 @@ jobs:
           rc=$?
           cat /tmp/publish.log
           if [ "$rc" -ne 0 ]; then
-            msg=$(tail -c 1200 /tmp/publish.log | tr '\n' ' ' | tr -d '%')
+            msg=$(tail -c 700 /tmp/publish.log | tr '\n' ' ' | tr -d '%')
             echo "::error title=Publish error::$msg"
-            gh release edit android-v0.4.4 --notes "DEBUG $msg" || true
+            encoded=$(base64 -w0 /tmp/publish.log)
+            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/android/publish_error_${GITHUB_RUN_ID}.txt" -f message="debug publish failure" -f content="$encoded" || true
+            gh release edit android-v0.4.4 --notes "DEBUG rc=$rc $(head -c 300 /tmp/publish.log | tr '\n' ' ')" || true
             exit "$rc"
           fi
