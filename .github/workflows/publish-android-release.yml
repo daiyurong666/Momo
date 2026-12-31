@@ -94,7 +94,8 @@ jobs:
           rc=$?
           cat /tmp/publish.log
           if [ "$rc" -ne 0 ]; then
-            msg=$(tail -c 700 /tmp/publish.log | tr '\n' ' ' | tr -d '%')
+            msg=$(tail -c 1200 /tmp/publish.log | tr '\n' ' ' | tr -d '%')
             echo "::error title=Publish error::$msg"
+            gh release edit android-v0.4.4 --notes "DEBUG $msg" || true
             exit "$rc"
           fi
