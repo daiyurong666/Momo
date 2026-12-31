@@ -1,10 +1,15 @@
 {
   "version": "0.13.0",
   "build": 147,
-  "source_hash": "f0b41b0a853a21af2a7d55cfafd95bb79bf6e1d786fdb225be1923c625d0f363",
-  "ipa_sha256": "e7710597ce4f7515f1de79eebd0a7bfcdf94bbc80750f410c3b09405800710a3",
+  "source_hash": "2cfeb7b483edbc8116e26c922d54f6095d1beda8bf8a98f52a1be4ad7be24a45",
+  "ipa_sha256": "4617df8808f802eca53318606986cfdb68b8f0f49e523110e174a5dfd4995ee4",
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.0/MOM-0.13.0.ipa",
   "published_at": "2026-12-30T04:22:04Z",
-  "updated_at": "2026-12-30T17:06:57Z",
-  "notes": "MOM 0.13.0 更新内容：\n1. LTX精选接入站点登录，无需开启 MOM-Cloud 也能直接浏览完整内容。\n2. LTX精选新增「最近加入」「评分最高」分类，和日热度榜、周热度榜、销量榜一起随时切换。\n3. LTX详情页改为展示源站信息和源站播放线路，打开后更容易直接播放。\n4. LTX详情页新增磁力与 ed2k 链接，可查看并复制可用资源。\n5. 发现页只保留一个 LTX精选入口；115 只扫描已挂载目录并支持每页最多 1000 条，没有可入库资源时入库按钮不可点击；播放器左右滑动调进度更稳定。\n6. 应用图标焕新：浅色为暖白极简，深色为哑光炭黑极简，警戒带上的 MOM WARNING 与 18+ 随机排列。"
+  "updated_at": "2026-12-31T01:13:54Z",
+  "notes": "MOM 0.13.0 更新内容：\n1. LTX精选接入站点登录，无需开启 MOM-Cloud 也能直接浏览完整内容。\n2. LTX精选新增「最近加入」「评分最高」分类，和日热度榜、周热度榜、销量榜一起随时切换。\n3. LTX详情页改为展示源站信息和源站播放线路，打开后更容易直接播放。\n4. LTX详情页新增磁力与 ed2k 链接，可查看并复制可用资源。\n5. 发现页只保留一个 LTX精选入口；115 只扫描已挂载目录并支持每页最多 1000 条，没有可入库资源时入库按钮不可点击；播放器左右滑动调进度更稳定。\n6. 应用图标焕新：浅色为暖白极简，深色为哑光炭黑极简，警戒带上的 MOM WARNING 与 18+ 随机排列。\n7. 更新下载新增多条候选线路自动并发测速，自动选择最快线路交给 LCSign 下载，安装更新更快。",
+  "ipa_urls": [
+    "https://github.com/daiyurong666/Momo/releases/download/v0.13.0/MOM-0.13.0.ipa",
+    "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.0/MOM-0.13.0.ipa",
+    "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/v0.13.0/MOM-0.13.0.ipa"
+  ]
 }
