@@ -1,13 +1,13 @@
 {
   "version": "0.13.2",
   "build": 149,
-  "source_hash": "3d46117a75b846687c00cc21198096935166f86440ac10dd4538f1d93f1d8e44",
-  "ipa_sha256": "82b4c8379cb538e7628dfa2b2cfa8664ef0bfd2d0076681b64133f0b8ed74dc1",
-  "ipa_size": 27818154,
+  "source_hash": "5ec176d4190a87d442074ebe7f8a5c5dd6186add8d4a82cbee6416365c788b2d",
+  "ipa_sha256": "e7311e2eb16a9bb35faabfb1a77e1f13832bf57156d6f7e467a7d8faa6197447",
+  "ipa_size": 27820937,
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa",
   "published_at": "2026-12-30T04:22:04Z",
-  "updated_at": "2026-12-31T11:43:18Z",
-  "notes": "MOM 0.13.2 更新内容：\n1. 修复主页面动态背景显示为纯黑的问题，启动后背景恢复正常。\n2. 修复从详情页返回时画面缩小、四周出现黑边的问题，返回过程保持全屏稳定。\n3. 统一详情页与主页面的动态背景显示，页面切换更自然。",
+  "updated_at": "2026-12-31T12:04:35Z",
+  "notes": "MOM 0.13.2 更新内容：\n1. 恢复详情页原生缩放转场，点击封面或卡片进入详情、返回时继续使用系统缩放动画。\n2. 修复缩放转场时窗口底板发黑的问题，根页缩放时四周显示同一张动态背景，不再出现黑边。\n3. 统一主页面与详情页的动态背景显示，启动及切换深浅模式、背景样式后保持连续。",
   "ipa_urls": [
     "https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa",
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.2/MOM-0.13.2.ipa",
