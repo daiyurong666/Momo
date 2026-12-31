@@ -1,13 +1,13 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 订阅界面与更新说明优化",
+  "title": "MOM-Android 0.4.4 (build 8) — 订阅界面、51吃瓜与更新说明优化",
   "version": "0.4.4",
   "build": 8,
   "notes": "1. 检查更新与更新说明只展示本次更新的内容，不再附带历史全部更新记录;2. 修复 51吃瓜部分内容详情和播放加载失败的问题，内容加载更稳定;3. Hub 与 BOX 导入订阅后的封面列表、分类按钮、详情页布局和操作按钮，改为与黄果短剧一致的样式。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://aka.doubaocdn.com/s/PJtoL1Ovgb",
+      "url": "https://aka.doubaocdn.com/s/cKP09ql6mG",
       "sha256": "cfdbe6edef3c5a3a1e9bbeccd601f574b04fc6350c3bad30a675df9b39634e97"
     }
   ]
