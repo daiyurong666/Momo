@@ -39,8 +39,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          set -uo pipefail
-          python3 - <<'PY' > /tmp/publish.log 2>&1
+          set -euo pipefail
+          python3 - <<'PY'
           import glob, hashlib, json, os, subprocess, tempfile, zipfile
           for path in sorted(glob.glob("android/releases/*.json")):
               with open(path, encoding="utf-8") as handle:
@@ -61,13 +61,11 @@ jobs:
                       for asset in assets:
                           name = os.path.basename(asset["name"])
                           dest = os.path.join(tmp, name)
-                          cmd = ["curl", "-4", "-fL", "-S", "--connect-timeout", "15", "--max-time", "180", "--retry", "3", "--retry-all-errors", "--retry-delay", "2", "--retry-max-time", "240"]
+                          cmd = ["curl", "-fL", "--retry", "3", "--retry-delay", "2"]
                           if asset.get("referer"):
                               cmd += ["-e", str(asset["referer"]), "-A", "Mozilla/5.0"]
                           cmd += ["-o", dest, asset["url"]]
-                          proc = subprocess.run(cmd, capture_output=True, text=True)
-                          if proc.returncode != 0:
-                              raise SystemExit(f"curl failed rc={proc.returncode} url={asset['url']} stderr={proc.stderr[-500:]}")
+                          subprocess.run(cmd, check=True)
                           if asset["url"].split("?")[0].lower().endswith(".zip"):
                               with zipfile.ZipFile(dest) as archive:
                                   member = next((n for n in archive.namelist() if os.path.basename(n) == name), None)
@@ -91,13 +89,3 @@ jobs:
                   if stale and all(os.path.basename(str(a["name"])) != stale for a in assets):
                       subprocess.run(["gh", "release", "delete-asset", tag, stale, "--yes"], check=False)
           PY
-          rc=$?
-          cat /tmp/publish.log
-          if [ "$rc" -ne 0 ]; then
-            msg=$(tail -c 700 /tmp/publish.log | tr '\n' ' ' | tr -d '%')
-            echo "::error title=Publish error::$msg"
-            encoded=$(base64 -w0 /tmp/publish.log)
-            gh api -X PUT "repos/${GITHUB_REPOSITORY}/contents/android/publish_error_${GITHUB_RUN_ID}.txt" -f message="debug publish failure" -f content="$encoded" || true
-            gh release edit android-v0.4.4 --notes "DEBUG rc=$rc $(head -c 300 /tmp/publish.log | tr '\n' ' ')" || true
-            exit "$rc"
-          fi
