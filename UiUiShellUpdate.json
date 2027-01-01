@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "1ebf5affc7b04df0d03c4ecd79cd3b70d796d44d2e99ce32f11547e72f03a75b",
-  "apk_size": 22647643,
+  "apk_sha256": "c7d4ab1cd757fad1c540269848ed4acc807d17e77da5e686c92157807adaf6b6",
+  "apk_size": 22651739,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-02T00:44:32+08:00",
-  "notes": "1. 修复设置页面出现大面积颜色异常的问题，设置项浏览恢复正常 2. 修复点击版本检测时应用意外退出的问题，新版本提示更稳定 3. 优化随机视频推荐加载速度，并提升云端推荐线路不可用时的自动切换体验",
-  "build_id": "76ec6459a9edd9dd"
+  "updated_at": "2027-01-02T03:05:00+08:00",
+  "notes": "1. 修复进入和退出页面时过渡动画不生效的问题，页面切换更顺滑 2. 修复发现页打开模块后没有反应、内容不显示的问题 3. 优化界面滚动与渲染流畅度，提升低帧率设备的显示体验",
+  "build_id": "c6a47ebfaa731444"
 }
