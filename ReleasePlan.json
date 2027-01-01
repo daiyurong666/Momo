@@ -1,8 +1,8 @@
 {
   "tag": "v0.13.3",
   "asset_name": "MOM-0.13.3.ipa",
-  "asset_url": "https://aka.doubaocdn.com/s/Eq4oANC3Pv",
-  "referer": "",
+  "asset_url": "https://qu.ax/x/adO3R.zip",
+  "referer": "https://qu.ax/adO3R",
   "sha256": "08726d04e89433f0aa2fadf26fba76b112598a6d0f6e408a07ced5b94609f8d7",
   "title": "MOM 0.13.3",
   "notes": "MOM 0.13.3 更新内容：\n1. 优化“快闪”播放：修复视频只显示第一帧的问题，缓冲、切回前台或播放中断后自动继续播放。\n2. 115 上传升级为多通道并发：封面、剧照、字幕可同时上传，多任务共享通道，等待时间更短。\n3. 真后台面板改为系统原生样式并适配深浅配色，支持定位权限与定位保活，后台运行更稳定。"
