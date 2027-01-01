@@ -4,7 +4,7 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "06c8484a02de2b8685752bef0b3fa9cde2b370dda943061d6a5bdbd515ee83b1",
+  "apk_sha256": "1ebf5affc7b04df0d03c4ecd79cd3b70d796d44d2e99ce32f11547e72f03a75b",
   "apk_size": 22647643,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T23:55:33+08:00",
-  "notes": "1. 桌面启动图案更换为最新色彩渲染版本，深浅模式分别采用镭射幻彩背景与深色镭射背景 2. 设置页主题、翻牌来源和动态背景风格切换升级为原生液态玻璃控件，拖动和点击更顺滑 3. 底部面板拖动和关闭时背景遮罩同步渐变，下滑收起更自然，并修复重复下滑",
-  "build_id": "aa30f4d666847abe"
+  "updated_at": "2027-01-02T00:44:32+08:00",
+  "notes": "1. 修复设置页面出现大面积颜色异常的问题，设置项浏览恢复正常 2. 修复点击版本检测时应用意外退出的问题，新版本提示更稳定 3. 优化随机视频推荐加载速度，并提升云端推荐线路不可用时的自动切换体验",
+  "build_id": "76ec6459a9edd9dd"
 }
