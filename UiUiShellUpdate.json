@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "f5eadebef44c81a5cd19b3b98620072f7f7b46de689f8e6af2caa06e11164b1d",
-  "apk_size": 22131547,
+  "apk_sha256": "826042fa2862455c6fd458c4f704ff4a3944937ad91b42cf0c6a7151305e058e",
+  "apk_size": 22143835,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T10:17:03+08:00",
-  "notes": "1. 统一全项目界面动画为弹簧驱动，清理旧的动画曲线；2. 统一发现、设置、识图弹层的下拉手势与回弹效果；3. 优化设置页分段控件的选中动画与拖动切换，保留原有玻璃外观。",
-  "build_id": "5d75053e34eb2a5c"
+  "updated_at": "2027-01-01T12:12:40+08:00",
+  "notes": "1. 新增玻璃风格输入框、勾选框和组合按钮，输入与勾选反馈更顺手、更统一。 2. 新增轻提示和气泡浮层，操作反馈、快捷菜单可以直接在当前位置弹出。 3. 新增界面动效参数与性能观测工具，为后续流畅度优化提供统一基准。",
+  "build_id": "cace884a4eab72ec"
 }
