@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 组件演示与玻璃体验升级",
+  "title": "MOM-Android 0.4.4 (build 8) — 取色日历等控件与玻璃体验升级",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 新增组件演示页，可在设置中预览玻璃交互组件并保存截图。 2. 优化玻璃材质的折射、色散与光影细节表现。 3. 改进滚动时玻璃绘制与动态背景的流畅度。",
+  "notes": "1. 新增色盘、日历、时长选择、搜索令牌和页面骨架等控件。 2. 优化玻璃材质的尺寸分层、接触光影与背板自适应。 3. 改进下拉刷新、左滑操作和列表页面体验。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "20b37370f8686db374254c9fc3f460a4cf02d793765cf87fa4a05bae4feb9b3e"
+      "url": "https://aka.doubaocdn.com/s/uHsTBEfI5U",
+      "sha256": "50416ddda03e15e9f62f3fa42ae2dbe1b065cd97e02026d9294bb621d776aa28"
     }
   ]
 }
