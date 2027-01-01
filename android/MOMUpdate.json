@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "ec3a7b9406ba655f01b854fffb80a7f746dbed12f22ff6e42a0d2d6925916c6f",
-  "apk_size": 22192987,
+  "apk_sha256": "c7d4ab1cd757fad1c540269848ed4acc807d17e77da5e686c92157807adaf6b6",
+  "apk_size": 22651739,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T13:20:19+08:00",
-  "build_id": "0240881095e17bdd",
-  "notes": "1. 应用图标更新为全新液态玻璃笑脸，浅色与深色模式自动切换。 2. 适配多种屏幕密度，桌面与启动器显示更清晰。 3. 优化图标资源，提升应用整体视觉一致性。"
+  "updated_at": "2027-01-02T03:05:00+08:00",
+  "build_id": "c6a47ebfaa731444",
+  "notes": "1. 修复进入和退出页面时过渡动画不生效的问题，页面切换更顺滑 2. 修复发现页打开模块后没有反应、内容不显示的问题 3. 优化界面滚动与渲染流畅度，提升低帧率设备的显示体验"
 }
