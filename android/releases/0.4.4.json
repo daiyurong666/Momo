@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 最新镭射笑脸图标与面板遮罩进度联动",
+  "title": "MOM-Android 0.4.4 (build 8) — 设置页显示与更新稳定性修复",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 桌面启动图案更换为最新色彩渲染版本，深浅模式分别采用镭射幻彩背景与深色镭射背景 2. 设置页主题、翻牌来源和动态背景风格切换升级为原生液态玻璃控件，拖动和点击更顺滑 3. 底部面板拖动和关闭时背景遮罩同步渐变，下滑收起更自然，并修复重复下滑",
+  "notes": "1. 修复设置页面出现大面积颜色异常的问题，设置项浏览恢复正常 2. 修复点击版本检测时应用意外退出的问题，新版本提示更稳定 3. 优化随机视频推荐加载速度，并提升云端推荐线路不可用时的自动切换体验",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "06c8484a02de2b8685752bef0b3fa9cde2b370dda943061d6a5bdbd515ee83b1"
+      "url": "https://aka.doubaocdn.com/s/v75fcWgmAc",
+      "sha256": "1ebf5affc7b04df0d03c4ecd79cd3b70d796d44d2e99ce32f11547e72f03a75b"
     }
   ]
 }
