@@ -1,13 +1,13 @@
 {
   "version": "0.13.3",
   "build": 150,
-  "source_hash": "7548f3e569a07ba009dc18c889db685ed73868aa34535bd05a8bc2b1e9019224",
-  "ipa_sha256": "635eccc9f1f772d18c4612d89cd316ca132defc8a6605577b32bea28f5e59531",
-  "ipa_size": 27729814,
+  "source_hash": "fd349f271bc1e51863a7c881f8cb45c24cd44b23b612355e5655ff46823850a3",
+  "ipa_sha256": "b6ef7ad796fc108c5b9a26f8e1d7ef8f1257c6352822c67d10924c113a64d982",
+  "ipa_size": 27726964,
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
   "published_at": "2026-12-31T16:38:31Z",
-  "updated_at": "2026-12-31T17:32:34Z",
-  "notes": "MOM 0.13.3 更新内容：\n1. 修复播放器进度条不随播放推进、也不随手势拖动的问题。\n2. 默认开启云端服务时，快闪在冷启动阶段提前加载首批内容，进入快闪更快。\n3. 优化 One、LTX 与 LTX 精选封面加载速度，封面出现更快。\n4. 删除 JAV 顶部 FC2 入口及相关功能。\n5. 修复 JAV 女优榜部分头像不显示的问题。\n6. 修复订阅源广场登录密钥失效后无法重新登录的问题，并在密钥失效时自动尝试备用访问方式。\n7. 在保持动态背景正常流动的前提下继续优化整体帧率，减少页面卡顿。",
+  "updated_at": "2027-01-01T00:38:44Z",
+  "notes": "MOM 0.13.3 更新内容：\n1. 修复播放器进度条不随播放推进、也不随手势拖动的问题。\n2. 默认开启云端服务时，快闪在冷启动阶段提前加载首批内容，进入快闪更快。\n3. 优化 One、LTX 与 LTX 精选封面加载速度，封面出现更快。\n4. 删除 JAV 顶部 FC2 入口及相关功能。\n5. 修复 JAV 女优榜部分头像不显示的问题。\n6. 修复订阅源广场登录密钥失效后无法重新登录的问题，并在密钥失效时自动尝试备用访问方式。\n7. 在保持动态背景正常流动的前提下继续优化整体帧率，减少页面卡顿。\n8. 修复设置、订阅、发现页面顶部大标题与内容错位的问题，标题和列表恢复正常间距。\n9. 修复“未刮削”页面空状态与列表内容被顶部导航栏遮挡的问题。",
   "ipa_urls": [
     "https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
