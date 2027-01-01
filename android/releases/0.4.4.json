@@ -1,14 +1,14 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — UiUi P0 基础组件与性能观测基础",
+  "title": "MOM-Android 0.4.4 (build 8) — UiUi 平台接入与页面落地",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 新增玻璃风格输入框、勾选框和组合按钮，输入与勾选反馈更顺手、更统一。 2. 新增轻提示和气泡浮层，操作反馈、快捷菜单可以直接在当前位置弹出。 3. 新增界面动效参数与性能观测工具，为后续流畅度优化提供统一基准。",
+  "notes": "1. 订阅导入等输入框接入系统输入法，输入、删除和提交更顺畅稳定。 2. 设置页轻提示与快捷菜单改用玻璃样式，反馈和弹出位置更自然。 3. 新增玻璃控件性能采样，为后续流畅度优化提供依据。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://aka.doubaocdn.com/s/UCUxi9MHrT",
-      "sha256": "826042fa2862455c6fd458c4f704ff4a3944937ad91b42cf0c6a7151305e058e",
+      "url": "https://aka.doubaocdn.com/s/mk8BuqTK1Q",
+      "sha256": "b0f107b383a9f516c14fb8fec73a7865a0f39fbb66fb1752852a61773ec23afd",
       "referer": "https://www.doubao.com/"
     }
   ]
