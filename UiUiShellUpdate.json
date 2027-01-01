@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "3a823113ac5abe8d08445d9429509cc4411b4c1224b04d18c6190982a31d2a63",
-  "apk_size": 22487899,
+  "apk_sha256": "1c2d01065f0746e7adf3d0a4b0ab5adf563a3d05e3209041af5c234ab20b8fe4",
+  "apk_size": 22524763,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T22:40:54+08:00",
-  "notes": "1. 修复设置页主题、翻牌来源和动态背景风格切换的液态玻璃反馈 2. 修复底部面板弹出方式与宽度自适应，并为页面切换补充动画衔接 3. 统一搜索框样式并修复底栏收起展开异常",
-  "build_id": "bfccb30f09709dfb"
+  "updated_at": "2027-01-01T23:10:32+08:00",
+  "notes": "1. 设置页主题、翻牌来源和动态背景风格切换升级为原生液态玻璃透镜，拖动与点击更跟手 2. 修复底部面板弹出方式与宽度自适应，并为页面切换补充动画衔接 3. 统一搜索框样式并修复底栏收起展开异常",
+  "build_id": "e3760ded6ab8875d"
 }
