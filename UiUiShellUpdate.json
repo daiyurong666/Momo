@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "c55048dec1a8f862711b4797a275256569ea3c7f04a6a3014d0b306dccf0178f",
-  "apk_size": 22344539,
+  "apk_sha256": "20b37370f8686db374254c9fc3f460a4cf02d793765cf87fa4a05bae4feb9b3e",
+  "apk_size": 22393691,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T14:13:07+08:00",
-  "notes": "1. 新增搜索、选择、拖拽确认等交互组件 2. 新增玻璃按压、拉伸、揭示与扫过、缩放转场动效 3. 新增玻璃渲染裁剪、缓存与页面预算策略",
-  "build_id": "61e21f29211670c9"
+  "updated_at": "2027-01-01T15:14:21+08:00",
+  "notes": "1. 新增组件演示页，可在设置中预览玻璃交互组件并保存截图 2. 优化玻璃材质的折射、色散与光影细节表现 3. 改进滚动时玻璃绘制与动态背景的流畅度",
+  "build_id": "93cb6967ad9ec04e"
 }
