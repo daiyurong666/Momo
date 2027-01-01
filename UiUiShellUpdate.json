@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "ec3a7b9406ba655f01b854fffb80a7f746dbed12f22ff6e42a0d2d6925916c6f",
-  "apk_size": 22192987,
+  "apk_sha256": "c55048dec1a8f862711b4797a275256569ea3c7f04a6a3014d0b306dccf0178f",
+  "apk_size": 22344539,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T13:20:19+08:00",
-  "build_id": "0240881095e17bdd",
-  "notes": "1. 应用图标更新为全新液态玻璃笑脸，浅色与深色模式自动切换。 2. 适配多种屏幕密度，桌面与启动器显示更清晰。 3. 优化图标资源，提升应用整体视觉一致性。"
+  "updated_at": "2027-01-01T14:13:07+08:00",
+  "notes": "1. 新增搜索、选择、拖拽确认等交互组件 2. 新增玻璃按压、拉伸、揭示与扫过、缩放转场动效 3. 新增玻璃渲染裁剪、缓存与页面预算策略",
+  "build_id": "61e21f29211670c9"
 }
