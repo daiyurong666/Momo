@@ -1,14 +1,15 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 订阅界面与源广场流畅修复",
+  "title": "MOM-Android 0.4.4 (build 8) — 全局弹簧动画与手势统一",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 修复订阅广场滑动卡顿，长列表只加载当前可见封面卡片；2. 修复订阅页与订阅广场仍显示旧版列表的问题，统一为三列海报封面；3. 修复 BOX 订阅详情无法进入来源内容的问题，并补齐分享、重新加载与删除菜单。",
+  "notes": "1. 统一全项目界面动画为弹簧驱动，清理旧的动画曲线；2. 统一发现、设置、识图弹层的下拉手势与回弹效果；3. 优化设置页分段控件的选中动画与拖动切换，保留原有玻璃外观。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "1d8ba88418a3f995efdd847ab8ef6053f7ad6e62cdf3ecba793440c2b3ed9291"
+      "url": "https://aka.doubaocdn.com/s/PlzufUgZ47",
+      "sha256": "f5eadebef44c81a5cd19b3b98620072f7f7b46de689f8e6af2caa06e11164b1d",
+      "referer": "https://www.doubao.com/"
     }
   ]
 }
