@@ -1,14 +1,15 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 设置页液态玻璃分段与面板遮罩进度联动",
+  "title": "MOM-Android 0.4.4 (build 8) — 最新镭射笑脸图标与面板遮罩进度联动",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 设置页主题、翻牌来源和动态背景风格切换升级为原生液态玻璃控件，拖动和点击更顺滑 2. 底部面板下拉时背景遮罩随拖动进度同步渐变，回弹与收起更自然 3. 面板关闭按钮、遮罩点击和下拉关闭统一下滑收起，修复重复下滑",
+  "notes": "1. 桌面启动图案更换为最新色彩渲染版本，深浅模式分别采用镭射幻彩背景与深色镭射背景 2. 设置页主题、翻牌来源和动态背景风格切换升级为原生液态玻璃控件，拖动和点击更顺滑 3. 底部面板拖动和关闭时背景遮罩同步渐变，下滑收起更自然，并修复重复下滑",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "e4cbb405bb29c6fa2be94c3726e7ef6ec13402743c3cb4d199a933d1fe7b5504"
+      "url": "https://aka.doubaocdn.com/s/YVuUesMwtw",
+      "sha256": "06c8484a02de2b8685752bef0b3fa9cde2b370dda943061d6a5bdbd515ee83b1",
+      "extract_member": false
     }
   ]
 }
