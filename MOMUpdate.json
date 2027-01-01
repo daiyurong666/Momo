@@ -1,13 +1,13 @@
 {
   "version": "0.13.3",
   "build": 150,
-  "source_hash": "1098010cdb46f465188412dfa9f5d6fb101045d118f3007a80abc6df0194735b",
-  "ipa_sha256": "eec6e8d40afcb011fafaf210096b836da0579b8bdbe2e4ca8166449e04434b1a",
-  "ipa_size": 16394559,
+  "source_hash": "6b2acbd31412863a26c72a0b611d2aad0651b8301f28e526da1f51bdc5b04f02",
+  "ipa_sha256": "256247ae28305b6fbb7f68e4eaa7a0989f4e57a076cee6ffb1392e78ba5089ff",
+  "ipa_size": 16397253,
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
   "published_at": "2026-12-31T16:38:31Z",
-  "updated_at": "2027-01-01T15:19:50Z",
-  "notes": "MOM 0.13.3 更新内容：\n1. 新增“真后台”保活功能：在设置页打开“真后台”后，应用切到后台仍可持续运行，并提供悬浮球与快捷控制面板。\n2. 更换全新笑脸应用图标，支持深色与浅色两套图标。",
+  "updated_at": "2027-01-01T16:00:10Z",
+  "notes": "MOM 0.13.3 更新内容：\n1. 优化“快闪”视频播放：修复部分视频只显示第一帧、画面卡住无法继续播放的问题，滑动切换更流畅。\n2. 增强播放恢复：网络波动、切回前台或播放中断后会自动继续播放，减少临近视频同时加载造成的卡顿。",
   "ipa_urls": [
     "https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",

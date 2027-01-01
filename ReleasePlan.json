@@ -1,9 +1,9 @@
 {
   "tag": "v0.13.3",
   "asset_name": "MOM-0.13.3.ipa",
-  "asset_url": "https://qu.ax/x/T5icM.zip",
-  "referer": "https://qu.ax/T5icM",
-  "sha256": "eec6e8d40afcb011fafaf210096b836da0579b8bdbe2e4ca8166449e04434b1a",
+  "asset_url": "https://aka.doubaocdn.com/s/TC6av6otpp",
+  "referer": "",
+  "sha256": "256247ae28305b6fbb7f68e4eaa7a0989f4e57a076cee6ffb1392e78ba5089ff",
   "title": "MOM 0.13.3",
-  "notes": "MOM 0.13.3 更新内容：\n1. 新增“真后台”保活功能：在设置页打开“真后台”后，应用切到后台仍可持续运行，并提供悬浮球与快捷控制面板。\n2. 更换全新笑脸应用图标，支持深色与浅色两套图标。"
+  "notes": "MOM 0.13.3 更新内容：\n1. 优化“快闪”视频播放：修复部分视频只显示第一帧、画面卡住无法继续播放的问题，滑动切换更流畅。\n2. 增强播放恢复：网络波动、切回前台或播放中断后会自动继续播放，减少临近视频同时加载造成的卡顿。"
 }
