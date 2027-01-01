@@ -7,7 +7,9 @@
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://aka.doubaocdn.com/s/uHsTBEfI5U",
+      "url": "https://qu.ax/x/BE59z.zip",
+      "referer": "https://qu.ax/BE59z",
+      "extract_member": false,
       "sha256": "50416ddda03e15e9f62f3fa42ae2dbe1b065cd97e02026d9294bb621d776aa28"
     }
   ]

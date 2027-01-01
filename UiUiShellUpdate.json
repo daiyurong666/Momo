@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "20b37370f8686db374254c9fc3f460a4cf02d793765cf87fa4a05bae4feb9b3e",
-  "apk_size": 22393691,
+  "apk_sha256": "50416ddda03e15e9f62f3fa42ae2dbe1b065cd97e02026d9294bb621d776aa28",
+  "apk_size": 22479707,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-01T15:14:21+08:00",
-  "notes": "1. 新增组件演示页，可在设置中预览玻璃交互组件并保存截图 2. 优化玻璃材质的折射、色散与光影细节表现 3. 改进滚动时玻璃绘制与动态背景的流畅度",
-  "build_id": "93cb6967ad9ec04e"
+  "updated_at": "2027-01-01T17:04:31+08:00",
+  "notes": "1. 新增色盘、日历、时长选择、搜索令牌和页面骨架等控件 2. 优化玻璃材质的尺寸分层、接触光影与背板自适应 3. 改进下拉刷新、左滑操作和列表页面体验",
+  "build_id": "b1de3a0bac408c44"
 }
