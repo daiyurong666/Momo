@@ -7,9 +7,7 @@
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://qu.ax/x/CteSG.zip",
-      "referer": "https://qu.ax/CteSG",
-      "extract_member": false,
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
       "sha256": "1c2d01065f0746e7adf3d0a4b0ab5adf563a3d05e3209041af5c234ab20b8fe4"
     }
   ]
