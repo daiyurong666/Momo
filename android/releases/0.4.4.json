@@ -7,10 +7,8 @@
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://qu.ax/x/uosIn.zip",
-      "referer": "https://qu.ax/uosIn",
-      "sha256": "e4cbb405bb29c6fa2be94c3726e7ef6ec13402743c3cb4d199a933d1fe7b5504",
-      "extract_member": false
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
+      "sha256": "e4cbb405bb29c6fa2be94c3726e7ef6ec13402743c3cb4d199a933d1fe7b5504"
     }
   ]
 }
