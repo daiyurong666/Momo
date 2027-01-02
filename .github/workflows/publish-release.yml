@@ -46,6 +46,36 @@ jobs:
               exit 1
             fi
           fi
+          if [ -n "$PLAN_SOURCE_ASSET_URL" ]; then
+            rm -rf .release-source
+            mkdir -p .release-source
+            python3 - "$PLAN_SOURCE_ASSET_NAME" <<'PY'
+          import pathlib, shutil, sys, zipfile
+          archive = pathlib.Path(sys.argv[1])
+          destination = pathlib.Path(".release-source").resolve()
+          with zipfile.ZipFile(archive) as zf:
+              for item in zf.infolist():
+                  target = (destination / item.filename).resolve()
+                  if destination != target and destination not in target.parents:
+                      raise SystemExit(f"unsafe source path: {item.filename}")
+              zf.extractall(destination)
+          for name in ("MOM", "MOM-Cloud"):
+              source = destination / name
+              if not source.is_dir():
+                  raise SystemExit(f"verified source archive is missing {name}")
+              target = pathlib.Path(name)
+              if target.exists():
+                  shutil.rmtree(target)
+              shutil.copytree(source, target)
+          PY
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A -- MOM MOM-Cloud
+            if ! git diff --cached --quiet; then
+              git commit -m "Sync verified MOM 0.13.3 source snapshot"
+              git push origin HEAD:main
+            fi
+          fi
           if gh release view "$PLAN_TAG" >/dev/null 2>&1; then
             gh release edit "$PLAN_TAG" --title "$PLAN_TITLE" --notes "$PLAN_NOTES"
             gh release upload "$PLAN_TAG" "$PLAN_ASSET_NAME" --clobber
