@@ -4,7 +4,7 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "e0bc4c0fe0d33342d02a4fd6761a9400c0358b5d6d07e1e43654e38fe17695e3",
+  "apk_sha256": "ce7d0a2e0111170b9a29a4ef6c4dcd02fc4038357cf8b395ede5a40b1afdcf03",
   "apk_size": 22766427,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-02T09:44:11+08:00",
-  "build_id": "a55e70909746777d",
-  "notes": "1. 修复快速切换页面、卡片展开或返回时可能出现的卡住和无响应。 2. 完善页面进入和退出过渡、卡片原位展开和缩放返回，返回后保留之前的浏览位置。 3. 减少液态玻璃重复绘制，高负载时自动降低背景刷新，改善浏览和操作的流畅度。"
+  "updated_at": "2027-01-02T12:23:39+08:00",
+  "build_id": "e715097e7a9a0e7b",
+  "notes": "1. 修复发现页下拉刷新后可能一直显示加载的问题。 2. 完善页面退出后的资源释放，减少持续浏览后的卡顿和异常。 3. 提升封面、订阅及本地缓存写入的稳定性，避免并行加载时内容丢失或损坏。"
 }
