@@ -1,0 +1,41 @@
+{
+  "controlled_context": {
+    "correctness_oracle": "exact sorted-key JSON equality of complete JavItem across 8 edge/fixture cases",
+    "diagnostics": "off; no profiler attached",
+    "invalid_policy": "crash, timeout, nonfinite/nonpositive elapsed, checksum mismatch abort comparison",
+    "iterations_per_process": 8,
+    "logical_cpu_count": 4,
+    "machine": "x86_64",
+    "main_swift_sha256": "cc8a4f781df92616f89c6bbebd02016a673b5d883218163d7c850f353d5a22d9",
+    "optimization_flags": [
+      "-O",
+      "-swift-version",
+      "5",
+      "-parse-as-library"
+    ],
+    "order": "AB on even pairs, BA on odd pairs; independent process per sample",
+    "pairs_per_workload": 12,
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "source_files_sha256": "862630a954585cd0e96cf49073fd5083be4c06b5b8f6d6c7ebe3eaf3b7cca879",
+    "swift_soup_sha256": "5b2c3ae0489846f868980ee2abc78162c8cc99d3a47c8ec36bc37be480b482b9",
+    "swiftc": "Swift version 6.4.2 (swift-6.4.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+    "target": "95% bootstrap CI lower bound of median wall-time reduction > 30% for each workload",
+    "timing_boundary": "Date before and after parser loop; fixture construction and JSON output excluded",
+    "warmup": "one unrecorded process per side and workload",
+    "workload": "deterministic synthetic JavDay/JavRanking detail HTML with 700 noise blocks"
+  },
+  "variants": {
+    "baseline": {
+      "comparison_axis": "repeated full DOM parsing",
+      "parser_sha256": "2d9226bdd47fe93c3eca611340e4e593eebe2e199b78108d0d38bf7286262a0f"
+    },
+    "candidate": {
+      "comparison_axis": "reuse existing parsed DOM",
+      "parser_sha256": "1c388a368e260d13735d67d863002f753c0bd1607db49364621b2ef41f96af04"
+    },
+    "mutant": {
+      "derivation": "reverse meta attribute priority property/name -> name/property",
+      "parser_sha256": "283bc38719d254afe1e4c9edbe1ffb8822cf99a43dc4659f591b4ae7125cb8ee"
+    }
+  }
+}

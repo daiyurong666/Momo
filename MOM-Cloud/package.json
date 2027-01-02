@@ -1,0 +1,22 @@
+{
+  "name": "mom-cloud",
+  "version": "0.11.15",
+  "private": true,
+  "description": "MOM Cloud - Cloudflare Worker + D1 backend and web console for MOM",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm run dev --workspace=backend",
+    "dev:frontend": "npm run dev --workspace=frontend",
+    "build": "npm run build --workspace=frontend && npm run typecheck --workspace=backend",
+    "typecheck": "npm run typecheck --workspace=backend && npm run typecheck --workspace=frontend",
+    "test": "npm run test --workspace=frontend && npm run test --workspace=backend",
+    "lt": "lt --port 5000 --subdomain mom-cloud",
+    "deploy": "npm run deploy --workspace=backend"
+  },
+  "devDependencies": {
+    "localtunnel": "^2.0.2"
+  }
+}

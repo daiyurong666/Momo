@@ -1,0 +1,15 @@
+{
+  "baseline": {
+    "machine": "x86_64",
+    "parser": "/tmp/mom-performance-baseline/JavHTMLParser.swift",
+    "parser_sha256": "2d9226bdd47fe93c3eca611340e4e593eebe2e199b78108d0d38bf7286262a0f",
+    "platform": "Linux-6.6.95.bck.4-rc6-amd64-x86_64-with-glibc2.35",
+    "source_files_sha256": "862630a954585cd0e96cf49073fd5083be4c06b5b8f6d6c7ebe3eaf3b7cca879",
+    "swift_soup_sha256": "5b2c3ae0489846f868980ee2abc78162c8cc99d3a47c8ec36bc37be480b482b9",
+    "swiftc": "Swift version 6.4.2 (swift-6.4.2-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+  },
+  "oracle": {
+    "fixture_count": 8,
+    "status": "PASS"
+  }
+}

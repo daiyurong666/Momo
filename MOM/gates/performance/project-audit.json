@@ -1,0 +1,2688 @@
+{
+  "schema": 1,
+  "generated_at": "2027-01-02T01:35:07.315332+00:00",
+  "scope": {
+    "root": "MOM",
+    "files": 439,
+    "lines": 150090,
+    "source_inventory_sha256": "17d41f0b29f3c6583e5df4c86374f95985353337642cc138afa24d7c30bb935c",
+    "includes": [
+      "Sources",
+      "tools",
+      "Package.swift",
+      "build_unsigned_ipa.sh"
+    ],
+    "excludes": [
+      "build artifacts",
+      "IPA",
+      "ZIP",
+      "__pycache__"
+    ],
+    "coverage_claim": "all matching files scanned; selected real entry points reviewed manually; static hits are not defects"
+  },
+  "modules": {
+    "ImmortalizerJailed": {
+      "files": 42,
+      "lines": 5414
+    },
+    "MOM": {
+      "files": 19,
+      "lines": 5435
+    },
+    "MOMBox": {
+      "files": 6,
+      "lines": 3401
+    },
+    "MOMBuyGua": {
+      "files": 10,
+      "lines": 3529
+    },
+    "MOMCloud": {
+      "files": 5,
+      "lines": 693
+    },
+    "MOMDesign": {
+      "files": 28,
+      "lines": 4033
+    },
+    "MOMFlash": {
+      "files": 15,
+      "lines": 4283
+    },
+    "MOMGate": {
+      "files": 9,
+      "lines": 3425
+    },
+    "MOMGoSpeed": {
+      "files": 1,
+      "lines": 1580
+    },
+    "MOMHuangguo": {
+      "files": 14,
+      "lines": 7848
+    },
+    "MOMHub": {
+      "files": 27,
+      "lines": 12688
+    },
+    "MOMJav": {
+      "files": 40,
+      "lines": 17651
+    },
+    "MOMLTX": {
+      "files": 16,
+      "lines": 6807
+    },
+    "MOMLTXSelect": {
+      "files": 4,
+      "lines": 847
+    },
+    "MOMOne": {
+      "files": 16,
+      "lines": 9155
+    },
+    "MOMPeach": {
+      "files": 70,
+      "lines": 38717
+    },
+    "MOMPikPak": {
+      "files": 6,
+      "lines": 2692
+    },
+    "MOMPlayer": {
+      "files": 10,
+      "lines": 4034
+    },
+    "MOMSecureCore": {
+      "files": 5,
+      "lines": 341
+    },
+    "MOMSecurity": {
+      "files": 4,
+      "lines": 1019
+    },
+    "Package.swift": {
+      "files": 1,
+      "lines": 254
+    },
+    "build_unsigned_ipa.sh": {
+      "files": 1,
+      "lines": 355
+    },
+    "tools": {
+      "files": 90,
+      "lines": 15889
+    }
+  },
+  "pattern_totals": {
+    "collection_transforms": 1311,
+    "date_formatter_creation": 53,
+    "main_actor_work": 403,
+    "regex_construction": 135,
+    "swiftsoup_parse": 20,
+    "swiftui_containers": 345,
+    "synchronous_file_io": 169,
+    "timers_and_polling": 122
+  },
+  "pattern_files": {
+    "collection_transforms": [
+      {
+        "path": "Sources/MOMHuangguo/HuangguoService.swift",
+        "count": 32
+      },
+      {
+        "path": "Sources/MOMOne/OneStore.swift",
+        "count": 32
+      },
+      {
+        "path": "Sources/MOMHub/HubCookieJar.swift",
+        "count": 29
+      },
+      {
+        "path": "tools/scan_sim/main.swift",
+        "count": 28
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMediaScanner.swift",
+        "count": 25
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/UpdateChecker.swift",
+        "count": 22
+      },
+      {
+        "path": "Sources/MOMJav/JavJavcosmosSource.swift",
+        "count": 22
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSpider.swift",
+        "count": 22
+      },
+      {
+        "path": "Sources/MOMFlash/FlashFeedStore.swift",
+        "count": 20
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115UploadCoordinator.swift",
+        "count": 19
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSTRMIndex.swift",
+        "count": 19
+      },
+      {
+        "path": "Sources/MOMPeach/PeachAlignedViews.swift",
+        "count": 18
+      },
+      {
+        "path": "Sources/MOMHub/HubModels.swift",
+        "count": 17
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115MetadataReader.swift",
+        "count": 17
+      },
+      {
+        "path": "tools/scrape_sim/main.swift",
+        "count": 17
+      },
+      {
+        "path": "Sources/MOM/Features/Library/LibrarySection.swift",
+        "count": 16
+      },
+      {
+        "path": "Sources/MOMOne/OneClient.swift",
+        "count": 16
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSettingsScreens.swift",
+        "count": 16
+      },
+      {
+        "path": "Sources/MOMJav/JavHTMLParser.swift",
+        "count": 15
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogStore.swift",
+        "count": 15
+      },
+      {
+        "path": "Sources/MOMOne/OneViews.swift",
+        "count": 14
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlayerView.swift",
+        "count": 14
+      },
+      {
+        "path": "tools/hub_audit/current/swift_cli/main.swift",
+        "count": 14
+      },
+      {
+        "path": "tools/strm_sim/main.swift",
+        "count": 14
+      },
+      {
+        "path": "Sources/MOMGoSpeed/GoSpeedDownloader.swift",
+        "count": 13
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Client.swift",
+        "count": 13
+      },
+      {
+        "path": "Sources/MOMPeach/PeachCodeRules.swift",
+        "count": 13
+      },
+      {
+        "path": "tools/ltx_catalog_sim/main.swift",
+        "count": 13
+      },
+      {
+        "path": "Sources/MOMBox/BOXData.swift",
+        "count": 12
+      },
+      {
+        "path": "Sources/MOMHub/HubHLSGateway.swift",
+        "count": 11
+      },
+      {
+        "path": "Sources/MOMJav/JavDetailView.swift",
+        "count": 11
+      },
+      {
+        "path": "Sources/MOMPeach/PeachAdaptiveSelector.swift",
+        "count": 11
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateCredentialVault.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMHub/HubHostCryptoExtras.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingParser.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachActressService.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachCrawlFrontier.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryStore.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLinkExtractor.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPipelineService.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRobotsPolicy.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMHub/HubRuntime.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMJav/JavService.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCrypto.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMLTX/LTXDetailView.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMLTX/LTXModels.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMPeach/PeachViews.swift",
+        "count": 9
+      },
+      {
+        "path": "tools/crawl_sim/main.swift",
+        "count": 9
+      },
+      {
+        "path": "tools/jable_bench/main.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMBox/BOXRuntime.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoPlainHTTP.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMHub/HubPlainHTTP.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMJav/Jav123AVSource.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMOne/OneModels.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Extensions.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/PeachGenreTaxonomy.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperEngine.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/PeachStealthBrowser.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSupport.swift",
+        "count": 8
+      },
+      {
+        "path": "tools/hub_audit/swift_cli/main.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMBox/BOXViews.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoStore.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingModels.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMJav/JavSection.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportManager.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Auxiliary.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Signer.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSTRMIndexService.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperSupport.swift",
+        "count": 7
+      },
+      {
+        "path": "tools/ltx_select_live_test/LTXLiveTest.swift",
+        "count": 7
+      },
+      {
+        "path": "tools/scan_sim/SimShims.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoHLSGateway.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMHub/HubCatalogView.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMJav/JavCloudService.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMJav/JavMakerViews.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMJav/JavPlaybackGateway.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMLTX/LTXSection.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMOne/OneHLSProxy.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115OnlineArtifactSource.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchRouting.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMetadataScraper.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMSecurity/MOMSecurity.swift",
+        "count": 6
+      },
+      {
+        "path": "tools/buygua_cover_bench/main.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/Diagnostics.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMHub/HubPostDetailView.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115CloudPlayback.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachCoverCropTools.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchControl.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachHTTPClient.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryDetailScreens.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMemoryGovernor.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPlaybackGateway.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMSubtitleService.swift",
+        "count": 5
+      },
+      {
+        "path": "tools/fetch_sim/main.swift",
+        "count": 5
+      },
+      {
+        "path": "tools/subtitle_sim/main.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMBox/BOXStore.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaHTMLParser.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaSection.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMFlash/FlashRecognitionSearchView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoSectionView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMJav/JavActorDetailView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMJav/JavActorRankingView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingHomeView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMOne/OneImageLoader.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMOne/OneSourceProbe.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115RawMediaClient.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMediaRandom.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/PeachModels.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRenwuhbService.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakClient.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakModels.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/fetch_sim/real_50_probe.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/fetch_sim/real_crawl_probe.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/fetch_sim/real_probe.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/performance/jav_dom_reuse/main.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaDetailView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMFlash/FlashCloudRandomService.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMFlash/OrientationSwitcher.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoImageLoader.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubCatalogClient.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubCrypto.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubSeriesLinkView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingCollectionViews.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogCodec.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCloudService.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightModels.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXUI.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMOne/OnePlayerView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115OnlineArtifactLoader.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMakerArtworkExtractor.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPlaybackRewriter.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScrapeArtifacts.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakFileManagerView.swift",
+        "count": 3
+      },
+      {
+        "path": "tools/scrape_sim/ScrapeSimShims.swift",
+        "count": 3
+      },
+      {
+        "path": "tools/strm_sim/SimShims.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/LocalFilesView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/SettingsSection.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Shell/RootShell.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaComponents.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaImageLoader.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMCloud/MOMCloudRelay.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMDesign/DynamicBackgroundFrameStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMDesign/MOMMainThreadWatchdog.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMDesign/MOMNativeGlassControls.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMFlash/FlashItem.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMGate/GateCenterView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateWebSession.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMGate/MOMScrapeSourceCatalog.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoEdgeCrypto.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoMediaSniffer.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoModels.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubDetailView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubImportView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubPinnedTLS.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubPlayerView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubSourceView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavAwardedVideosView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavCoverImage.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavJableSource.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavMagnetSheetView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingDirectoryView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingRouteView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavSwipeBack.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportFormat.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXGateSession.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightService.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OneMediaResourceLoader.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OnePlaybackPreflight.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OneZoneStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachJavRankingIndexParser.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPerformerAvatarService.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPerformerRules.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperEngineExtra.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakCrypto.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMCaptionRenderer.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMCaptionStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlaybackStats.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/make_theme_appicon.py",
+        "count": 2
+      },
+      {
+        "path": "tools/online_loading_gate/check.py",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/App/AppIconController.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/SystemShareMonitor.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBox/BOXModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBox/BOXSubscriptionParser.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/DynamicBackground.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/MOMCacheNamespace.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/NativeSegmentedControl.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/Tokens.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashAVScan.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashActions.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashRecognitionSheet.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMGate/MOMTurnstileSolver.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoDetailView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoHLSResourceLoader.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubFavoritesStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubRuntimeManager.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubSiteAccessView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubTagFlow.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubWatchStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavFavoritesStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavFeedSnapshot.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavQualityProbe.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingReviews.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingSearchStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavUHDZoneView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightsSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTXSelect/LTXSelectLocalClient.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTXSelect/LTXSelectSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMOne/OneCrypto.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMOne/OneFeedSnapshot.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115AccountStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115DirectBlockEngine.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFilenameCodeRules.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLuckyDrawOverlay.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachNFOParser.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRecognitionService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachResponseCache.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScanInbox.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScrapeCheckpointStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachTLSFingerprint.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakAccountStore.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/artwork_extract_gate/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/fetch_sim/FetchSimShims.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/flash_bench/bench.py",
+        "count": 1
+      },
+      {
+        "path": "tools/jav_review_text_test/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/ltx_catalog_sim/cover_probe.py",
+        "count": 1
+      },
+      {
+        "path": "tools/ltx_sync/ltx_sync.py",
+        "count": 1
+      },
+      {
+        "path": "tools/mom_release_fixture/check.py",
+        "count": 1
+      },
+      {
+        "path": "tools/peach_cancel_guard/sim.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/playback_sim/main.swift",
+        "count": 1
+      }
+    ],
+    "date_formatter_creation": [
+      {
+        "path": "Sources/MOMOne/OneStore.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMOne/OneViews.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaHTMLParser.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/Diagnostics.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/UpdateChecker.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoService.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubCatalogClient.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavJavcosmosSource.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportFormat.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Client.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSettingsScreens.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/LocalFilesView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/SettingsSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBox/BOXStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/MOMRuntimeLog.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubCatalogView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMOne/OneHLSProxy.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Auxiliary.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Extensions.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchControl.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperEngine.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSupport.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlayerLog.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/fetch_sim/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/jable_bench/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/ltx_select_live_test/LTXLiveTest.swift",
+        "count": 1
+      }
+    ],
+    "main_actor_work": [
+      {
+        "path": "Sources/MOMPlayer/MOMPlayerView.swift",
+        "count": 22
+      },
+      {
+        "path": "Sources/MOMPeach/PeachAlignedViews.swift",
+        "count": 18
+      },
+      {
+        "path": "Sources/MOMHub/HubCatalogView.swift",
+        "count": 13
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115LoginView.swift",
+        "count": 13
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryDetailScreens.swift",
+        "count": 12
+      },
+      {
+        "path": "Sources/MOMHub/HubSiteAccessView.swift",
+        "count": 11
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPipelineService.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSettingsScreens.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateCredentialVault.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoStore.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMHub/HubImportView.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMLTX/LTXSection.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMOne/OneViews.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Auxiliary.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115UploadCoordinator.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMGate/MOMGatePassView.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMPeach/PeachViews.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMFlash/FlashCell.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMFlash/FlashChromeOverlay.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMGate/MOMCloudflareBypass.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMJav/JavDetailView.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMJav/JavSection.swift",
+        "count": 6
+      },
+      {
+        "path": "tools/scan_sim/main.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMFlash/FlashSection.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMGate/MOMTurnstileSolver.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMGoSpeed/GoSpeedDownloader.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoMediaSniffer.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachStealthBrowser.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMSecurity/MOMSecurity.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOM/App/AppIconController.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOM/Features/Shell/NetworkPermissionPrimer.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaDetailView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMHub/HubWatchStore.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMLTX/LTXUI.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSTRMIndexService.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPlayer/WMPlayerSurface.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/UpdateChecker.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/Features/Shell/RootShell.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMBox/BOXViews.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMDesign/ZoomNavigation.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateAutoPass.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateWebSession.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoService.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightsSection.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXManualGateView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachActressService.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLuckyDrawOverlay.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakAccountStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/App/MOMApp.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Library/LibrarySection.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/SettingsSection.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Shell/TabBarTintKeeper.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMBox/BOXStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMDesign/MOMTransitionActivity.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMFlash/FlashActions.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMFlash/FlashPreloadCenter.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateProfile.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubExternalImport.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubPlayerView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubRuntime.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubSeriesLinkView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavCoverImage.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavMakerViews.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingCollectionViews.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportManager.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OneStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OneZoneStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115AccountStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMemoryGovernor.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSupport.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakLoginView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/App/SharedSubscriptionImport.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaMediaActions.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaVideoDownloader.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMCloud/MOMCloudFeatures.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/DynamicBackgroundFrameStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/MOMBackgroundWorkGovernor.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/ScrollOffsetBridge.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashFeedStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashRecognitionSearchView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashVideoCache.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoSectionView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubCookieJar.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubDetailView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubFavoritesStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubPostDetailView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubRuntimeManager.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubSourceView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/Jav123AVGateFetcher.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavActorDetailView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavActorRankingView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavAwardedVideosView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavCloudService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavMagnetSheetView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingComponents.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingDirectoryView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingGateFetcher.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingHomeView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingRouteView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingSiteService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavUHDZoneView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCloudService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXDetailView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXGateSession.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTXSelect/LTXSelectSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTXSelect/LTXSelectService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachExportCenter.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScanInbox.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlaybackPreflight.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlaybackStats.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/performance/project_audit.py",
+        "count": 1
+      },
+      {
+        "path": "tools/strm_sim/main.swift",
+        "count": 1
+      }
+    ],
+    "regex_construction": [
+      {
+        "path": "Sources/MOMJav/JavHTMLParser.swift",
+        "count": 20
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaHTMLParser.swift",
+        "count": 11
+      },
+      {
+        "path": "Sources/MOMJav/JavJableSource.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMJav/Jav123AVSource.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoService.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLinkExtractor.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRenwuhbService.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMSubtitleService.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMGoSpeed/GoSpeedDownloader.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavJavcosmosSource.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingParser.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingStills.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTXSelect/LTXSelectLocalClient.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachCodeRules.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperEngine.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSupport.swift",
+        "count": 3
+      },
+      {
+        "path": "tools/fetch_sim/real_crawl_probe.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/UpdateChecker.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMFlash/FlashItem.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoHLSGateway.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingReviews.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchControl.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMakerArtworkExtractor.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRobotsPolicy.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/crawl_sim/main.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/scan_sim/SimShims.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/strm_sim/SimShims.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMBox/BOXViews.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoHLSResourceLoader.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubHLSGateway.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavMagnetSheetView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavPlaybackGateway.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavReviewTextParser.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogCodec.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportManager.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachActressService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachGenreTaxonomy.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMetadataScraper.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPerformerRules.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPlaybackRewriter.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachStealthBrowser.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/fetch_sim/real_50_probe.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/performance/project_audit.py",
+        "count": 1
+      },
+      {
+        "path": "tools/scrape_sim/ScrapeSimShims.swift",
+        "count": 1
+      }
+    ],
+    "swiftsoup_parse": [
+      {
+        "path": "Sources/MOMJav/JavRankingParser.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMJav/JavHTMLParser.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSpider.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachAdaptiveSelector.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubHTML.swift",
+        "count": 1
+      }
+    ],
+    "swiftui_containers": [
+      {
+        "path": "Sources/MOMOne/OneViews.swift",
+        "count": 34
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSettingsScreens.swift",
+        "count": 20
+      },
+      {
+        "path": "Sources/MOMPeach/PeachViews.swift",
+        "count": 19
+      },
+      {
+        "path": "Sources/MOMJav/JavMakerViews.swift",
+        "count": 18
+      },
+      {
+        "path": "Sources/MOMJav/JavActorRankingView.swift",
+        "count": 17
+      },
+      {
+        "path": "Sources/MOMPeach/PeachAlignedViews.swift",
+        "count": 17
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryDetailScreens.swift",
+        "count": 13
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoSectionView.swift",
+        "count": 12
+      },
+      {
+        "path": "Sources/MOMJav/JavActorDetailView.swift",
+        "count": 12
+      },
+      {
+        "path": "Sources/MOMJav/JavDetailView.swift",
+        "count": 10
+      },
+      {
+        "path": "Sources/MOMBox/BOXViews.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightsSection.swift",
+        "count": 9
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingCollectionViews.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingDirectoryView.swift",
+        "count": 8
+      },
+      {
+        "path": "Sources/MOMHub/HubPostDetailView.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingComponents.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingHomeView.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOMHub/HubDetailView.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaSection.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMGate/GateCenterView.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOM/Features/Library/LibrarySection.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoDetailView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMHub/HubPlayerView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMHub/HubReusable.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMHub/HubSourceView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMJav/JavMagnetSheetView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMLTXSelect/LTXSelectSection.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakFileManagerView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaDetailView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMFlash/FlashRecognitionSearchView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMFlash/FlashSection.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubCatalogView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubSection.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHub/HubSeriesLinkView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavAwardedVideosView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingRouteView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMJav/JavUHDZoneView.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXSection.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachExportCenter.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlayerView.swift",
+        "count": 3
+      },
+      {
+        "path": "tools/mom_release_fixture/check.py",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/Features/Discover/DiscoverSection.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/DynamicBackgroundPickerSheet.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/LocalFilesView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Shell/PadShell.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMFlash/FlashRecognitionSheet.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubSiteAccessView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubTagFlow.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMJav/JavSection.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMLTX/LTXDetailView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115LoginView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachNativeDownloader.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakLoginView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Discover/SubscriptionSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/AppIconPickerSheet.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/SettingsSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/UpdateChecker.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Shell/RootShell.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMDesign/NativeSegmentedControl.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubImportView.swift",
+        "count": 1
+      }
+    ],
+    "synchronous_file_io": [
+      {
+        "path": "tools/scan_sim/main.swift",
+        "count": 14
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSupport.swift",
+        "count": 7
+      },
+      {
+        "path": "tools/crawl_sim/main.swift",
+        "count": 7
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/Diagnostics.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMGoSpeed/GoSpeedDownloader.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMediaScanner.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachResponseCache.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSettingsScreens.swift",
+        "count": 5
+      },
+      {
+        "path": "tools/ltx_catalog_sim/main.swift",
+        "count": 5
+      },
+      {
+        "path": "tools/strm_sim/main.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMHub/HubStore.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115MetadataReader.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMSecurity/MOMSecurity.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/hub_audit/current/swift_cli/main.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/hub_audit/swift_cli/main.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMBox/BOXStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMDesign/MOMCacheNamespace.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMOne/OneClient.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115Auxiliary.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPipelineSessionStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSTRMIndex.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMCaptionStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOM/App/SharedSubscriptionImport.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoImageLoader.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHub/HubWatchStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OneFeedSnapshot.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachCrawlFrontier.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachExportCenter.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperSupport.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/buygua_cover_bench/main.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/LocalFilesView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/SettingsSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOM/Features/Settings/UpdateChecker.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBox/BOXModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaImageLoader.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaMediaActions.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashFeedStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubCookieJar.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubHLSGateway.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubHTML.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubImportView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMHub/HubSiteAccessView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavCloudService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavCoverImage.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavFeedSnapshot.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingSearchStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavRankingSiteService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportManager.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXModels.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXUI.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMOne/OneImageLoader.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115UploadCoordinator.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachAdaptiveSelector.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachCoverCropTools.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchControl.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchRouting.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachGenreTaxonomy.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachHTTPClient.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryDetailScreens.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPipelineService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRenwuhbService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSTRMIndexService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScanInbox.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScrapeArtifacts.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScrapeCheckpointStore.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/javranking_index_test/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/online_loading_gate/check.py",
+        "count": 1
+      },
+      {
+        "path": "tools/performance/project_audit.py",
+        "count": 1
+      },
+      {
+        "path": "tools/scan_sim/SimShims.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/scrape_sim/ScrapeSimShims.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/scrape_sim/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/strm_sim/SimShims.swift",
+        "count": 1
+      }
+    ],
+    "timers_and_polling": [
+      {
+        "path": "Sources/MOMPlayer/MOMPlayerView.swift",
+        "count": 12
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateWebSession.swift",
+        "count": 6
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCatalogStore.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMOne/OneStore.swift",
+        "count": 5
+      },
+      {
+        "path": "Sources/MOMJav/JavDetailView.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMemoryGovernor.swift",
+        "count": 4
+      },
+      {
+        "path": "tools/crawl_sim/main.swift",
+        "count": 4
+      },
+      {
+        "path": "Sources/MOMFlash/FlashCell.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoStore.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXExportManager.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMLTX/LTXSection.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMPeach/PeachPipelineService.swift",
+        "count": 3
+      },
+      {
+        "path": "tools/scrape_sim/main.swift",
+        "count": 3
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaDetailView.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMBuyGua/BuyGuaService.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMDesign/MOMMainThreadWatchdog.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMFlash/FlashVideoCache.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMGate/MOMCloudflareBypass.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMGate/MOMGateAutoPass.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMHuangguo/HuangguoMediaSniffer.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMOne/OneClient.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115AccountStore.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115OnlineArtifactLoader.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLuckyDrawOverlay.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMediaScanner.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPeach/PeachMetadataScraper.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakClient.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/peach_cancel_guard/sim.swift",
+        "count": 2
+      },
+      {
+        "path": "tools/scan_sim/main.swift",
+        "count": 2
+      },
+      {
+        "path": "Sources/MOM/Features/Library/LibrarySection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashChromeOverlay.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMFlash/FlashSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMGate/MOMGatePassView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMGate/MOMTurnstileSolver.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/Jav123AVSource.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavJavcosmosSource.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMJav/JavService.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXCrypto.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXDetailView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXHighlightsSection.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMLTX/LTXManualGateView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMOne/OneViews.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115CloudPlayback.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115HLSPlayback.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115LoginView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115MetadataReader.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/Peach115UploadCoordinator.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachFetchControl.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachLibraryStore.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachRobotsPolicy.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSTRMIndex.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachScraperSupport.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPeach/PeachSpider.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPikPak/PikPakLoginView.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMPlayer/MOMPlaybackPreflight.swift",
+        "count": 1
+      },
+      {
+        "path": "Sources/MOMSecurity/MOMSecurity.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/fetch_sim/main.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/scan_sim/SimShims.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/scrape_sim/ScrapeSimShims.swift",
+        "count": 1
+      },
+      {
+        "path": "tools/security/security_round_fixture.py",
+        "count": 1
+      }
+    ]
+  },
+  "candidate_dispositions": [
+    {
+      "id": "PERF-001",
+      "entry": "Sources/MOMJav/JavHTMLParser.swift",
+      "mechanism": "JavDay/JavRanking 详情的 title/meta/magnet 重复构建整页 SwiftSoup DOM",
+      "status": "ACCEPT_LIMITED_MICROBENCHMARK",
+      "evidence": "gates/performance/jav-dom-reuse/verdict.json",
+      "guard": "B915 + tools/performance/jav_dom_reuse/guard.py"
+    },
+    {
+      "id": "AUDIT-UI-NETWORK",
+      "entry": "SwiftUI lists, dynamic backgrounds, playback, upload and network paths",
+      "status": "EVIDENCE_REQUIRED_NO_BLIND_REWRITE",
+      "reason": "Linux 主机无法建立 iPhone 帧时间、内存、真实 115 吞吐或源站网络的可比 A/B；静态命中不换算收益"
+    },
+    {
+      "id": "AUDIT-ONE-SHOT-HELPERS",
+      "entry": "DateFormatter, regex and synchronous file I/O call sites",
+      "status": "REVIEW_REQUIRED_BEFORE_CHANGE",
+      "reason": "部分调用位于登录、导入导出或失败恢复等一次性路径；需要调用频率、所有权、线程和等价输出证据"
+    }
+  ],
+  "limitations": [
+    "静态扫描不能保证发现所有性能问题，也不证明未命中代码已经达到最优。",
+    "当前 ACCEPT 只覆盖固定合成 HTML 的 Linux/Swift 解析计时区间。",
+    "真实源站 HTML、iPhone CPU/内存、页面打开耗时、UI 帧时间和真实上传吞吐未测量。"
+  ]
+}

@@ -1,0 +1,6311 @@
+[
+ {
+  "slug": "5lxtv",
+  "name": "5lxtv",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cannot read properties of undefined (reading 'fetch')",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cannot read properties of undefined (reading 'fetch')",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "app.one55.video",
+  "name": "ONE一个",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "host.crypto.randomBytes is not a function",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "host.crypto.randomBytes is not a function",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "biz.xhytv955.xiaohuangya",
+  "name": "小黄鸭",
+  "mode": "http",
+  "channels": 16,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 32,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 32,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1281,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 32
+ },
+ {
+  "slug": "cc.anime1.zh-tw",
+  "name": "Anime1.cc 動畫線上看",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "segment",
+  "probe_status": 500,
+  "probe_err": "",
+  "probe_ms": 566,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "cc.beabox.vod",
+  "name": "",
+  "mode": "http",
+  "channels": 0,
+  "load": false,
+  "load_err": "worker crashed/timeout code=null ",
+  "home": null,
+  "home_count": null,
+  "home_err": "",
+  "category": null,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "cc.juchangtv.vod",
+  "name": "剧场TV",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 36,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1768,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 36
+ },
+ {
+  "slug": "cc.yixwiihcd.bnu.huangguo",
+  "name": "黄果短剧",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "host.crypto.randomBytes is not a function",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 24
+ },
+ {
+  "slug": "cctv.yxg.pianku",
+  "name": "央视网片库",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "fetch failed",
+  "probe_ms": null,
+  "cover": false,
+  "cover_err": "",
+  "cover_status": [
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ],
+   [
+    null,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.134x.video",
+  "name": "134X",
+  "mode": "http",
+  "channels": 2,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 850,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.5lxtv.vod",
+  "name": "5lxtv",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 30,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1615,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "com.91porn.hghubx",
+  "name": "91porn",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "fetch failed",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.91porn.video",
+  "name": "91Porn",
+  "mode": "http",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "fetch failed",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.aijiaox.videos",
+  "name": "爱教网",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 444,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.apilsbzy1.laosepzy",
+  "name": "老色P资源",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 10,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 10,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 690,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 10
+ },
+ {
+  "slug": "com.avgle.videos",
+  "name": "Avgle",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 30,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1412,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "com.badnews.shortvideo",
+  "name": "bad.news",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 403",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 403",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.baiqi.huangtao",
+  "name": "黄桃短剧",
+  "mode": "http",
+  "channels": 2,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 22,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 22,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 433,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 22
+ },
+ {
+  "slug": "com.bilibili.web",
+  "name": "哔哩哔哩",
+  "mode": "http",
+  "channels": 21,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "host.crypto.md5Hex is not a function",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.bl91.drama",
+  "name": "91爆料",
+  "mode": "http",
+  "channels": 18,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 25,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 25,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "host.crypto.randomBytes is not a function",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 25
+ },
+ {
+  "slug": "com.cbduanju.vod",
+  "name": "擦边搬运网",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1078,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.chaoduan.net",
+  "name": "超短剧",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 30,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "host.crypto.randomBytes is not a function",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 30
+ },
+ {
+  "slug": "com.cms.aggregate.adult",
+  "name": "🔞采集站聚合成人版",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 90,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 10,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 673,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 90
+ },
+ {
+  "slug": "com.cms.aggregate.video",
+  "name": "采集站聚合",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 52,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 80,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 902,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 52
+ },
+ {
+  "slug": "com.curated.allinone",
+  "name": "Reddit · 高赞原片",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 22,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2020,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 22
+ },
+ {
+  "slug": "com.curated.bellesa",
+  "name": "Bellesa · 制片厂与高清穿搭（18+）",
+  "mode": "http",
+  "channels": 23,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 23,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 23,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1161,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 23
+ },
+ {
+  "slug": "com.curated.empflix",
+  "name": "EMPFlix · 时装与运动长片（18+）",
+  "mode": "http",
+  "channels": 20,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 38,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 38,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2343,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 38
+ },
+ {
+  "slug": "com.curated.eporner",
+  "name": "Eporner · 高清影片与穿搭（18+）",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 23,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 21,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1471,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "avif"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 23
+ },
+ {
+  "slug": "com.curated.hclips",
+  "name": "HClips · 舞蹈与时装（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 17,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 17,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2412,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 17
+ },
+ {
+  "slug": "com.curated.hdzog",
+  "name": "HDZog · 健身与运动穿搭（18+）",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 16,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 16,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2211,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 16
+ },
+ {
+  "slug": "com.curated.hotmovs",
+  "name": "HotMovs · 变装与制服（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 17,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 17,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 4089,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 17
+ },
+ {
+  "slug": "com.curated.ntrworld",
+  "name": "NTR 绿帽 · 全球剧情片库（18+）",
+  "mode": "http",
+  "channels": 21,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 683,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.curated.ooxxx",
+  "name": "OOXXX · 情侣与浪漫（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 19,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 19,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 3397,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 19
+ },
+ {
+  "slug": "com.curated.pornhat",
+  "name": "PornHat · 丝袜与连体衣（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 19,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 19,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 901,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 19
+ },
+ {
+  "slug": "com.curated.redgifs",
+  "name": "RedGifs · 竖屏短视频（18+）",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 16,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 16,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "direct",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 607,
+  "cover": false,
+  "cover_err": "",
+  "cover_status": [
+   [
+    403,
+    null
+   ],
+   [
+    403,
+    null
+   ],
+   [
+    403,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 16
+ },
+ {
+  "slug": "com.curated.tnaflix",
+  "name": "TNAFlix · 情景表演与自拍（18+）",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 4,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 4,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1616,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 4
+ },
+ {
+  "slug": "com.curated.tubepornclassic",
+  "name": "TubePornClassic · 复古影片（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 23,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 23,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2772,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 23
+ },
+ {
+  "slug": "com.curated.txxx",
+  "name": "Txxx · 紧身服饰与试衣（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2992,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.curated.ultracinema",
+  "name": "Bellesa · 4K 影像精选（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 21,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 17,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1125,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 21
+ },
+ {
+  "slug": "com.curated.upornia",
+  "name": "Upornia · 裙装与丝袜（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 18,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 18,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 3061,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 18
+ },
+ {
+  "slug": "com.curated.vjav",
+  "name": "VJAV · 日系服饰与职场（18+）",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 17,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 17,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2884,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 17
+ },
+ {
+  "slug": "com.curated.xfreehd",
+  "name": "XFreeHD · 日系与职场（18+）",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 22,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 22,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 3073,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 22
+ },
+ {
+  "slug": "com.curated.xgroovy",
+  "name": "XGroovy · 运动穿搭与试穿（18+）",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 3414,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.curated.xhjapan",
+  "name": "xHamster · 日系长片（18+）",
+  "mode": "http",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 635,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.curated.xnxxeast",
+  "name": "XNXX · 亚洲穿搭（18+）",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 854,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.curated.youporn",
+  "name": "YouPorn · 自拍与情侣（18+）",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 13,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 13,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 3989,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 13
+ },
+ {
+  "slug": "com.daomengspace.www",
+  "name": "盗梦空间",
+  "mode": "browser",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 36,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 12,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "SRC_SITE_VERIFY: 站点需要人机验证",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 36
+ },
+ {
+  "slug": "com.dreamshorts.ai",
+  "name": "DS短劇",
+  "mode": "http",
+  "channels": 0,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 23,
+  "home_err": "",
+  "category": null,
+  "cat_skip": true,
+  "cat_count": null,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "segment",
+  "probe_status": 401,
+  "probe_err": "",
+  "probe_ms": 652,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 23
+ },
+ {
+  "slug": "com.fansvideo.web",
+  "name": "fanvide",
+  "mode": "http",
+  "channels": 2,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 48,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 48,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "direct",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 517,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 48
+ },
+ {
+  "slug": "com.getav.zh",
+  "name": "GetAV (中文)",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 40,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 40,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2997,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "avif"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 40
+ },
+ {
+  "slug": "com.haijiao.free",
+  "name": "海角网（免费）",
+  "mode": "http",
+  "channels": 20,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1059,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "png"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.hghubx.101movies",
+  "name": "101Movies",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1673,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.hghubx.18av",
+  "name": "18AV 适配源",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1623,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.hghubx.7mmtv",
+  "name": "7mmTV 适配源",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1878,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.hghubx.aigodj.d991",
+  "name": "爱果短剧",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cannot read properties of undefined (reading 'fetch')",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cannot read properties of undefined (reading 'fetch')",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.aigodj",
+  "name": "爱果短剧",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cannot read properties of undefined (reading 'fetch')",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cannot read properties of undefined (reading 'fetch')",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.asmr1",
+  "name": "asmr18+",
+  "mode": "http",
+  "channels": 2,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 40,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 10,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "源未实现方法: play",
+  "playback_method": "play",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 40
+ },
+ {
+  "slug": "com.hghubx.badnews-tag",
+  "name": "bad.news",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "bad.news 首页拿不到内容：热门: 列表返回 HTTP 403（路径 /tag/porn/sort-hot） | 精选: 列表返回 HTTP 403（路径 /tag/porn/sort-better） | 默认顺序流失败: 列表返回 HTTP 403（路径 /tag/porn）",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "列表返回 HTTP 403（路径 /tag/porn）",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.cg51",
+  "name": "51吃瓜",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 25,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 25,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 717,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 25
+ },
+ {
+  "slug": "com.hghubx.chengguodj",
+  "name": "橙果短剧",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cannot read properties of undefined (reading 'info')",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cannot read properties of undefined (reading 'info')",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.cospie",
+  "name": "Cosplay",
+  "mode": "http",
+  "channels": 13,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 43,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 25,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1000,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 43
+ },
+ {
+  "slug": "com.hghubx.dduotv",
+  "name": "多多影视",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cannot read properties of undefined (reading 'fetchAsync')",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cannot read properties of undefined (reading 'fetchAsync')",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.hanime1",
+  "name": "Hanime1",
+  "mode": "browser",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 59,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 59,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2208,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 59
+ },
+ {
+  "slug": "com.hghubx.hongguo-redfruit",
+  "name": "红果短剧",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "hFetch(...).then is not a function",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "hFetch(...).then is not a function",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.hongguo",
+  "name": "红果短剧",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": false,
+  "detail_err": "host.crypto.randomBytes is not a function",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.hghubx.huangguo",
+  "name": "黄果短剧",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 403",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 403",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.huangguo.official",
+  "name": "黄果短剧",
+  "mode": "http",
+  "channels": 0,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": null,
+  "cat_skip": true,
+  "cat_count": null,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 520,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    null,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.hghubx.jable.tv",
+  "name": "Jable",
+  "mode": "browser",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "页面请求失败（HTTP 429）",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "页面请求失败（HTTP 429）",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.jingdongyingye",
+  "name": "精东影业",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1622,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.hghubx.koreanbjclub",
+  "name": "韩女色舞2",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 21,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 21,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2810,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 21
+ },
+ {
+  "slug": "com.hghubx.languodrama",
+  "name": "蓝果短剧",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cannot read properties of undefined (reading 'fetchAsync')",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cannot read properties of undefined (reading 'fetchAsync')",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.missav.ws",
+  "name": "MissAV",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 12,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 12,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 200,
+  "probe_err": "",
+  "probe_ms": 594,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 12
+ },
+ {
+  "slug": "com.hghubx.pektino.b8e6",
+  "name": "pektino.com",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 0",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 0",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.pektino",
+  "name": "Pektino",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "Cloudflare 人机验证拦截：当前线路返回验证页，请切换镜像线路或重试",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "Cloudflare 人机验证拦截：当前线路返回验证页，请切换镜像线路或重试",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.pornhub.cn",
+  "name": "cn.pornhub.com",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 35,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 35,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 685,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "avif"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 35
+ },
+ {
+  "slug": "com.hghubx.redtube",
+  "name": "RedTube 適配源",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 403: 上游請求失敗",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 403: 上游請求失敗",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.rouvideo",
+  "name": "肉视频",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 26,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 26,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1732,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 26
+ },
+ {
+  "slug": "com.hghubx.sexbjcam",
+  "name": "韩女团舞",
+  "mode": "browser",
+  "channels": 2,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "SRC_SITE_VERIFY: sexbjcam 需要完成站点人机验证后重试",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "SRC_SITE_VERIFY: sexbjcam 需要完成站点人机验证后重试",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.sexkbj",
+  "name": "韩女色舞",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 48,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 10107,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 48
+ },
+ {
+  "slug": "com.hghubx.tangtoutiao",
+  "name": "汤头条",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 80,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 12,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1032,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 80
+ },
+ {
+  "slug": "com.hghubx.yeguodj",
+  "name": "野果短剧",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "host.crypto.randomBytes is not a function",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "host.crypto.randomBytes is not a function",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.hghubx.youtube",
+  "name": "YouTube",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 67,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "当前出口触发了 YouTube 人机验证，请切换代理节点或在「设置 → 视频源 → 站点验证与 Cookie」导入 YouTube Cookie 后重试",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 67
+ },
+ {
+  "slug": "com.hghubx.zip0",
+  "name": "ZIP0 影视",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 66,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 23,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1553,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 66
+ },
+ {
+  "slug": "com.ikanbot.www",
+  "name": "爱看机器人",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "segment",
+  "probe_status": 500,
+  "probe_err": "",
+  "probe_ms": 394,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.jellyhollow.drama",
+  "name": "果洞短剧",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "该内容需登录果洞账号后观看（18+ 分级或会员/积分内容）",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.jianpian.tv",
+  "name": "荐片影视",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1063,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.kanav.ad",
+  "name": "KanAV",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 61,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "segment",
+  "probe_status": null,
+  "probe_err": "The operation was aborted due to timeout",
+  "probe_ms": 24014,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 61
+ },
+ {
+  "slug": "com.kanju29.hghubx",
+  "name": "看剧AI",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "host.crypto.randomBytes is not a function",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "host.crypto.randomBytes is not a function",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.kissjav.videos",
+  "name": "KissJAV",
+  "mode": "http",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 30,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2407,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "com.krx18.movies",
+  "name": "KRX18",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 27,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 27,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "host.crypto.aesGcmDecrypt is not a function",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 27
+ },
+ {
+  "slug": "com.lld.wanghuang.a",
+  "name": "网黄A",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 739,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 40,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 598,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "png"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 739
+ },
+ {
+  "slug": "com.lld.wanghuang.b",
+  "name": "网黄B",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 803,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 39,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 697,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 803
+ },
+ {
+  "slug": "com.lvguodj.drama.becb",
+  "name": "绿果短剧",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 684,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "png"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.lvguodj.drama",
+  "name": "绿果短剧",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 679,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "png"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.mrds66.daily",
+  "name": "每日大赛吃瓜",
+  "mode": "http",
+  "channels": 20,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 27,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 28,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1126,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 27
+ },
+ {
+  "slug": "com.netflixgc.tv",
+  "name": "奈飞工厂",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1082,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.pandflix.vod",
+  "name": "PandFlix",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1442,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.paofu.vod",
+  "name": "泡芙影院",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1599,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.pektino.reel.4f3f",
+  "name": "Pektino X视频收藏榜",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 0（列表接口请求失败）",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 0（列表接口请求失败）",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.pektino.reel",
+  "name": "Pektino X视频收藏榜",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 0（Pektino 接口请求失败）",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 0（Pektino 接口请求失败）",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.pianyes.www",
+  "name": "好片大全",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 70,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "fetch failed",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 70
+ },
+ {
+  "slug": "com.pornavhd.videos",
+  "name": "Pornavhd",
+  "mode": "browser",
+  "channels": 15,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 403",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 403",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.qishe.video",
+  "name": "妻社",
+  "mode": "browser",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "host.crypto.md5Hex is not a function",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "host.crypto.md5Hex is not a function",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.sdp2.o7foi1ui.acfan",
+  "name": "AcFan 动漫",
+  "mode": "http",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 29,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1302,
+  "cover": false,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    null
+   ],
+   [
+    200,
+    null
+   ],
+   [
+    200,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.settingapp.chaturbate",
+  "name": "chaturbate.com",
+  "mode": "browser",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 31,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 31,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "playlist",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 379,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 31
+ },
+ {
+  "slug": "com.sevenitv.vod",
+  "name": "飘花播播 7itv",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "站点响应异常 HTTP 0",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "站点响应异常 HTTP 0",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.skrcc.anime",
+  "name": "樱之空动漫",
+  "mode": "browser",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 0 https://skr.skrcc.cc:666/",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 0 https://skr.skrcc.cc:666/vodshow/46-----------/",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.trae.bsextv",
+  "name": "本色TV",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1569,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.twiclip.app",
+  "name": "TwiClip 推特视频榜",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "direct",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 696,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.uazstup.avca.adult.missav",
+  "name": "Aggrcine 成人 · MissAV",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 28,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1467,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 28
+ },
+ {
+  "slug": "com.venas.pornhub",
+  "name": "Pornhub",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 30,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1294,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "avif"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "com.xgshort.mobile.5bc8",
+  "name": "西瓜短剧",
+  "mode": "browser",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "SRC_SITE_VERIFY: 西瓜短剧站点验证未完成",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "SRC_SITE_VERIFY: 西瓜短剧站点验证未完成",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.xgshort.mobile",
+  "name": "西瓜短剧",
+  "mode": "browser",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "SRC_SITE_VERIFY: 西瓜短剧站点验证未完成",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "SRC_SITE_VERIFY: 西瓜短剧站点验证未完成",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.xindongcm.hghubx",
+  "name": "心动传媒",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 23,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 23,
+  "cat_err": "",
+  "detail": false,
+  "detail_err": "host.crypto.randomBytes is not a function",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 23
+ },
+ {
+  "slug": "com.xmorex.tw",
+  "name": "XMOREX",
+  "mode": "http",
+  "channels": 16,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 403",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 403",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.xvideos.video",
+  "name": "XVideos",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 48,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 27,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 687,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 48
+ },
+ {
+  "slug": "com.yeguo.drama",
+  "name": "野果短剧",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 721,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "png"
+   ],
+   [
+    200,
+    "png"
+   ],
+   [
+    200,
+    "png"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.yinhuadm.xyz",
+  "name": "樱花动漫",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "playlist",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 2198,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    404,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.youzidj.dramas",
+  "name": "柚子短剧",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "playlist",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 289,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.zaka.bfdongman",
+  "name": "暴风动漫",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "playlist",
+  "probe_status": 404,
+  "probe_err": "",
+  "probe_ms": 904,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.dadi",
+  "name": "大地资源",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1340,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.douyin-net",
+  "name": "抖阴",
+  "mode": "http",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 764,
+  "cover": false,
+  "cover_err": "首页条目无封面字段",
+  "cover_status": [],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "com.zaka.fanhao",
+  "name": "番号资源",
+  "mode": "http",
+  "channels": 16,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1374,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.haijiao",
+  "name": "海角精选",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1616,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.hongguo",
+  "name": "红果吃瓜",
+  "mode": "http",
+  "channels": 20,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 613,
+  "cover": false,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    null
+   ],
+   [
+    200,
+    null
+   ],
+   [
+    200,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.huangguo",
+  "name": "黄果短剧（免翻墙极速选线版）",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 980,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    null,
+    null
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.zaka.lebo",
+  "name": "乐播资源",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1294,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.maomi",
+  "name": "喵咪",
+  "mode": "http",
+  "channels": 14,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 995,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.zaka.md2048",
+  "name": "2048核基地",
+  "mode": "http",
+  "channels": 23,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1406,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "com.zaka.tangxin-vlog.09e4",
+  "name": "糖心Vlog",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 62,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 889,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 62
+ },
+ {
+  "slug": "com.zaka.xiyoulieqi",
+  "name": "稀有猎奇资源",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1018,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "com.zaka.yutupianchang",
+  "name": "玉兔片场",
+  "mode": "http",
+  "channels": 12,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "玉兔片场请求失败：Unexpected non-whitespace character after JSON at position 3953 (line 2 column 1)",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "玉兔片场请求失败：Unexpected non-whitespace character after JSON at position 3660 (line 2 column 1)",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "com.ztcgi.api",
+  "name": "荐片",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 15,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 15,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1129,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 15
+ },
+ {
+  "slug": "fapxx",
+  "name": "FAPXX",
+  "mode": "http",
+  "channels": 18,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 6,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 6,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "该视频没有可播放地址（X 上的原帖可能已删除或设为私密）",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 6
+ },
+ {
+  "slug": "icu.hsex.hs",
+  "name": "好色TV",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 672,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "io.dramasq.kr",
+  "name": "DramasQ 韓劇",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2280,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "io.madou.vod",
+  "name": "麻豆视频",
+  "mode": "http",
+  "channels": 20,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 10,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 2289,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "kanju24",
+  "name": "看剧AI",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "host.crypto.randomBytes is not a function",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "host.crypto.randomBytes is not a function",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "local.duanjuone.fixed",
+  "name": "短剧one",
+  "mode": "http",
+  "channels": 4,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "SRC_SITE_VERIFY: 请完成站点人机验证",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "SRC_SITE_VERIFY: 请完成站点人机验证",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "maccms.91md.me",
+  "name": "AV-91麻豆",
+  "mode": "http",
+  "channels": 20,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 30,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 30,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1900,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 30
+ },
+ {
+  "slug": "maccms.caiji.moduapi.cc",
+  "name": "TV-魔都动漫",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 815,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "maccms.hsckzy.xyz",
+  "name": "🔞黄色仓库",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1692,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "maccms.naixxzy.com",
+  "name": "AV-奶香香",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 50,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 50,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 741,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 50
+ },
+ {
+  "slug": "maccms.shayuapi.com",
+  "name": "色花资源",
+  "mode": "http",
+  "channels": 14,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1192,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "maccms.www.jingpinx.com",
+  "name": "AV-精品资源",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 675,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "maccms.xingba111.com",
+  "name": "杏吧资源",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1325,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "me.kankanya.video",
+  "name": "看看鸭",
+  "mode": "browser",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "站点防火墙验证超时，请稍后重试或切换其他站点线路",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "站点防火墙验证超时，请稍后重试或切换其他站点线路",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "net.18mh.mv",
+  "name": "禁漫天堂 (视频)",
+  "mode": "http",
+  "channels": 7,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "playlist",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 364,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "net.ddmf.vod",
+  "name": "蛋蛋魔法影视",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 0",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": false,
+  "probe_stage": "playlist",
+  "probe_status": 403,
+  "probe_err": "",
+  "probe_ms": 1865,
+  "cover": false,
+  "cover_err": "首页条目无封面字段",
+  "cover_status": [],
+  "swift_playback": true,
+  "swift_home": 0
+ },
+ {
+  "slug": "net.getav",
+  "name": "GetAV",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "HTTP 403: 请求失败（HTTP 403）",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "HTTP 403: 请求失败（HTTP 403）",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "net.nushort.drama",
+  "name": "NUShort 短剧",
+  "mode": "http",
+  "channels": 13,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "direct",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1081,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "net.yokar.zh-tw",
+  "name": "優可線上看 (YOKAR)",
+  "mode": "http",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": false,
+  "playback_err": "登入帳戶以確認你不是機器人",
+  "playback_method": "playback",
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": false,
+  "swift_home": 24
+ },
+ {
+  "slug": "openani",
+  "name": "ANi Open",
+  "mode": "browser",
+  "channels": 9,
+  "load": true,
+  "load_err": "",
+  "home": false,
+  "home_count": 0,
+  "home_err": "SRC_SITE_VERIFY: 請先完成 Cloudflare 人機驗證",
+  "category": false,
+  "cat_skip": false,
+  "cat_count": null,
+  "cat_err": "SRC_SITE_VERIFY: 請先完成 Cloudflare 人機驗證",
+  "detail": null,
+  "detail_err": "",
+  "playback": null,
+  "playback_err": "",
+  "playback_method": null,
+  "probe": null,
+  "probe_stage": null,
+  "probe_status": null,
+  "probe_err": "",
+  "probe_ms": null,
+  "cover": null,
+  "cover_err": "",
+  "cover_status": [],
+  "swift_playback": false,
+  "swift_home": 0
+ },
+ {
+  "slug": "org.57duanju.aichengduanju",
+  "name": "57吃瓜网",
+  "mode": "http",
+  "channels": 11,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 46,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 46,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1144,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 46
+ },
+ {
+  "slug": "tv.18j.ethic",
+  "name": "18j.tv",
+  "mode": "http",
+  "channels": 6,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 200,
+  "probe_err": "",
+  "probe_ms": 1123,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "tv.18j",
+  "name": "18J.TV",
+  "mode": "http",
+  "channels": 24,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 20,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 20,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 200,
+  "probe_err": "",
+  "probe_ms": 1533,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "webp"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 20
+ },
+ {
+  "slug": "tv.av01.hghubx",
+  "name": "AV01",
+  "mode": "http",
+  "channels": 3,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 24,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1871,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "tv.hddj.source",
+  "name": "黄豆短剧",
+  "mode": "http",
+  "channels": 8,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 24,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 5,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 1112,
+  "cover": false,
+  "cover_err": "首页条目无封面字段",
+  "cover_status": [],
+  "swift_playback": true,
+  "swift_home": 24
+ },
+ {
+  "slug": "vip.y08wem.cinema5x5x",
+  "name": "5x5x影院",
+  "mode": "http",
+  "channels": 5,
+  "load": true,
+  "load_err": "",
+  "home": true,
+  "home_count": 11,
+  "home_err": "",
+  "category": true,
+  "cat_skip": false,
+  "cat_count": 23,
+  "cat_err": "",
+  "detail": true,
+  "detail_err": "",
+  "playback": true,
+  "playback_err": "",
+  "playback_method": "playback",
+  "probe": true,
+  "probe_stage": "segment",
+  "probe_status": 206,
+  "probe_err": "",
+  "probe_ms": 525,
+  "cover": true,
+  "cover_err": "",
+  "cover_status": [
+   [
+    200,
+    "webp"
+   ],
+   [
+    200,
+    "jpeg"
+   ],
+   [
+    200,
+    "jpeg"
+   ]
+  ],
+  "swift_playback": true,
+  "swift_home": 11
+ }
+]

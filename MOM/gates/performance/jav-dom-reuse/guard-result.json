@@ -1,0 +1,14 @@
+{
+  "candidate_sha256": "1c388a368e260d13735d67d863002f753c0bd1607db49364621b2ef41f96af04",
+  "equivalent_candidate_pass": true,
+  "fixture_count": 8,
+  "incorrect_mutant_failed": true,
+  "performance_evidence_bound": true,
+  "scope": "correctness guard and oracle sensitivity; performance ACCEPT is in verdict.json",
+  "status": "PASS",
+  "structural_proxy": {
+    "legacy_whole_page_meta_helper_absent": true,
+    "reused_day_document": true,
+    "reused_ranking_magnet_document": true
+  }
+}

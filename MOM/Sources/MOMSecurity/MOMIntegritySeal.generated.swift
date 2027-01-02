@@ -1,0 +1,7 @@
+import Foundation
+
+// 构建期生成：构建末尾由 patch_seals.py 原位替换 64 位十六进制指纹。
+enum MOMIntegritySeal {
+    static let expectedTextHash = "MOM_SEAL_TEXT_SHA256_0000000000000000000000000000000000000000000000000000000000000000"
+    static let expectedBundleHash = "MOM_SEAL_BUNDLE_SHA256_0000000000000000000000000000000000000000000000000000000000000000"
+}

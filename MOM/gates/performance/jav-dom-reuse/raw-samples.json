@@ -1,0 +1,438 @@
+{
+  "javday": [
+    {
+      "checksum": 328,
+      "elapsed_ms": 1486.144304,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 0,
+      "pair": 0,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 446.180224,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 1,
+      "pair": 0,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 447.185516,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 2,
+      "pair": 1,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1493.507147,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 3,
+      "pair": 1,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1510.234952,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 4,
+      "pair": 2,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 448.751092,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 5,
+      "pair": 2,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 445.724487,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 6,
+      "pair": 3,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1519.46044,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 7,
+      "pair": 3,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1534.783006,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 8,
+      "pair": 4,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 448.383689,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 9,
+      "pair": 4,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 463.102102,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 10,
+      "pair": 5,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1507.843375,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 11,
+      "pair": 5,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1524.353743,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 12,
+      "pair": 6,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 446.704626,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 13,
+      "pair": 6,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 449.258685,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 14,
+      "pair": 7,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1522.850275,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 15,
+      "pair": 7,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1546.619177,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 16,
+      "pair": 8,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 455.503345,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 17,
+      "pair": 8,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 451.998234,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 18,
+      "pair": 9,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1520.358086,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 19,
+      "pair": 9,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1710.960507,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 20,
+      "pair": 10,
+      "side": "baseline"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 451.028585,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 21,
+      "pair": 10,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 447.899938,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 22,
+      "pair": 11,
+      "side": "candidate"
+    },
+    {
+      "checksum": 328,
+      "elapsed_ms": 1456.833601,
+      "html_utf8_bytes": 185665,
+      "iterations": 8,
+      "order": 23,
+      "pair": 11,
+      "side": "baseline"
+    }
+  ],
+  "javranking": [
+    {
+      "checksum": 344,
+      "elapsed_ms": 1198.958993,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 0,
+      "pair": 0,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 331.092477,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 1,
+      "pair": 0,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 408.679962,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 2,
+      "pair": 1,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1255.928755,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 3,
+      "pair": 1,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1168.76328,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 4,
+      "pair": 2,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 331.038594,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 5,
+      "pair": 2,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 323.104501,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 6,
+      "pair": 3,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1176.983714,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 7,
+      "pair": 3,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1222.62764,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 8,
+      "pair": 4,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 344.686985,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 9,
+      "pair": 4,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 324.08452,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 10,
+      "pair": 5,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1163.274646,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 11,
+      "pair": 5,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1180.604458,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 12,
+      "pair": 6,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 327.608109,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 13,
+      "pair": 6,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 329.636455,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 14,
+      "pair": 7,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1189.234734,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 15,
+      "pair": 7,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1203.051925,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 16,
+      "pair": 8,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 328.861713,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 17,
+      "pair": 8,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 316.308498,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 18,
+      "pair": 9,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1166.703582,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 19,
+      "pair": 9,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1213.804483,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 20,
+      "pair": 10,
+      "side": "baseline"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 323.258996,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 21,
+      "pair": 10,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 348.876953,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 22,
+      "pair": 11,
+      "side": "candidate"
+    },
+    {
+      "checksum": 344,
+      "elapsed_ms": 1177.550793,
+      "html_utf8_bytes": 186053,
+      "iterations": 8,
+      "order": 23,
+      "pair": 11,
+      "side": "baseline"
+    }
+  ]
+}

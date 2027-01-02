@@ -1,0 +1,115 @@
+{
+  "oracle": {
+    "baseline_pass": true,
+    "equivalent_candidate_pass": true,
+    "incorrect_mutant_failed": true
+  },
+  "scope": "Linux Swift 6.4.2 host parser microbenchmark only; not an iPhone UI/network claim",
+  "verdict": "ACCEPT",
+  "workloads": {
+    "javday": {
+      "accepted": true,
+      "baseline_first_half_median_ms": 1509.0391635,
+      "baseline_median_ms": 1519.909263,
+      "baseline_min_max_ms": [
+        1456.833601,
+        1710.960507
+      ],
+      "baseline_samples_ms": [
+        1486.144304,
+        1493.507147,
+        1510.234952,
+        1519.46044,
+        1534.783006,
+        1507.843375,
+        1524.353743,
+        1522.850275,
+        1546.619177,
+        1520.358086,
+        1710.960507,
+        1456.833601
+      ],
+      "baseline_second_half_median_ms": 1523.602009,
+      "candidate_median_ms": 448.5673905,
+      "candidate_min_max_ms": [
+        445.724487,
+        463.102102
+      ],
+      "candidate_samples_ms": [
+        446.180224,
+        447.185516,
+        448.751092,
+        445.724487,
+        448.383689,
+        463.102102,
+        446.704626,
+        449.258685,
+        455.503345,
+        451.998234,
+        451.028585,
+        447.899938
+      ],
+      "confidence": 0.95,
+      "drift_ratio_second_over_first": 1.0096504092486396,
+      "lower": 0.7006289790499851,
+      "method": "independent nonparametric bootstrap of median relative reduction",
+      "point": 0.7048722569039308,
+      "samples": 20000,
+      "seed": 20270102,
+      "threshold_exclusive": 0.3,
+      "upper": 0.7068941000126568
+    },
+    "javranking": {
+      "accepted": true,
+      "baseline_first_half_median_ms": 1187.9713535,
+      "baseline_median_ms": 1184.919596,
+      "baseline_min_max_ms": [
+        1163.274646,
+        1255.928755
+      ],
+      "baseline_samples_ms": [
+        1198.958993,
+        1255.928755,
+        1168.76328,
+        1176.983714,
+        1222.62764,
+        1163.274646,
+        1180.604458,
+        1189.234734,
+        1203.051925,
+        1166.703582,
+        1213.804483,
+        1177.550793
+      ],
+      "baseline_second_half_median_ms": 1184.919596,
+      "candidate_median_ms": 329.24908400000004,
+      "candidate_min_max_ms": [
+        316.308498,
+        408.679962
+      ],
+      "candidate_samples_ms": [
+        331.092477,
+        408.679962,
+        331.038594,
+        323.104501,
+        344.686985,
+        324.08452,
+        327.608109,
+        329.636455,
+        328.861713,
+        316.308498,
+        323.258996,
+        348.876953
+      ],
+      "confidence": 0.95,
+      "drift_ratio_second_over_first": 0.997431118611565,
+      "lower": 0.7137993773355716,
+      "method": "independent nonparametric bootstrap of median relative reduction",
+      "point": 0.7221338180991649,
+      "samples": 20000,
+      "seed": 20270102,
+      "threshold_exclusive": 0.3,
+      "upper": 0.7292857841930006
+    }
+  }
+}

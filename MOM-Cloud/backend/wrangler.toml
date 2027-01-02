@@ -1,0 +1,51 @@
+name = "mom-cloud"
+main = "src/index.ts"
+compatibility_date = "2025-04-01"
+compatibility_flags = ["nodejs_compat"]
+preview_urls = false
+workers_dev = true
+
+routes = [
+  { pattern = "huzhongsha.ccwu.cc", custom_domain = true }
+]
+
+[vars]
+APP_NAME = "MOM-Cloud"
+# 2026-12-31 D1 日额度已重置，应急只读快照开关与暂停开关已移除。
+# 应急 SQL 镜像已停用（Durable Objects 免费额度同样会耗尽），保留绑定仅用于回退。
+SQL_MIRROR = "0"
+# LTX 账号池默认开启：使用 D1 ltx_accounts 中的账号自动轮换与标记。
+LTX_ACCOUNT_POOL_ENABLED = "1"
+
+[[kv_namespaces]]
+binding = "LTX_CACHE"
+id = "fb7641165e5b45238bdd83fb46c5b872"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mom-cloud"
+database_id = "1b1056e2-9925-4278-8ab0-295d99e20a73"
+migrations_dir = "migrations"
+
+[browser]
+binding = "BROWSER"
+
+[triggers]
+# 每 15 分钟一次，保留 0/15/30 分巡检与高分同步，同时把免费 D1 的日读次数压低 15 倍。
+crons = ["*/15 * * * *"]
+
+[assets]
+directory = "../frontend/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api", "/api/*"]
+
+[observability]
+enabled = true
+[[durable_objects.bindings]]
+name = "SQLDB"
+class_name = "SqliteDatabase"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["SqliteDatabase"]
