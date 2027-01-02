@@ -1,0 +1,84 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOM BOX Runtime</title>
+  <script src="cheerio.js"></script>
+  <script src="widget.js"></script>
+  <script src="webox.js"></script>
+  <script>
+    // WeBox 0.2.4 官方 JS 运行时宿主（Android WebView 版，等价 BOXRuntime.swift 的 JavaScriptCore 宿主）。
+    // 官方 widget.js/webox.js 只通过下面四个注入函数访问原生桥。
+    (function () {
+      window.__nativeSync = function (json) {
+        return window.MomBoxBridge.handleSync(String(json));
+      };
+      window.__nativeAsync = function (json) {
+        return Promise.resolve(window.MomBoxBridge.handleSync(String(json)));
+      };
+      window.__nativeLog = function (text) {
+        try { window.MomBoxBridge.log(String(text)); } catch (e) { /* ignore */ }
+      };
+      window.__nativeCryptoResource = function () {
+        return window.MomBoxBridge.cryptoResource();
+      };
+      // 兼容旧 shim 桥名。
+      window.__wbx_http = window.__nativeSync;
+      window.__wbx_log = window.__nativeLog;
+    })();
+
+    window.__momBoxBoot = function (sourceJson, moduleId, settingsJson) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var source = JSON.parse(sourceJson);
+          window.__wbx_host_settings = JSON.parse(settingsJson || '{}');
+          if (typeof window.__wbSetSettings === 'function') {
+            window.__wbSetSettings(JSON.stringify(window.__wbx_host_settings));
+          }
+          var script = document.createElement('script');
+          script.textContent = source + '\n//# sourceURL=box://' + String(moduleId || 'box') + '/source.js';
+          document.head.appendChild(script);
+          var hasSource = (typeof window.__wbHasSource === 'function' && window.__wbHasSource()) ||
+            (typeof window.WidgetMetadata === 'object' && window.WidgetMetadata !== null && Array.isArray(window.WidgetMetadata.modules));
+          if (!hasSource) {
+            reject(new Error('脚本未调用 WeBox.define 注册内容源'));
+            return;
+          }
+          resolve(true);
+        } catch (e) {
+          reject(new Error(String(e && e.message ? e.message : e)));
+        }
+      });
+    };
+
+    window.__momBoxMetadata = function () {
+      try {
+        return String(window.__wbMetadata());
+      } catch (e) {
+        return JSON.stringify({ error: String(e && e.message ? e.message : e) });
+      }
+    };
+
+    window.__momBoxCall = function (functionName, inputJson) {
+      return new Promise(function (resolve, reject) {
+        try {
+          var fn = globalThis[functionName];
+          if (typeof fn !== 'function') {
+            reject(new Error('未实现方法: ' + functionName));
+            return;
+          }
+          Promise.resolve(fn(JSON.parse(inputJson || '{}'))).then(function (value) {
+            resolve(JSON.stringify(value === undefined ? null : value));
+          }).catch(function (e) {
+            reject(new Error(String(e && e.message ? e.message : e)));
+          });
+        } catch (e) {
+          reject(new Error(String(e && e.message ? e.message : e)));
+        }
+      });
+    };
+  </script>
+</head>
+<body></body>
+</html>

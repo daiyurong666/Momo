@@ -1,0 +1,119 @@
+{
+  "round": 32,
+  "proxy": "127.0.0.1:17890",
+  "note": "仅记录 HTTP 状态/标题/规则关键词命中，不含 Cookie/密钥；浏览器过门与页面渲染未真机验收",
+  "results": [
+    {
+      "site": "fc2",
+      "url": "https://adult.contents.fc2.com/search/?q=test",
+      "status": 200,
+      "final_url": "https://fc2.com/cn/login.php?ref=payarticle",
+      "title": "登录 FC2 - 免费主页 访问分析 博客 服务器租赁 SEO对策 等 -",
+      "bytes_sampled": 10574,
+      "hints_matched": [],
+      "cf_mitigated": "",
+      "server": "nginx",
+      "ms": 3193
+    },
+    {
+      "site": "mgstage",
+      "url": "https://www.mgstage.com/",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ms": 227
+    },
+    {
+      "site": "javbus",
+      "url": "https://www.javbus.com/",
+      "status": 200,
+      "final_url": "https://www.javbus.com/",
+      "title": "JavBus - AV磁力連結分享 - 日本成人影片資料庫",
+      "bytes_sampled": 54195,
+      "hints_matched": [
+        "age"
+      ],
+      "cf_mitigated": "",
+      "server": "cloudflare",
+      "ms": 1485
+    },
+    {
+      "site": "javdb",
+      "url": "https://javdb.com/",
+      "status": 200,
+      "final_url": "https://javdb.com/",
+      "title": "JavDB 成人影片數據庫",
+      "bytes_sampled": 75199,
+      "hints_matched": [
+        "age",
+        "confirm",
+        "18"
+      ],
+      "cf_mitigated": "",
+      "server": "cloudflare",
+      "ms": 435
+    },
+    {
+      "site": "spankbang",
+      "url": "https://www.spankbang.com/",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ms": 1165
+    },
+    {
+      "site": "ixxx",
+      "url": "https://www.ixxx.com/",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ms": 142
+    },
+    {
+      "site": "itchio",
+      "url": "https://itch.io/",
+      "status": 200,
+      "final_url": "https://itch.io/",
+      "title": "Download the latest indie games - itch.io",
+      "bytes_sampled": 233834,
+      "hints_matched": [
+        "confirm",
+        "age",
+        "18"
+      ],
+      "cf_mitigated": "",
+      "server": "cloudflare",
+      "ms": 380
+    },
+    {
+      "site": "jable",
+      "url": "https://jable.tv/",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ms": 164
+    },
+    {
+      "site": "missav",
+      "url": "https://missav.ws/",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ms": 137
+    },
+    {
+      "site": "supjav",
+      "url": "https://supjav.com/",
+      "error": "HTTPError: HTTP Error 403: Forbidden",
+      "ms": 195
+    },
+    {
+      "site": "javlibrary",
+      "url": "https://www.javlibrary.com/",
+      "error": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1010)>",
+      "ms": 5054
+    },
+    {
+      "site": "ltx",
+      "url": "https://ltxlib.dpdns.org/",
+      "status": 200,
+      "final_url": "https://ltxlib.dpdns.org/",
+      "title": "Jasna-LTX 资源库",
+      "bytes_sampled": 104579,
+      "hints_matched": [],
+      "cf_mitigated": "",
+      "server": "cloudflare",
+      "ms": 396
+    }
+  ]
+}

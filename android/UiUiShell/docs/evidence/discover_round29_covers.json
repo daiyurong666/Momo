@@ -1,0 +1,47 @@
+{
+  "generatedAt": 1798417602,
+  "proxy": "http://127.0.0.1:17890",
+  "method": "GET Range bytes=0-2047, 8 concurrent, Android Chrome UA; 每模块取 discover_round29_probe.json 前 50 条封面",
+  "modules": {
+    "huangguo": {
+      "total": 50,
+      "ok": 50,
+      "medianMs": 174,
+      "maxMs": 1003,
+      "elapsedMs": 1333,
+      "failed": []
+    },
+    "buygua": {
+      "total": 50,
+      "ok": 50,
+      "medianMs": 196,
+      "maxMs": 2648,
+      "elapsedMs": 3249,
+      "failed": []
+    },
+    "jav": {
+      "total": 50,
+      "ok": 50,
+      "medianMs": 115,
+      "maxMs": 329,
+      "elapsedMs": 821,
+      "failed": []
+    },
+    "one": {
+      "total": 50,
+      "ok": 50,
+      "medianMs": 54,
+      "maxMs": 1074,
+      "elapsedMs": 1223,
+      "failed": []
+    },
+    "ltx": {
+      "total": 50,
+      "ok": 50,
+      "medianMs": 160,
+      "maxMs": 1173,
+      "elapsedMs": 1774,
+      "failed": []
+    }
+  }
+}

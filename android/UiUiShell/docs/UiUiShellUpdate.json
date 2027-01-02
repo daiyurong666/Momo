@@ -1,0 +1,19 @@
+{
+  "platform": "android",
+  "app": "MOM",
+  "package": "com.hzs.mo",
+  "version": "0.4.4",
+  "build": 8,
+  "apk_sha256": "ce7d0a2e0111170b9a29a4ef6c4dcd02fc4038357cf8b395ede5a40b1afdcf03",
+  "apk_size": 22766427,
+  "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
+  "apk_mirrors": [
+    "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
+    "https://ghproxy.net/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk"
+  ],
+  "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
+  "published_at": "2026-12-28T17:10:00Z",
+  "updated_at": "2027-01-02T12:23:39+08:00",
+  "notes": "1. 修复发现页下拉刷新后可能一直显示加载的问题。 2. 完善页面退出后的资源释放，减少持续浏览后的卡顿和异常。 3. 提升封面、订阅及本地缓存写入的稳定性，避免并行加载时内容丢失或损坏。",
+  "build_id": "e715097e7a9a0e7b"
+}

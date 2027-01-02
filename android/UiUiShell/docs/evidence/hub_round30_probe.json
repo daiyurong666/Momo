@@ -1,0 +1,36 @@
+{
+  "checked_at": "2026-12-28T08:57:23+08:00",
+  "proxy": "http://127.0.0.1:17890",
+  "key_matches_upstream": true,
+  "login": {
+    "status": 200,
+    "author_id": "au_JmmUSjibt8sx",
+    "nickname": "咔咔",
+    "channelFrozen": true,
+    "cookie_received": true
+  },
+  "me": {
+    "status": 200,
+    "channelFrozen": true,
+    "channelVerifiedAt": 0,
+    "telegramBound": true,
+    "points": 750
+  },
+  "channel_refresh": {
+    "status": 428,
+    "channelFrozen": true,
+    "code": "CHANNEL_AUTH_REQUIRED",
+    "error": "请先关注官方频道 @HGhubX 后重试，关注后刷新页面或点击「刷新认证状态」即可恢复。"
+  },
+  "catalog": {
+    "status": 200,
+    "count": 264,
+    "first_slug": "tv.jptt.cn"
+  },
+  "download_link": {
+    "status": 428,
+    "code": "CHANNEL_AUTH_REQUIRED",
+    "error": "请先关注官方频道 @HGhubX 后重试，关注后刷新页面或点击「刷新认证状态」即可恢复。"
+  },
+  "conclusion": "密钥与内置一致，登录成功并可拉取目录；账号频道认证为 channelFrozen=true / channelVerifiedAt=0，POST /api/authors/me/channel-refresh 与 /api/download-link 均返回 HTTP 428 CHANNEL_AUTH_REQUIRED，需账号关注官方频道 @HGhubX 后在 App 点「刷新认证状态」。"
+}

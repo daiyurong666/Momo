@@ -1,0 +1,74 @@
+{
+  "generatedAt": "2026-12-28T10:08:53+08:00",
+  "proxy": "http://127.0.0.1:17890",
+  "huangguo": {
+    "publishMs": 1768,
+    "summary": "12/28 10:02 · 已发现 0 条 · 每 24h 自动",
+    "publishSample": [],
+    "rank_hot": {
+      "ms": 1252,
+      "count": 20,
+      "label": "黄果短剧 · 20 条 · huangguoai.com",
+      "ok": true,
+      "first": "欲望支付APP"
+    },
+    "rank_potential": {
+      "ms": 178,
+      "count": 20,
+      "label": "黄果短剧 · 20 条 · huangguoai.com",
+      "ok": true,
+      "first": "微醺禁区"
+    },
+    "rank_recommend": {
+      "ms": 139,
+      "count": 20,
+      "label": "黄果短剧 · 20 条 · huangguoai.com",
+      "ok": true,
+      "first": "神瞳觉醒 第一季"
+    },
+    "publishOk": true,
+    "publishCount": 0
+  },
+  "buygua": {
+    "date": "2026年12月16日",
+    "playMs": 252,
+    "blocks": 208,
+    "feedCount": 25,
+    "feedMs": 668,
+    "resources": 1,
+    "videoId": "288790001",
+    "playHost": "hls.ksfwni.cn",
+    "title": "51吃瓜2026年度大瓜汇总 全年热门榜单 这些你都看过吗？",
+    "playOk": true,
+    "detailMs": 159,
+    "id": "288790",
+    "blockKindSummary": {
+      "video": 1,
+      "image": 36,
+      "text": 171
+    }
+  },
+  "hubProjectCode": {
+    "diag": "account=au_JmmUSjibt8sx nickname=咔咔 channelFrozen=false cookieKeys=hgplaza_author cookieLen=119",
+    "bytes": 10883,
+    "count": 267,
+    "ok": true,
+    "first": "com.poatwee.pianku"
+  },
+  "hubAccountAfterProbe": {
+    "authed": true,
+    "points": 1340,
+    "unlockedSlugs": [
+      "cc.18porn.videos.v1",
+      "com.poatwee.pianku"
+    ],
+    "channelFrozen": false,
+    "note": "2026-12-28 项目代码代理实测：先自动解锁 com.poatwee.pianku 消耗 10 分，再从 1350 降至 1340；此前 1360→1350 为 cc.18porn.videos.v1 curl 实测解锁。"
+  },
+  "notes": [
+    "Huangguo rank_hot/rank_recommend/rank_potential via project HuangguoSource.feed all returned 20 items through proxy.",
+    "BuyGua feed 25 items, detail 208 blocks with 1 video block; on-demand resolvePlayback returned HTTPS HLS host in ~252 ms (timings vary).",
+    "HubCatalogClient.downloadPackage through project code auto-unlocked first source without dialog (points 1350→1340) and downloaded 10883 bytes of gzip-decoded JSON after DomainHttp gzip fix.",
+    "No cookies or session secrets are stored in this evidence file."
+  ]
+}

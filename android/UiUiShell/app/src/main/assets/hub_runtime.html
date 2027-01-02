@@ -1,0 +1,231 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>MOM Hub Runtime</title></head>
+<body>
+<script>
+(function () {
+  'use strict';
+  var storageMap = {};
+  var info = {};
+  var authToken = '';
+
+  function bridgeCrypto(method, args) {
+    try {
+      var raw = window.MomHubBridge.crypto(method, JSON.stringify(args || {}));
+      var parsed = JSON.parse(raw);
+      return parsed.result;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function reqObject(req) {
+    if (typeof req === 'string') return { url: req };
+    if (req && typeof req === 'object') return req;
+    return {};
+  }
+
+  function resolveURL(raw) {
+    var value = String(raw || '');
+    if (/^https?:\/\//i.test(value) || value.indexOf('data:') === 0) return value;
+    if (value.indexOf('//') === 0) return 'https:' + value;
+    var base = info && info.baseUrl ? String(info.baseUrl) : '';
+    if (!base) return value;
+    if (value.indexOf('/') === 0) {
+      var m = base.match(/^https?:\/\/[^\/]+/i);
+      return (m ? m[0] : base) + value;
+    }
+    return base.replace(/\/+$/, '') + '/' + value.replace(/^\/+/, '');
+  }
+
+  function performFetch(req, forceBrowser) {
+    var raw = reqObject(req);
+    var rawURL = String(raw.url || '');
+    var url = resolveURL(rawURL);
+    var method = String(raw.method || 'GET').toUpperCase();
+    var headers = raw.headers && typeof raw.headers === 'object' ? raw.headers : {};
+    var timeout = parseInt(raw.timeoutMs || raw.timeout || 15000, 10) || 15000;
+    var body = null;
+    if (raw.bodyB64 && String(raw.bodyB64).length > 0) {
+      try { body = atob(String(raw.bodyB64)); } catch (e) { body = null; }
+    } else if (raw.body !== undefined && raw.body !== null) {
+      if (typeof raw.body === 'string') body = raw.body;
+      else {
+        try { body = JSON.stringify(raw.body); } catch (e) { body = String(raw.body); }
+        if (!Object.keys(headers).some(function (k) { return k.toLowerCase() === 'content-type'; })) {
+          headers = Object.assign({}, headers, { 'Content-Type': 'application/json' });
+        }
+      }
+    } else if (raw.data !== undefined && raw.data !== null) {
+      if (typeof raw.data === 'string') body = raw.data;
+      else {
+        var pairs = [];
+        for (var k in raw.data) if (Object.prototype.hasOwnProperty.call(raw.data, k)) {
+          pairs.push(encodeURIComponent(k) + '=' + encodeURIComponent(raw.data[k]));
+        }
+        body = pairs.join('&');
+        if (!Object.keys(headers).some(function (name) { return name.toLowerCase() === 'content-type'; })) {
+          headers = Object.assign({}, headers, { 'Content-Type': 'application/x-www-form-urlencoded' });
+        }
+      }
+    }
+    var hasCookie = Object.keys(headers).some(function (k) { return k.toLowerCase() === 'cookie'; });
+    if (!hasCookie && typeof host.cookieHeader === 'function') {
+      try {
+        var jarCookie = host.cookieHeader(url);
+        if (jarCookie && String(jarCookie).length > 0) {
+          headers = Object.assign({}, headers, { 'Cookie': String(jarCookie) });
+        }
+      } catch (ignoreCookie) {}
+    }
+    var xhr = new XMLHttpRequest();
+    try {
+      xhr.open(method, url, false);
+      xhr.timeout = timeout;
+      xhr.withCredentials = true;
+      for (var key in headers) if (Object.prototype.hasOwnProperty.call(headers, key)) {
+        try { xhr.setRequestHeader(key, String(headers[key])); } catch (ignore) {}
+      }
+      xhr.send(body);
+    } catch (error) {
+      return { ok: false, status: 0, url: url, headers: {}, text: '', body: '', bodyBase64: '', cookies: {}, cookieHeader: '',
+        error: String(error && error.message || error) };
+    }
+    var text = '';
+    try { text = xhr.responseText || ''; } catch (ignore2) { text = ''; }
+    var normalized = {};
+    var rawHeaders = '';
+    try { rawHeaders = xhr.getAllResponseHeaders() || ''; } catch (ignore3) {}
+    rawHeaders.split(/\r?\n/).forEach(function (line) {
+      var idx = line.indexOf(':');
+      if (idx > 0) {
+        var name = line.slice(0, idx).trim();
+        var value = line.slice(idx + 1).trim();
+        normalized[name] = value;
+        normalized[name.toLowerCase()] = value;
+      }
+    });
+    var cookies = {};
+    var setCookie = normalized['set-cookie'] || normalized['Set-Cookie'] || '';
+    if (setCookie) {
+      setCookie.split(/,(?=\s*[^;=]+=)/).forEach(function (entry) {
+        var pair = entry.split(';')[0];
+        var eq = pair.indexOf('=');
+        if (eq > 0) cookies[pair.slice(0, eq).trim()] = pair.slice(eq + 1).trim();
+      });
+    }
+    var b64 = '';
+    try { b64 = btoa(unescape(encodeURIComponent(text))); } catch (ignore4) { b64 = ''; }
+    var response = {
+      ok: xhr.status >= 200 && xhr.status < 300,
+      status: xhr.status,
+      url: xhr.responseURL || url,
+      headers: normalized,
+      text: text,
+      body: text,
+      bodyBase64: b64,
+      cookies: cookies,
+      cookieHeader: Object.keys(cookies).sort().map(function (n) { return n + '=' + cookies[n]; }).join('; ')
+    };
+    Object.defineProperty(response, 'then', {
+      enumerable: false,
+      configurable: true,
+      value: function (resolve) { try { if (typeof resolve === 'function') resolve(response); } catch (ignore5) {} }
+    });
+    return response;
+  }
+
+  function htmlQuery(html, selector) {
+    try {
+      var parser = new DOMParser();
+      var doc = parser.parseFromString(String(html || ''), 'text/html');
+      var nodes = doc.querySelectorAll(String(selector || ''));
+      var out = [];
+      for (var i = 0; i < nodes.length && i < 300; i++) {
+        var el = nodes[i];
+        var attrs = {};
+        for (var j = 0; j < el.attributes.length; j++) {
+          attrs[el.attributes[j].name] = el.attributes[j].value;
+        }
+        out.push({
+          html: el.innerHTML || '',
+          outerHtml: el.outerHTML || el.innerHTML || '',
+          text: String(el.textContent || '').replace(/\s+/g, ' ').trim(),
+          attrs: attrs,
+          tag: String(el.tagName || '').toLowerCase()
+        });
+      }
+      return out;
+    } catch (e) { return []; }
+  }
+
+  window.host = {
+    info: info,
+    auth: { token: '' },
+    storage: {
+      get: function (key) { return window.MomHubBridge.storageGet(String(key)); },
+      getItem: function (key) { return window.MomHubBridge.storageGet(String(key)); },
+      set: function (key, value) { window.MomHubBridge.storageSet(String(key), value === null || value === undefined ? '' : String(value)); },
+      setItem: function (key, value) { window.MomHubBridge.storageSet(String(key), value === null || value === undefined ? '' : String(value)); },
+      remove: function (key) { window.MomHubBridge.storageRemove(String(key)); },
+      removeItem: function (key) { window.MomHubBridge.storageRemove(String(key)); }
+    },
+    fetch: function (req) { return performFetch(req, false); },
+    fetchAsync: function (req) { return Promise.resolve(performFetch(req, false)); },
+    browserFetch: function (req) { return Promise.resolve(performFetch(req, true)); },
+    htmlQuery: htmlQuery,
+    crypto: {
+      sha256Hex: function (value) { return bridgeCrypto('sha256Hex', { text: String(value === undefined || value === null ? '' : value) }); },
+      base64Encode: function (value) { return bridgeCrypto('base64Encode', { text: String(value === undefined || value === null ? '' : value) }); },
+      base64Decode: function (value) { return bridgeCrypto('base64Decode', { text: String(value === undefined || value === null ? '' : value) }); },
+      base64DecodeBytes: function (value) { return bridgeCrypto('base64DecodeBytes', { text: String(value === undefined || value === null ? '' : value) }) || []; },
+      bytesToUtf8: function (value) { return bridgeCrypto('bytesToUtf8', { bytes: value || [] }) || ''; },
+      aes256GcmEncrypt: function (value) { return bridgeCrypto('aes256GcmEncrypt', value || {}); },
+      aes256GcmDecrypt: function (value) { return bridgeCrypto('aes256GcmDecrypt', value || {}); },
+      aesCbcDecrypt: function (value) { return bridgeCrypto('aesCbcDecrypt', value || {}); }
+    }
+  };
+
+  var resolvedPromise = function (v) { return Promise.resolve(v); };
+
+  window.__momHub = {
+    init: function (nextInfo, token, storage) {
+      info = nextInfo || {};
+      window.host.info = info;
+      window.host.auth.token = token || '';
+      storageMap = storage || {};
+    },
+    load: function (code) {
+      try {
+        window.module = { exports: {} };
+        window.exports = window.module.exports;
+        window.eval(String(code) + '\n;');
+        return 'ok';
+      } catch (error) {
+        return 'ERR:' + String(error && error.message || error);
+      }
+    },
+    invoke: function (token, method, inputJSON) {
+      try {
+        var mod = window.module && window.module.exports;
+        var fn = mod && mod[method];
+        if (typeof fn !== 'function') throw new Error('源未实现方法: ' + method);
+        var output = fn(JSON.parse(inputJSON || '{}'), window.host);
+        if (output && typeof output.then === 'function') {
+          output.then(function (value) {
+            try { window.MomHubBridge.onResult(token, true, value === undefined ? 'null' : JSON.stringify(value)); }
+            catch (e) { window.MomHubBridge.onResult(token, false, '结果序列化失败: ' + String(e && e.message || e)); }
+          }, function (error) {
+            window.MomHubBridge.onResult(token, false, String(error && error.message || error));
+          });
+        } else {
+          window.MomHubBridge.onResult(token, true, output === undefined ? 'null' : JSON.stringify(output));
+        }
+      } catch (error) {
+        window.MomHubBridge.onResult(token, false, String(error && error.message || error));
+      }
+    }
+  };
+  window.__hubComplete = function (ok, payload) { /* 兼容 Swift 注入名，WebView 侧改用 bridge.onResult */ };
+})();
+</script>
+</body></html>

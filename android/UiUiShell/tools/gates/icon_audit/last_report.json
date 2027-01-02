@@ -1,0 +1,938 @@
+{
+  "ok": true,
+  "groups": [
+    {
+      "group": "settingsui",
+      "count": 52,
+      "ok": 52,
+      "icons": [
+        {
+          "name": "Tray",
+          "ok": true,
+          "nonzero": 1308,
+          "bbox": [
+            9,
+            12,
+            62,
+            59
+          ]
+        },
+        {
+          "name": "Folder",
+          "ok": true,
+          "nonzero": 1095,
+          "bbox": [
+            7,
+            19,
+            64,
+            57
+          ]
+        },
+        {
+          "name": "CloudDownload",
+          "ok": true,
+          "nonzero": 1309,
+          "bbox": [
+            10,
+            13,
+            63,
+            49
+          ]
+        },
+        {
+          "name": "Captions",
+          "ok": true,
+          "nonzero": 1495,
+          "bbox": [
+            7,
+            15,
+            64,
+            56
+          ]
+        },
+        {
+          "name": "Play",
+          "ok": true,
+          "nonzero": 890,
+          "bbox": [
+            20,
+            14,
+            57,
+            57
+          ]
+        },
+        {
+          "name": "Sparkles",
+          "ok": true,
+          "nonzero": 579,
+          "bbox": [
+            10,
+            9,
+            65,
+            58
+          ]
+        },
+        {
+          "name": "Key",
+          "ok": true,
+          "nonzero": 815,
+          "bbox": [
+            10,
+            22,
+            66,
+            49
+          ]
+        },
+        {
+          "name": "Palette",
+          "ok": true,
+          "nonzero": 2320,
+          "bbox": [
+            7,
+            7,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "AppGrid",
+          "ok": true,
+          "nonzero": 1792,
+          "bbox": [
+            10,
+            10,
+            61,
+            61
+          ]
+        },
+        {
+          "name": "EyeSlash",
+          "ok": true,
+          "nonzero": 1402,
+          "bbox": [
+            7,
+            9,
+            64,
+            62
+          ]
+        },
+        {
+          "name": "Box",
+          "ok": true,
+          "nonzero": 1568,
+          "bbox": [
+            9,
+            9,
+            62,
+            59
+          ]
+        },
+        {
+          "name": "Chart",
+          "ok": true,
+          "nonzero": 1159,
+          "bbox": [
+            13,
+            12,
+            58,
+            59
+          ]
+        },
+        {
+          "name": "Wifi",
+          "ok": true,
+          "nonzero": 1278,
+          "bbox": [
+            3,
+            22,
+            68,
+            61
+          ]
+        },
+        {
+          "name": "Archive",
+          "ok": true,
+          "nonzero": 1694,
+          "bbox": [
+            8,
+            8,
+            63,
+            59
+          ]
+        },
+        {
+          "name": "Update",
+          "ok": true,
+          "nonzero": 1032,
+          "bbox": [
+            10,
+            9,
+            61,
+            62
+          ]
+        },
+        {
+          "name": "DocText",
+          "ok": true,
+          "nonzero": 1583,
+          "bbox": [
+            13,
+            8,
+            58,
+            63
+          ]
+        },
+        {
+          "name": "Export",
+          "ok": true,
+          "nonzero": 1108,
+          "bbox": [
+            10,
+            10,
+            61,
+            61
+          ]
+        },
+        {
+          "name": "ChevronLeft",
+          "ok": true,
+          "nonzero": 730,
+          "bbox": [
+            18,
+            9,
+            49,
+            62
+          ]
+        },
+        {
+          "name": "ChevronRight",
+          "ok": true,
+          "nonzero": 730,
+          "bbox": [
+            22,
+            9,
+            53,
+            62
+          ]
+        },
+        {
+          "name": "Xmark",
+          "ok": true,
+          "nonzero": 1144,
+          "bbox": [
+            13,
+            13,
+            58,
+            58
+          ]
+        },
+        {
+          "name": "Checkmark",
+          "ok": true,
+          "nonzero": 788,
+          "bbox": [
+            9,
+            15,
+            62,
+            58
+          ]
+        },
+        {
+          "name": "Plus",
+          "ok": true,
+          "nonzero": 956,
+          "bbox": [
+            9,
+            9,
+            62,
+            62
+          ]
+        },
+        {
+          "name": "Trash",
+          "ok": true,
+          "nonzero": 1650,
+          "bbox": [
+            9,
+            5,
+            62,
+            62
+          ]
+        },
+        {
+          "name": "ArrowLeftRight",
+          "ok": true,
+          "nonzero": 628,
+          "bbox": [
+            9,
+            24,
+            62,
+            47
+          ]
+        },
+        {
+          "name": "Pip",
+          "ok": true,
+          "nonzero": 1442,
+          "bbox": [
+            8,
+            13,
+            63,
+            58
+          ]
+        },
+        {
+          "name": "ForwardEnd",
+          "ok": true,
+          "nonzero": 1174,
+          "bbox": [
+            12,
+            15,
+            59,
+            56
+          ]
+        },
+        {
+          "name": "Speedometer",
+          "ok": true,
+          "nonzero": 859,
+          "bbox": [
+            6,
+            20,
+            65,
+            55
+          ]
+        },
+        {
+          "name": "Timer",
+          "ok": true,
+          "nonzero": 1263,
+          "bbox": [
+            12,
+            6,
+            59,
+            62
+          ]
+        },
+        {
+          "name": "Tv",
+          "ok": true,
+          "nonzero": 1536,
+          "bbox": [
+            8,
+            15,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Scope",
+          "ok": true,
+          "nonzero": 1136,
+          "bbox": [
+            13,
+            13,
+            58,
+            58
+          ]
+        },
+        {
+          "name": "Theater",
+          "ok": true,
+          "nonzero": 1262,
+          "bbox": [
+            9,
+            21,
+            62,
+            50
+          ]
+        },
+        {
+          "name": "Info",
+          "ok": true,
+          "nonzero": 1218,
+          "bbox": [
+            8,
+            8,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Viewfinder",
+          "ok": true,
+          "nonzero": 1532,
+          "bbox": [
+            8,
+            8,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "ArrowDownCircle",
+          "ok": true,
+          "nonzero": 1384,
+          "bbox": [
+            7,
+            7,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "Duplicate",
+          "ok": true,
+          "nonzero": 1457,
+          "bbox": [
+            12,
+            10,
+            59,
+            59
+          ]
+        },
+        {
+          "name": "Memory",
+          "ok": true,
+          "nonzero": 1400,
+          "bbox": [
+            5,
+            5,
+            66,
+            66
+          ]
+        },
+        {
+          "name": "Photo",
+          "ok": true,
+          "nonzero": 1477,
+          "bbox": [
+            9,
+            12,
+            62,
+            59
+          ]
+        },
+        {
+          "name": "Video",
+          "ok": true,
+          "nonzero": 1224,
+          "bbox": [
+            8,
+            16,
+            63,
+            55
+          ]
+        },
+        {
+          "name": "Scan",
+          "ok": true,
+          "nonzero": 1640,
+          "bbox": [
+            8,
+            8,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Import",
+          "ok": true,
+          "nonzero": 1124,
+          "bbox": [
+            10,
+            9,
+            61,
+            61
+          ]
+        },
+        {
+          "name": "Sync",
+          "ok": true,
+          "nonzero": 1032,
+          "bbox": [
+            10,
+            9,
+            61,
+            62
+          ]
+        },
+        {
+          "name": "Download",
+          "ok": true,
+          "nonzero": 1384,
+          "bbox": [
+            7,
+            7,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "Recognition",
+          "ok": true,
+          "nonzero": 1532,
+          "bbox": [
+            8,
+            8,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Unscraped",
+          "ok": true,
+          "nonzero": 1308,
+          "bbox": [
+            9,
+            12,
+            62,
+            59
+          ]
+        },
+        {
+          "name": "LocalMedia",
+          "ok": true,
+          "nonzero": 1281,
+          "bbox": [
+            7,
+            19,
+            64,
+            57
+          ]
+        },
+        {
+          "name": "Bolt",
+          "ok": true,
+          "nonzero": 1291,
+          "bbox": [
+            8,
+            8,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "Share",
+          "ok": true,
+          "nonzero": 1188,
+          "bbox": [
+            12,
+            7,
+            59,
+            59
+          ]
+        },
+        {
+          "name": "Clipboard",
+          "ok": true,
+          "nonzero": 918,
+          "bbox": [
+            15,
+            9,
+            56,
+            61
+          ]
+        },
+        {
+          "name": "Heart",
+          "ok": true,
+          "nonzero": 1582,
+          "bbox": [
+            11,
+            14,
+            60,
+            62
+          ]
+        },
+        {
+          "name": "Person",
+          "ok": true,
+          "nonzero": 1186,
+          "bbox": [
+            8,
+            13,
+            63,
+            62
+          ]
+        },
+        {
+          "name": "Gear",
+          "ok": true,
+          "nonzero": 1636,
+          "bbox": [
+            1,
+            1,
+            70,
+            70
+          ]
+        },
+        {
+          "name": "Empty",
+          "ok": true,
+          "nonzero": 940,
+          "bbox": [
+            12,
+            12,
+            59,
+            59
+          ]
+        }
+      ]
+    },
+    {
+      "group": "flashui",
+      "count": 27,
+      "ok": 27,
+      "icons": [
+        {
+          "name": "Refresh",
+          "ok": true,
+          "nonzero": 1118,
+          "bbox": [
+            7,
+            7,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "SpeakerSlashFill",
+          "ok": true,
+          "nonzero": 1021,
+          "bbox": [
+            7,
+            7,
+            64,
+            64
+          ]
+        },
+        {
+          "name": "SpeakerWave2Fill",
+          "ok": true,
+          "nonzero": 1166,
+          "bbox": [
+            7,
+            14,
+            60,
+            57
+          ]
+        },
+        {
+          "name": "Heart",
+          "ok": true,
+          "nonzero": 1012,
+          "bbox": [
+            10,
+            12,
+            61,
+            63
+          ]
+        },
+        {
+          "name": "HeartFill",
+          "ok": true,
+          "nonzero": 1772,
+          "bbox": [
+            10,
+            12,
+            61,
+            63
+          ]
+        },
+        {
+          "name": "ArrowDownCircle",
+          "ok": true,
+          "nonzero": 1560,
+          "bbox": [
+            6,
+            6,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "ArrowDownCircleDotted",
+          "ok": true,
+          "nonzero": 1192,
+          "bbox": [
+            6,
+            5,
+            65,
+            66
+          ]
+        },
+        {
+          "name": "CheckmarkCircleFill",
+          "ok": true,
+          "nonzero": 2481,
+          "bbox": [
+            6,
+            6,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "ExclamationmarkCircle",
+          "ok": true,
+          "nonzero": 1260,
+          "bbox": [
+            6,
+            6,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Viewfinder",
+          "ok": true,
+          "nonzero": 1340,
+          "bbox": [
+            8,
+            8,
+            63,
+            63
+          ]
+        },
+        {
+          "name": "PlayFill",
+          "ok": true,
+          "nonzero": 974,
+          "bbox": [
+            19,
+            13,
+            58,
+            58
+          ]
+        },
+        {
+          "name": "PauseFill",
+          "ok": true,
+          "nonzero": 1164,
+          "bbox": [
+            18,
+            13,
+            53,
+            58
+          ]
+        },
+        {
+          "name": "XmarkCircleFill",
+          "ok": true,
+          "nonzero": 2296,
+          "bbox": [
+            6,
+            6,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "WifiExclamationmark",
+          "ok": true,
+          "nonzero": 1433,
+          "bbox": [
+            1,
+            9,
+            66,
+            62
+          ]
+        },
+        {
+          "name": "Landscape",
+          "ok": true,
+          "nonzero": 1112,
+          "bbox": [
+            7,
+            17,
+            64,
+            54
+          ]
+        },
+        {
+          "name": "Portrait",
+          "ok": true,
+          "nonzero": 1112,
+          "bbox": [
+            17,
+            7,
+            54,
+            64
+          ]
+        },
+        {
+          "name": "BoltFill",
+          "ok": true,
+          "nonzero": 917,
+          "bbox": [
+            14,
+            5,
+            57,
+            66
+          ]
+        },
+        {
+          "name": "Magnifyingglass",
+          "ok": true,
+          "nonzero": 401,
+          "bbox": [
+            41,
+            26,
+            65,
+            65
+          ]
+        },
+        {
+          "name": "Photo",
+          "ok": true,
+          "nonzero": 1625,
+          "bbox": [
+            8,
+            12,
+            63,
+            59
+          ]
+        },
+        {
+          "name": "Circle",
+          "ok": true,
+          "nonzero": 80,
+          "bbox": [
+            54,
+            31,
+            63,
+            40
+          ]
+        },
+        {
+          "name": "ArrowLeft",
+          "ok": true,
+          "nonzero": 1042,
+          "bbox": [
+            11,
+            12,
+            62,
+            59
+          ]
+        },
+        {
+          "name": "LockFill",
+          "ok": true,
+          "nonzero": 1646,
+          "bbox": [
+            15,
+            14,
+            56,
+            61
+          ]
+        },
+        {
+          "name": "ExclamationmarkTriangleFill",
+          "ok": true,
+          "nonzero": 1566,
+          "bbox": [
+            5,
+            7,
+            66,
+            60
+          ]
+        },
+        {
+          "name": "PlayRectangle",
+          "ok": true,
+          "nonzero": 1280,
+          "bbox": [
+            7,
+            14,
+            64,
+            57
+          ]
+        },
+        {
+          "name": "SparkleMagnifyingglass",
+          "ok": true,
+          "nonzero": 530,
+          "bbox": [
+            39,
+            5,
+            65,
+            68
+          ]
+        },
+        {
+          "name": "DocOnDoc",
+          "ok": true,
+          "nonzero": 1574,
+          "bbox": [
+            12,
+            8,
+            59,
+            64
+          ]
+        },
+        {
+          "name": "Checkmark",
+          "ok": true,
+          "nonzero": 662,
+          "bbox": [
+            14,
+            17,
+            57,
+            53
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": {
+    "ok": true,
+    "issues": [],
+    "marks": [
+      {
+        "name": "BuyGuaMark.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "BuyGuaMarkLight.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "HuangguoMark.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "JavMark.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "JavMarkLight.png",
+        "size": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "OneMark.png",
+        "size": [
+          512,
+          512
+        ]
+      }
+    ],
+    "launcher": 5,
+    "tabTemplates": 5
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "proxy": "http://127.0.0.1:17890",
+  "page_status": 200,
+  "page_total": 10899,
+  "codes": [
+    "KUSE-034",
+    "MIDE-564",
+    "REAL-506"
+  ],
+  "query_status": 200,
+  "query_count": 3,
+  "sample_keys": [
+    "code",
+    "title",
+    "title_zh",
+    "actors",
+    "date",
+    "maker",
+    "cover",
+    "url",
+    "score",
+    "votes",
+    "pending",
+    "shot",
+    "missing",
+    "waiting",
+    "added_at",
+    "director",
+    "genres",
+    "subtitle",
+    "link",
+    "linkPending",
+    "linkType",
+    "size",
+    "rawScore",
+    "comments",
+    "people",
+    "likers",
+    "lists"
+  ],
+  "links": [
+    {
+      "code": "KUSE-034",
+      "link": "magnet:?xt=urn:btih:854c57922ed4a9d3e2c102ad20ca0d7242901c76&dn=%5BLTX%E6%97%A0%E7%A0%81%E7%A0%B4%E8%A7%A3%5D%20KUSE-034%20%E8%82%9B%E9%96%80%E5%87%A6%E5%A5%B3%E3%81%AE%E6%96%87%E7%B3%BB%E5%A5%B3%E5%AD%90%E5%A4%A7%E7%94%9F%E3%81%8C%E5%88%9D%E3%82%A2%E3%83%8A%E3%83%AB%E3%81%A7%E8%85%B8%E6%B1%81%E3%83%80%E3%82%AF%E3%83%80%E3%82%AF%E6%B0%97%E5%BC%B5%E3%82%8A-%E3%81%AA%E3%81%A4%E3%81%BF%E6%9F%91%E5%A5%88%20%28%E5%A4%8F%E5%B7%B3%E3%82%86%E3%82%8A%E3%81%8B%29&tr=http%3A%2F%2Fsukebei.tracker.wf%3A8888%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce",
+      "linkType": "magnet",
+      "linkPending": false,
+      "size": 0
+    },
+    {
+      "code": "MIDE-564",
+      "link": "magnet:?xt=urn:btih:4648dc76df411121153f81ac82e5c45f852ed789&dn=%5BLTX%E6%97%A0%E7%A0%81%E7%A0%B4%E8%A7%A3%5D%20MIDE-564%20%E6%A1%83%E5%B0%BB%E3%82%B3%E3%82%B9%C3%97%E3%83%90%E3%83%83%E3%82%AF%E3%81%A7%E3%81%84%E3%81%A3%E3%81%B1%E3%81%84%E3%82%A4%E3%81%A3%E3%81%A1%E3%82%83%E3%81%A3%E3%81%9F%EF%BC%81%20%E4%B8%83%E6%B2%A2%E3%81%BF%E3%81%82&tr=http%3A%2F%2Fsukebei.tracker.wf%3A8888%2Fannounce&tr=udp%3A%2F%2Fopen.stealth.si%3A80%2Fannounce&tr=udp%3A%2F%2Ftracker.opentrackr.org%3A1337%2Fannounce&tr=udp%3A%2F%2Fexodus.desync.com%3A6969%2Fannounce&tr=udp%3A%2F%2Ftracker.torrent.eu.org%3A451%2Fannounce",
+      "linkType": "magnet",
+      "linkPending": false,
+      "size": 0
+    },
+    {
+      "code": "REAL-506",
+      "link": "ed2k://|file|avfan10.com%40REAL-506_restored_LTX_wm.mp4|5567138720|1EEE2EECD827BB9E590D7DC9E7023390|/",
+      "linkType": "ed2k",
+      "linkPending": false,
+      "size": 5567138720
+    }
+  ],
+  "raw_keys": [
+    "items",
+    "total",
+    "offset",
+    "limit",
+    "snapshot",
+    "metadataIncluded",
+    "catalogTotal",
+    "baseTotal",
+    "hasPending",
+    "detailsPending",
+    "statusCounts",
+    "actorCounts",
+    "genreCounts",
+    "makerCounts",
+    "typeCounts",
+    "subCount",
+    "actors",
+    "actorTotals"
+  ]
+}

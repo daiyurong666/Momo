@@ -1,0 +1,21 @@
+{
+  "liquid_vs_regular_mean_abs": 10.2308,
+  "contact_vs_idle_mean_abs": 13.3046,
+  "fallback_vs_regular_mean_abs": 0.0,
+  "continuous_vs_circular_corner_diff": 44.3189,
+  "frame_ring_model": {
+    "budget_ms": 8.33,
+    "target_hz": 120,
+    "ring_size": 3,
+    "samples_ms": [
+      8.3,
+      21.0,
+      19.0
+    ],
+    "throttled_after_ring": true,
+    "fallback_effective_style": "Liquid"
+  },
+  "golden_sha256": "b2904066f105b1ad22b8e167fc25039a130d27d5b0aec68c88a251b03678beee",
+  "golden_size": 104577,
+  "note": "宿主机软件像素金标；真机 Vulkan 截图与帧耗时未验收"
+}

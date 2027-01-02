@@ -1,0 +1,7 @@
+{
+  "diag": "account=au_JmmUSjibt8sx nickname=咔咔 channelFrozen=true cookieKeys=hgplaza_author cookieLen=119",
+  "count": 266,
+  "ok": false,
+  "error": "票据请求失败：请先关注官方频道 @HGhubX 后重试，关注后刷新页面或点击「刷新认证状态」即可恢复。（HTTP 428 / CHANNEL_AUTH_REQUIRED）",
+  "first": "com.maxduanju.web"
+}

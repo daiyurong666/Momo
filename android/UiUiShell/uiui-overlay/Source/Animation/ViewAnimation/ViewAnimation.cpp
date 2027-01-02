@@ -1,0 +1,1259 @@
+//
+//  Created by ktiays on 2026/9/22.
+//  Copyright (c) 2026 ktiays. All rights reserved.
+//
+
+#include "Source/Animation/ViewAnimation/Internal/ViewAnimationState.h"
+#include "Source/Animation/ViewAnimation/InProcessAnimationHost.h"
+#include "UiUi/Views/View/View.h"
+#include "UiUi/Application/Window.h"
+#include "UiUi/Application/WindowScene.h"
+#include "Scene/InterpolatedContent.h"
+#include <algorithm>
+#include <cmath>
+#include <numbers>
+#include <stdexcept>
+#include <utility>
+
+namespace uiui {
+namespace {
+thread_local std::vector<detail::ViewAnimationState *> captureStack;
+thread_local bool applyingValues = false;
+thread_local bool captureDisabled = false;
+thread_local bool immediateWithoutAnimation = false;
+
+// The model value of a property animated additively: the value last set, in a block or not. Running
+// additive animations add their offsets to it.
+struct AdditiveModel {
+    std::weak_ptr<View> view;
+    detail::AnimatedProperty property;
+    detail::AnimatedValue value;
+};
+
+thread_local std::vector<AdditiveModel> additiveModels;
+
+AdditiveModel *additiveModel(const View &view, detail::AnimatedProperty property) {
+    std::erase_if(additiveModels, [](const AdditiveModel &model) { return model.view.expired(); });
+    for (auto &model : additiveModels) {
+        if (model.view.lock().get() == &view && model.property == property) {
+            return &model;
+        }
+    }
+    return nullptr;
+}
+
+void setAdditiveModel(View &view, detail::AnimatedProperty property, detail::AnimatedValue value) {
+    if (auto *model = additiveModel(view, property)) {
+        model->value = std::move(value);
+        return;
+    }
+    additiveModels.push_back({view.shared_from_this(), property, std::move(value)});
+}
+
+void clearAdditiveModel(const View &view, detail::AnimatedProperty property) {
+    std::erase_if(additiveModels, [&](const AdditiveModel &model) {
+        return model.view.expired() || (model.view.lock().get() == &view && model.property == property);
+    });
+}
+
+class ValueApplication {
+    public:
+    ValueApplication() : previous_(std::exchange(applyingValues, true)) {}
+
+    ~ValueApplication() {
+        applyingValues = previous_;
+    }
+
+    private:
+    bool previous_;
+};
+
+class CaptureSuspension {
+    public:
+    CaptureSuspension() : previous_(std::move(captureStack)) {
+        captureStack.clear();
+    }
+
+    ~CaptureSuspension() {
+        captureStack = std::move(previous_);
+    }
+
+    private:
+    std::vector<detail::ViewAnimationState *> previous_;
+};
+
+bool isAffine(const ipr::Transform3D &transform) {
+    return transform.isFinite() && transform.isAffine();
+}
+
+struct AffineComponents {
+    double rotation_;
+    double scaleX_;
+    double scaleY_;
+    double shear_;
+};
+
+AffineComponents decompose(const ipr::Transform3D &transform) {
+    const double scaleX = std::hypot(transform.m11, transform.m12);
+    if (scaleX < 1e-12) {
+        return {std::atan2(-transform.m21, transform.m22), 0, std::hypot(transform.m21, transform.m22), 0};
+    }
+    return {
+        std::atan2(transform.m12, transform.m11),
+        scaleX,
+        (transform.m11 * transform.m22 - transform.m12 * transform.m21) / scaleX,
+        (transform.m11 * transform.m21 + transform.m12 * transform.m22) / scaleX
+    };
+}
+
+ipr::Transform3D interpolate(const ipr::Transform3D &from, const ipr::Transform3D &to, double progress) {
+    const auto a = decompose(from);
+    const auto b = decompose(to);
+    const double angle =
+        a.rotation_ + std::remainder(b.rotation_ - a.rotation_, 2 * std::numbers::pi) * progress;
+    const double scaleX = std::lerp(a.scaleX_, b.scaleX_, progress);
+    const double scaleY = std::lerp(a.scaleY_, b.scaleY_, progress);
+    const double shear = std::lerp(a.shear_, b.shear_, progress);
+    const double c = std::cos(angle);
+    const double s = std::sin(angle);
+    ipr::Transform3D result;
+    result.m11 = c * scaleX;
+    result.m12 = s * scaleX;
+    result.m21 = c * shear - s * scaleY;
+    result.m22 = s * shear + c * scaleY;
+    result.m41 = std::lerp(from.m41, to.m41, progress);
+    result.m42 = std::lerp(from.m42, to.m42, progress);
+    return result;
+}
+
+detail::AnimatedValue
+interpolate(const detail::AnimatedValue &from, const detail::AnimatedValue &to, double progress) {
+    if (progress == 0) {
+        return from;
+    }
+    if (progress == 1) {
+        return to;
+    }
+    return std::visit(
+        [&](const auto &a) -> detail::AnimatedValue {
+            using T = std::decay_t<decltype(a)>;
+            const auto &b = std::get<T>(to);
+            if constexpr (std::is_same_v<T, double>) {
+                return std::lerp(a, b, progress);
+            } else if constexpr (std::is_same_v<T, ipr::Point>) {
+                return ipr::Point{std::lerp(a.x, b.x, progress), std::lerp(a.y, b.y, progress)};
+            } else if constexpr (std::is_same_v<T, ipr::Rect>) {
+                return ipr::Rect{
+                    std::lerp(a.origin.x, b.origin.x, progress),
+                    std::lerp(a.origin.y, b.origin.y, progress),
+                    std::lerp(a.size.width, b.size.width, progress),
+                    std::lerp(a.size.height, b.size.height, progress)
+                };
+            } else if constexpr (std::is_same_v<T, Color>) {
+                // Colors are resolved to components before interpolation.
+                return progress < 1 ? a : b;
+            } else if constexpr (std::is_same_v<T, std::shared_ptr<ipr::LayerContent>>) {
+                // An animation of `contents` shows the images' interpolation.
+                return ipr::interpolateContents(a, b, progress);
+            } else if constexpr (std::is_same_v<T, ipr::Color>) {
+                const auto channel = [&](float x, float y) {
+                    return static_cast<float>(
+                        std::clamp(std::lerp(double(x), double(y), progress), 0.0, 1.0)
+                    );
+                };
+                return ipr::Color{
+                    channel(a.red, b.red),
+                    channel(a.green, b.green),
+                    channel(a.blue, b.blue),
+                    channel(a.alpha, b.alpha)
+                };
+            } else {
+                return interpolate(a, b, progress);
+            }
+        },
+        from
+    );
+}
+
+double springProgress(const Spring &spring, double velocity, double time) {
+    return spring.value(1.0, velocity, time);
+}
+
+std::vector<double> components(const detail::AnimatedValue &value) {
+    return std::visit(
+        [](const auto &a) -> std::vector<double> {
+            using T = std::decay_t<decltype(a)>;
+            if constexpr (std::is_same_v<T, double>) {
+                return {a};
+            } else if constexpr (std::is_same_v<T, ipr::Point>) {
+                return {a.x, a.y};
+            } else if constexpr (std::is_same_v<T, ipr::Rect>) {
+                return {a.origin.x, a.origin.y, a.size.width, a.size.height};
+            } else if constexpr (std::is_same_v<T, ipr::Color>) {
+                return {a.red, a.green, a.blue, a.alpha};
+            } else if constexpr (std::is_same_v<T, ipr::Transform3D>) {
+                const auto parts = decompose(a);
+                return {
+                    parts.rotation_, parts.scaleX_, parts.scaleY_, parts.shear_, a.m41, a.m42
+                };
+            } else {
+                return {};
+            }
+        },
+        value
+    );
+}
+
+detail::AnimatedValue composed(const detail::AnimatedValue &like, const std::vector<double> &c) {
+    return std::visit(
+        [&](const auto &a) -> detail::AnimatedValue {
+            using T = std::decay_t<decltype(a)>;
+            if constexpr (std::is_same_v<T, double>) {
+                return c[0];
+            } else if constexpr (std::is_same_v<T, ipr::Point>) {
+                return ipr::Point{c[0], c[1]};
+            } else if constexpr (std::is_same_v<T, ipr::Rect>) {
+                return ipr::Rect{c[0], c[1], c[2], c[3]};
+            } else if constexpr (std::is_same_v<T, ipr::Color>) {
+                const auto channel = [](double x) { return static_cast<float>(std::clamp(x, 0.0, 1.0)); };
+                return ipr::Color{channel(c[0]), channel(c[1]), channel(c[2]), channel(c[3])};
+            } else if constexpr (std::is_same_v<T, ipr::Transform3D>) {
+                const double cosine = std::cos(c[0]);
+                const double sine = std::sin(c[0]);
+                ipr::Transform3D result;
+                result.m11 = cosine * c[1];
+                result.m12 = sine * c[1];
+                result.m21 = cosine * c[3] - sine * c[2];
+                result.m22 = sine * c[3] + cosine * c[2];
+                result.m41 = c[4];
+                result.m42 = c[5];
+                return result;
+            } else {
+                return like;
+            }
+        },
+        like
+    );
+}
+
+void validateTime(double time) {
+    if (!std::isfinite(time) || time < 0) {
+        throw std::invalid_argument("Animation time must be finite and nonnegative");
+    }
+}
+} // namespace
+
+ViewAnimation::ViewAnimation(std::shared_ptr<detail::ViewAnimationState> state) : state_(state) {}
+
+bool ViewAnimation::isRunning() const {
+    const auto state = state_.lock();
+    return state && state->isRunning();
+}
+
+void ViewAnimation::cancel() const {
+    if (const auto state = state_.lock()) {
+        state->stop(false);
+    }
+}
+
+void ViewAnimation::finish() const {
+    if (const auto state = state_.lock()) {
+        state->stop(true);
+    }
+}
+
+ViewAnimation View::animate(
+    double duration, const std::function<void()> &animations, ViewAnimation::Completion completion
+) {
+    return animate(duration, 0, {}, animations, std::move(completion));
+}
+
+ViewAnimation View::animate(
+    double duration,
+    double delay,
+    AnimationOptions options,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    validateTime(duration);
+    validateTime(delay);
+    const Spring spring = Spring::fromSettlingDuration(std::max(duration, 0.001), 1.0, 0.001);
+    return ViewAnimation(
+        detail::ViewAnimationState::capture(
+            duration, delay, options, spring, 0, animations, std::move(completion)
+        )
+    );
+}
+
+ViewAnimation View::animate(
+    double duration,
+    double delay,
+    double dampingRatio,
+    double initialSpringVelocity,
+    AnimationOptions options,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    validateTime(duration);
+    if (!std::isfinite(dampingRatio) || dampingRatio < 0 || dampingRatio > 1) {
+        throw std::invalid_argument("Animation damping ratio must be in [0, 1]");
+    }
+    if (!std::isfinite(initialSpringVelocity)) {
+        throw std::invalid_argument("Spring velocity must be finite");
+    }
+    const auto spring = Spring::fromSettlingDuration(duration, dampingRatio, initialSpringVelocity, 0.001);
+    return ViewAnimation(
+        detail::ViewAnimationState::capture(
+            duration, delay, options, spring, initialSpringVelocity, animations, std::move(completion)
+        )
+    );
+}
+
+ViewAnimation View::animateSpring(
+    double springDuration,
+    double bounce,
+    double initialSpringVelocity,
+    double delay,
+    AnimationOptions options,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    validateTime(springDuration);
+    if (!std::isfinite(bounce) || bounce <= -1 || bounce >= 1) {
+        throw std::invalid_argument("Animation bounce must be in (-1, 1)");
+    }
+    if (!std::isfinite(initialSpringVelocity)) {
+        throw std::invalid_argument("Spring velocity must be finite");
+    }
+    const Spring spring(std::max(springDuration, 0.001), bounce);
+    // Perceptual duration describes the spring, not its physical settling time.
+    double settling = spring.settlingDuration(1.0, initialSpringVelocity, 0.001);
+    if (!std::isfinite(settling) || settling <= 0) {
+        settling = springDuration;
+    }
+    return ViewAnimation(
+        detail::ViewAnimationState::capture(
+            springDuration == 0 ? 0 : settling,
+            delay,
+            options,
+            spring,
+            initialSpringVelocity,
+            animations,
+            std::move(completion)
+        )
+    );
+}
+
+ViewAnimation detail_animateInProcess(std::shared_ptr<detail::ViewAnimationState> state) {
+    return ViewAnimation(std::move(state));
+}
+
+namespace detail {
+ViewAnimation animateUsingSpringBehavior(
+    SpringAnimationBehavior behavior,
+    bool tracking,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    // Tracking mode is accepted for API compatibility and currently shares the same spring behavior.
+    (void)tracking;
+    return detail_animateInProcess(
+        ViewAnimationState::captureInProcess(
+            behavior.dampingRatio, behavior.response, animations, std::move(completion)
+        )
+    );
+}
+
+ViewAnimation animateUsingSpringWithDampingRatio(
+    double dampingRatio,
+    double response,
+    bool tracking,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    // Tracking mode is accepted for API compatibility; smoothing, projection, and retarget impulse are
+    // unused.
+    (void)tracking;
+    return detail_animateInProcess(
+        ViewAnimationState::captureInProcess(dampingRatio, response, animations, std::move(completion))
+    );
+}
+} // namespace detail
+
+void View::performWithoutAnimation(const std::function<void()> &changes) {
+    detail::ViewAnimationState::withoutAnimation(changes);
+}
+
+void View::setCenter(ipr::Point center) {
+    const auto lifetime = weak_from_this().lock();
+    detail::ViewAnimationState::record(*this, detail::AnimatedProperty::Center, this->center(), center);
+    outermostLayer()->setPosition(center);
+    detail::ViewAnimationState::presentRunningAnimation(*this, detail::AnimatedProperty::Center);
+}
+
+void View::setAlpha(double alpha) {
+    const auto lifetime = weak_from_this().lock();
+    detail::ViewAnimationState::record(*this, detail::AnimatedProperty::Alpha, this->alpha(), alpha);
+    outermostLayer()->setOpacity(alpha);
+    detail::ViewAnimationState::presentRunningAnimation(*this, detail::AnimatedProperty::Alpha);
+}
+
+// View layer animations cover layout, appearance, and transform properties, excluding `contents`.
+bool View::shouldAnimateProperty(AnimatableProperty property) const {
+    return property != AnimatableProperty::Contents;
+}
+
+void View::setLayerContents(std::shared_ptr<ipr::LayerContent> contents) {
+    if (contents == layer_->content() &&
+        !detail::ViewAnimationState::targetValue(*this, AnimatableProperty::Contents)) {
+        return;
+    }
+    const auto lifetime = weak_from_this().lock();
+    // The action for `contents` animates from the displayed image.
+    detail::ViewAnimationState::record(
+        *this, detail::AnimatedProperty::Contents, layer_->content(), contents
+    );
+    layer_->setContent(std::move(contents));
+    detail::ViewAnimationState::presentRunningAnimation(*this, detail::AnimatedProperty::Contents);
+}
+
+void View::setBackgroundColor(Color color) {
+    const auto lifetime = weak_from_this().lock();
+    // An interrupted animation continues from the displayed color, which is fixed; otherwise the
+    // animation starts from the previous color and resolves it with the current traits.
+    const bool animating =
+        std::any_of(propertyAnimations_.begin(), propertyAnimations_.end(), [&](const auto &animation) {
+            return animation->affects(*this, detail::AnimatedProperty::BackgroundColor);
+        });
+    detail::ViewAnimationState::record(
+        *this,
+        detail::AnimatedProperty::BackgroundColor,
+        animating ? Color(layer_->backgroundColor()) : backgroundColor_,
+        color
+    );
+    backgroundColor_ = std::move(color);
+    layer_->setBackgroundColor(backgroundColor_.components(traitCollection_));
+    detail::ViewAnimationState::presentRunningAnimation(*this, detail::AnimatedProperty::BackgroundColor);
+}
+
+namespace detail {
+std::shared_ptr<ViewAnimationState> ViewAnimationState::capture(
+    double duration,
+    double delay,
+    AnimationOptions options,
+    std::optional<Spring> spring,
+    double velocity,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    validateTime(duration);
+    validateTime(delay);
+    if (!std::isfinite(velocity) || !animations) {
+        throw std::invalid_argument("Animation requires a changes callback and finite velocity");
+    }
+    auto state = std::make_shared<ViewAnimationState>();
+    if (!captureDisabled && !captureStack.empty() && !captureStack.back()->inProcess_) {
+        const auto &parent = *captureStack.back();
+        if (!options.overridesInheritedDuration()) {
+            duration = parent.duration_;
+        }
+        if (!options.overridesInheritedTiming()) {
+            spring = parent.spring_;
+            velocity = parent.velocity_;
+        }
+    }
+    if (!spring) {
+        spring = Spring::fromSettlingDuration(std::max(duration, 0.001), 1.0, 0.001);
+    }
+    state->duration_ = duration;
+    state->delay_ = delay;
+    state->options_ = options;
+    state->spring_ = spring;
+    state->velocity_ = velocity;
+    state->completion_ = std::move(completion);
+    captureStack.push_back(state.get());
+    try {
+        animations();
+    } catch (...) {
+        captureStack.pop_back();
+        // Restore supported properties, release captures, and propagate the error.
+        for (const auto &track : state->tracks_) {
+            apply(track, track.from_, true);
+        }
+        state->running_ = false;
+        state->completion_ = {};
+        throw;
+    }
+    captureStack.pop_back();
+    // The model of an additively animated property takes the new value once the block commits: as an
+    // animation's target, or, for a block without duration, as a plain change that the running additive
+    // animations keep adding to.
+    const bool animates = duration != 0 && !state->tracks_.empty();
+    for (const auto &track : state->tracks_) {
+        const auto view = track.view_.lock();
+        if (!track.additive_ || !view) {
+            continue;
+        }
+        const bool othersRun = std::any_of(
+            view->propertyAnimations_.begin(), view->propertyAnimations_.end(), [&](const auto &other) {
+                return other->running_ && !other->inProcess_ &&
+                       std::any_of(other->tracks_.begin(), other->tracks_.end(), [&](const Track &candidate) {
+                           return candidate.additive_ && candidate.property_ == track.property_ &&
+                                  candidate.view_.lock() == view;
+                       });
+            }
+        );
+        if (animates || othersRun) {
+            // A change without animation after the block set the property is the model value.
+            setAdditiveModel(*view, track.property_, track.model_.value_or(track.to_));
+        } else {
+            clearAdditiveModel(*view, track.property_);
+        }
+    }
+    if (!animates) {
+        state->complete(true);
+        return state;
+    }
+    // Animations start from the scene's current media time when the animation block commits, or at the
+    // next display update when no scene clock is available.
+    for (const auto &track : state->tracks_) {
+        const auto view = track.view_.lock();
+        const auto window = view ? view->window() : nullptr;
+        const auto scene = window ? window->windowScene() : nullptr;
+        if (const auto now = scene ? scene->currentMediaTime() : std::nullopt) {
+            state->start_ = *now;
+            break;
+        }
+    }
+    for (const auto &track : state->tracks_) {
+        if (track.additive_) {
+            state->applyAdditive(track);
+        } else {
+            apply(track, track.from_);
+        }
+        if (const auto view = track.view_.lock()) {
+            if (std::find(view->propertyAnimations_.begin(), view->propertyAnimations_.end(), state) ==
+                view->propertyAnimations_.end()) {
+                view->propertyAnimations_.push_back(state);
+            }
+            view->setNeedsAnimationUpdate();
+        }
+    }
+    return state;
+}
+
+bool ViewAnimationState::shouldAnimateAdditively(
+    const View &view, AnimatedProperty property, const AnimatedValue &to
+) {
+    // Bounds, center, and affine transforms support additive animation.
+    switch (property) {
+        case AnimatedProperty::Bounds:
+        case AnimatedProperty::Center:
+            break;
+        case AnimatedProperty::Transform:
+            if (!isAffine(std::get<ipr::Transform3D>(to))) {
+                return false;
+            }
+            break;
+        default:
+            return false;
+    }
+    // …and no running animation of the key path that is not additive or that repeats.
+    for (const auto &state : view.propertyAnimations_) {
+        if (!state->running_ || state->inProcess_) {
+            continue;
+        }
+        for (const auto &track : state->tracks_) {
+            if (track.view_.lock().get() == &view && track.property_ == property &&
+                (!track.additive_ || state->options_.repeatCount() != 1 || state->options_.autoreverses())) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+void ViewAnimationState::applyAdditive(const Track &track) const {
+    const auto view = track.view_.lock();
+    if (!view) {
+        return;
+    }
+    // The model takes the new value, and each additive animation runs from (from − to) to 0;
+    // all active additive offsets are summed onto the model value.
+    std::vector<const ViewAnimationState *> states;
+    for (const auto &state : view->propertyAnimations_) {
+        states.push_back(state.get());
+    }
+    if (std::find(states.begin(), states.end(), this) == states.end()) {
+        states.push_back(this);
+    }
+    const Track *newest = nullptr;
+    std::vector<std::pair<const Track *, double>> running;
+    for (const auto *state : states) {
+        if (!state->running_ || state->inProcess_) {
+            continue;
+        }
+        for (const auto &candidate : state->tracks_) {
+            if (candidate.additive_ && candidate.property_ == track.property_ &&
+                candidate.view_.lock() == view) {
+                newest = &candidate;
+                running.emplace_back(&candidate, state->progress_);
+            }
+        }
+    }
+    if (!newest) {
+        return;
+    }
+    const auto *model = additiveModel(*view, track.property_);
+    const auto modelValue = model ? model->value : newest->to_;
+    auto sum = components(modelValue);
+    for (const auto &[candidate, progress] : running) {
+        const auto from = components(candidate->from_);
+        const auto to = components(candidate->to_);
+        for (size_t index = 0; index < sum.size(); ++index) {
+            double delta = from[index] - to[index];
+            if (track.property_ == AnimatedProperty::Transform && index == 0) {
+                delta = std::remainder(delta, 2 * std::numbers::pi);
+            }
+            sum[index] += delta * (1 - progress);
+        }
+    }
+    apply(track, composed(modelValue, sum));
+}
+
+void ViewAnimationState::settleAdditive(const Track &track, const AnimatedValue &value, bool finished) const {
+    const auto view = track.view_.lock();
+    if (!view) {
+        return;
+    }
+    for (const auto &state : view->propertyAnimations_) {
+        if (state.get() == this || !state->running_ || state->inProcess_) {
+            continue;
+        }
+        for (const auto &candidate : state->tracks_) {
+            if (candidate.additive_ && candidate.property_ == track.property_ &&
+                candidate.view_.lock() == view) {
+                state->applyAdditive(candidate);
+                return;
+            }
+        }
+    }
+    // A finished animation leaves the model value; a cancelled one the value it shows.
+    const auto *model = additiveModel(*view, track.property_);
+    apply(track, model && finished ? model->value : value, true);
+    clearAdditiveModel(*view, track.property_);
+}
+
+std::shared_ptr<ViewAnimationState> ViewAnimationState::captureInProcess(
+    double dampingRatio,
+    double response,
+    const std::function<void()> &animations,
+    ViewAnimation::Completion completion
+) {
+    if (!animations || !std::isfinite(dampingRatio) || dampingRatio < 0 || !std::isfinite(response) ||
+        response < 0) {
+        throw std::invalid_argument(
+            "A spring behavior needs a changes callback, a finite damping ratio and response"
+        );
+    }
+    auto state = std::make_shared<ViewAnimationState>();
+    state->inProcess_ = true;
+    state->dampingRatio_ = dampingRatio;
+    state->response_ = response;
+    state->duration_ = response;
+    state->completion_ = std::move(completion);
+    captureStack.push_back(state.get());
+    try {
+        animations();
+    } catch (...) {
+        captureStack.pop_back();
+        for (const auto &track : state->tracks_) {
+            apply(track, track.from_, true);
+        }
+        state->running_ = false;
+        state->completion_ = {};
+        throw;
+    }
+    captureStack.pop_back();
+    if (response == 0 || state->tracks_.empty()) {
+        for (const auto &track : state->tracks_) {
+            apply(track, track.to_, true);
+        }
+        state->complete(true);
+        return state;
+    }
+    for (const auto &track : state->tracks_) {
+        const auto view = track.view_.lock();
+        const auto window = view ? view->window() : nullptr;
+        const auto scene = window ? window->windowScene() : nullptr;
+        if (const auto now = scene ? scene->currentMediaTime() : std::nullopt) {
+            state->start_ = *now;
+            break;
+        }
+    }
+    for (auto &track : state->tracks_) {
+        state->startInProcessTrack(track, std::move(track.springs_));
+        apply(track, track.from_);
+        if (const auto view = track.view_.lock()) {
+            if (std::find(view->propertyAnimations_.begin(), view->propertyAnimations_.end(), state) ==
+                view->propertyAnimations_.end()) {
+                view->propertyAnimations_.push_back(state);
+            }
+            view->setNeedsAnimationUpdate();
+        }
+    }
+    return state;
+}
+
+void ViewAnimationState::startInProcessTrack(Track &track, std::vector<SpringState> running) {
+    const auto view = track.view_.lock();
+    const double scale =
+        view && view->traitCollection().displayScale > 0 ? view->traitCollection().displayScale : 1;
+    const auto pixel = SpringTolerance::pixel(scale);
+    switch (track.property_) {
+        case AnimatedProperty::Alpha:
+        case AnimatedProperty::BackgroundColor:
+            track.tolerance_ = SpringTolerance::colorChannel();
+            break;
+        case AnimatedProperty::Transform:
+            track.tolerance_ = pixel;
+            track.transformTolerance_ = SpringTolerance::standard();
+            break;
+        default:
+            track.tolerance_ = pixel;
+            break;
+    }
+    const auto from = components(resolved(track, track.from_));
+    auto to = components(resolved(track, track.to_));
+    if (running.size() != to.size()) {
+        running.clear();
+        for (const double value : from) {
+            running.emplace_back(value);
+        }
+    }
+    if (track.property_ == AnimatedProperty::Transform && !to.empty()) {
+        // The shortest turn from the presented rotation.
+        const double current = running[0].value();
+        to[0] = current + std::remainder(to[0] - current, 2 * std::numbers::pi);
+    }
+    for (size_t index = 0; index < to.size(); ++index) {
+        running[index].retarget(to[index], response_, dampingRatio_);
+    }
+    track.springs_ = std::move(running);
+}
+
+void ViewAnimationState::advanceInProcess(double timestamp) {
+    if (!start_) {
+        start_ = timestamp;
+    }
+    const double previous = lastTimestamp_.value_or(*start_);
+    lastTimestamp_ = timestamp;
+    const double dt = std::max(0.0, timestamp - previous);
+    const auto lifetime = weak_from_this().lock();
+    std::vector<Track> settled;
+    for (auto &track : tracks_) {
+        if (track.view_.expired()) {
+            continue;
+        }
+        bool moving = false;
+        std::vector<double> presented;
+        for (size_t index = 0; index < track.springs_.size(); ++index) {
+            const bool rotationOrScale = track.property_ == AnimatedProperty::Transform && index < 4;
+            moving |= track.springs_[index].advance(
+                dt, rotationOrScale ? track.transformTolerance_ : track.tolerance_
+            );
+            presented.push_back(track.springs_[index].value());
+        }
+        if (!running_) {
+            return;
+        }
+        if (moving) {
+            apply(track, composed(resolved(track, track.to_), presented));
+        } else {
+            settled.push_back(track);
+        }
+    }
+    for (const auto &track : settled) {
+        apply(track, track.to_, true);
+        const auto view = track.view_.lock();
+        std::erase_if(tracks_, [&](const Track &candidate) {
+            return candidate.view_.lock() == view && candidate.property_ == track.property_;
+        });
+        // A view none of the remaining tracks animates no longer runs this animation: complete only reaches
+        // the views of the tracks left, and a view keeping the settled animation would report pending
+        // animations (View::hasPendingAnimations) and keep its host's display updates coming.
+        if (view && std::none_of(tracks_.begin(), tracks_.end(), [&](const Track &candidate) {
+                return candidate.view_.lock() == view;
+            })) {
+            std::erase(view->propertyAnimations_, lifetime);
+        }
+    }
+    if (std::none_of(tracks_.begin(), tracks_.end(), [](const Track &track) {
+            return !track.view_.expired();
+        })) {
+        complete(true);
+    }
+}
+
+void ViewAnimationState::presentRunningAnimation(View &view, AnimatedProperty property) {
+    if (applyingValues || !(captureDisabled || captureStack.empty())) {
+        return;
+    }
+    const bool hasAdditiveModel = additiveModel(view, property) != nullptr;
+    const auto states = view.propertyAnimations_;
+    for (const auto &state : states) {
+        if (!state->running_ || state->inProcess_) {
+            continue;
+        }
+        for (const auto &track : state->tracks_) {
+            if (track.property_ != property || track.view_.lock().get() != &view) {
+                continue;
+            }
+            if (!track.additive_) {
+                apply(
+                    track,
+                    interpolate(resolved(track, track.from_), resolved(track, track.to_), state->progress_)
+                );
+                return;
+            }
+            if (hasAdditiveModel) {
+                state->applyAdditive(track);
+                return;
+            }
+        }
+    }
+}
+
+void ViewAnimationState::cancelProperty(View &view, AnimatedProperty property) {
+    // 运行期取消指定属性：布局写入 frame / 页面切换复位时先断开轨道，避免下一帧把旧变换写回 layer。
+    // 只移除目标属性，不能像旧实现那样对加性/in-process 轨道调用 state->stop(false)，否则会同组
+    // alpha 等其它属性一起停住，快速切页后留下半透明页面。
+    const auto states = view.propertyAnimations_;
+    std::vector<std::shared_ptr<ViewAnimationState>> emptyStates;
+    std::optional<Track> additiveAnchor;
+    std::optional<AnimatedValue> additiveDisplayed;
+
+    // 多条加性轨道可能共同构成当前显示值。先取一次显示快照，再统一移除，避免逐条取消时发生跳变。
+    for (const auto &state : states) {
+        if (!state || !state->running_) continue;
+        const auto it = std::find_if(state->tracks_.begin(), state->tracks_.end(), [&](const Track &track) {
+            return track.additive_ && track.property_ == property && track.view_.lock().get() == &view;
+        });
+        if (it == state->tracks_.end()) continue;
+        additiveAnchor = *it;
+        switch (property) {
+            case AnimatedProperty::Bounds:
+                additiveDisplayed = view.bounds();
+                break;
+            case AnimatedProperty::Center:
+                additiveDisplayed = view.center();
+                break;
+            case AnimatedProperty::Transform:
+                additiveDisplayed = view.transform();
+                break;
+            default:
+                break;
+        }
+        break;
+    }
+
+    for (const auto &state : states) {
+        if (!state || !state->running_) {
+            continue;
+        }
+        const auto it = std::find_if(
+            state->tracks_.begin(), state->tracks_.end(), [&](const Track &track) {
+                return track.property_ == property && track.view_.lock().get() == &view;
+            }
+        );
+        if (it == state->tracks_.end()) {
+            continue;
+        }
+        state->tracks_.erase(it);
+        if (std::none_of(state->tracks_.begin(), state->tracks_.end(), [&](const Track &track) {
+                return track.view_.lock().get() == &view;
+            })) {
+            std::erase(view.propertyAnimations_, state);
+        }
+        if (state->tracks_.empty()) {
+            emptyStates.push_back(state);
+        } else {
+            view.setNeedsAnimationUpdate();
+        }
+    }
+
+    if (additiveAnchor && additiveDisplayed) {
+        // 取消不是跳到动画终点：保留取消瞬间的显示值，由调用方随后决定保持或写入新目标。
+        apply(*additiveAnchor, *additiveDisplayed, true);
+        clearAdditiveModel(view, property);
+    }
+    // 先落实显示值，再派发取消回调；回调里启动的新动画不会被旧值覆盖。
+    for (const auto &state : emptyStates) {
+        state->complete(false);
+    }
+}
+
+void ViewAnimationState::record(View &view, AnimatedProperty property, AnimatedValue from, AnimatedValue to) {
+    if (applyingValues) {
+        return;
+    }
+    // A property the view does not animate updates immediately even inside an animation scope.
+    // 未由 shared_ptr 托管的视图（例如派生类构造函数体内）不建立轨道，避免 shared_from_this 抛 bad_weak_ptr。
+    const bool disabled = captureDisabled || view.weak_from_this().expired() || !view.shouldAnimateProperty(property);
+    if (!disabled && !captureStack.empty() && property == AnimatedProperty::Transform &&
+        (!isAffine(std::get<ipr::Transform3D>(from)) || !isAffine(std::get<ipr::Transform3D>(to)))) {
+        throw std::invalid_argument("View animations support finite 2D affine transforms");
+    }
+    if (disabled && immediateWithoutAnimation) {
+        // performWithoutAnimation 的语义是立即落位：先取消同属性运行中轨道，再让本次 setter 直接写模型值。
+        cancelProperty(view, property);
+    }
+    if (disabled || captureStack.empty()) {
+        bool additiveAnimationStays = false;
+        bool animationStays = false;
+        for (auto *scope : captureStack) {
+            for (auto &track : scope->tracks_) {
+                if (track.property_ != property || track.view_.lock().get() != &view) {
+                    continue;
+                }
+                if (track.additive_) {
+                    track.model_ = to;
+                    additiveAnimationStays = true;
+                } else {
+                    track.to_ = to;
+                    animationStays = true;
+                }
+            }
+        }
+        // A running non-additive animation stays active and redirects toward the new model value,
+        // interpolating from its recorded start value to the updated target on each frame. In-process
+        // springs follow their own rule below.
+        for (const auto &state : view.propertyAnimations_) {
+            if (!state->running_ || state->inProcess_) {
+                continue;
+            }
+            for (auto &track : state->tracks_) {
+                if (!track.additive_ && track.property_ == property && track.view_.lock().get() == &view) {
+                    track.to_ = to;
+                    animationStays = true;
+                }
+            }
+        }
+        if (animationStays) {
+            return;
+        }
+        const bool running = std::any_of(
+            view.propertyAnimations_.begin(), view.propertyAnimations_.end(), [&](const auto &state) {
+                return !state->inProcess_ &&
+                       std::any_of(state->tracks_.begin(), state->tracks_.end(), [&](const Track &track) {
+                           return state->running_ && track.additive_ && track.property_ == property &&
+                                  track.view_.lock().get() == &view;
+                       });
+            }
+        );
+        if (running) {
+            setAdditiveModel(view, property, to);
+        }
+        if (running || additiveAnimationStays) {
+            return;
+        }
+    }
+    const bool inProcessCapture = !disabled && !captureStack.empty() && captureStack.back()->inProcess_;
+    const bool standardCapture = !disabled && !captureStack.empty() && !captureStack.back()->inProcess_;
+    const bool additive = standardCapture && shouldAnimateAdditively(view, property, to);
+    // The animation starts from the model value, or from the presented value when beginning from the
+    // current state.
+    if (standardCapture && (additive || !captureStack.back()->options_.beginsFromCurrentState())) {
+        if (const auto model = targetValue(view, property)) {
+            from = *model;
+        }
+    }
+    std::vector<SpringState> running;
+    for (;;) {
+        // An additive animation runs beside the running ones; any other replaces them. A completion run
+        // by a replacement can start another animation of the property, so the search starts over.
+        const auto found = std::find_if(
+            view.propertyAnimations_.begin(), view.propertyAnimations_.end(), [&](const auto &state) {
+                return state->affects(view, property) && (state->inProcess_ || !additive);
+            }
+        );
+        if (found == view.propertyAnimations_.end()) {
+            break;
+        }
+        const auto state = *found;
+        const auto replaced =
+            std::find_if(state->tracks_.begin(), state->tracks_.end(), [&](const Track &candidate) {
+                return candidate.view_.lock().get() == &view && candidate.property_ == property;
+            });
+        if (!state->inProcess_ && replaced->additive_) {
+            state->stop(false);
+            continue;
+        }
+        if (!state->inProcess_) {
+            // Replacing an animation on the same property removes only that track as unfinished while the
+            // block's other tracks continue. The block completes when its last track ends, forwarding that
+            // track's finished flag.
+            state->tracks_.erase(replaced);
+            if (std::none_of(state->tracks_.begin(), state->tracks_.end(), [&](const Track &candidate) {
+                    return candidate.view_.lock().get() == &view;
+                })) {
+                std::erase(view.propertyAnimations_, state);
+            }
+            if (state->tracks_.empty()) {
+                state->complete(false);
+            }
+            continue;
+        }
+        // An in-process spring hands its state to the new in-process animation of the property; any
+        // other change ends that spring alone, leaving the animation's other properties running.
+        const auto track =
+            std::find_if(state->tracks_.begin(), state->tracks_.end(), [&](const Track &candidate) {
+                return candidate.view_.lock().get() == &view && candidate.property_ == property;
+            });
+        if (inProcessCapture) {
+            running = std::move(track->springs_);
+        }
+        state->tracks_.erase(track);
+        if (std::none_of(state->tracks_.begin(), state->tracks_.end(), [&](const Track &candidate) {
+                return candidate.view_.lock().get() == &view;
+            })) {
+            std::erase(view.propertyAnimations_, state);
+        }
+        if (state->tracks_.empty()) {
+            // 被新弹簧接管不是自然完成。旧退出动画若收到 finished=true，会在快速切页时误删新页面。
+            state->complete(false);
+        }
+    }
+    // The innermost explicit scope owns overlapping properties. Preserve the
+    // original displayed value when a nested scope takes over a parent's track.
+    for (size_t i = 0; i < captureStack.size() && (disabled || i + 1 < captureStack.size()); ++i) {
+        auto &tracks = captureStack[i]->tracks_;
+        for (const auto &track : tracks) {
+            if (track.view_.lock().get() == &view && track.property_ == property) {
+                from = track.from_;
+            }
+        }
+        std::erase_if(tracks, [&](const Track &track) {
+            return track.view_.lock().get() == &view && track.property_ == property;
+        });
+    }
+    if (captureStack.empty() || disabled) {
+        return;
+    }
+    auto &tracks = captureStack.back()->tracks_;
+    for (auto &track : tracks) {
+        if (track.view_.lock().get() == &view && track.property_ == property) {
+            track.to_ = std::move(to);
+            return;
+        }
+    }
+    tracks.push_back({view.shared_from_this(), property, std::move(from), std::move(to), std::move(running)});
+    tracks.back().additive_ = additive;
+}
+
+void ViewAnimationState::withoutAnimation(const std::function<void()> &changes) {
+    const bool previous = std::exchange(captureDisabled, true);
+    const bool previousImmediate = std::exchange(immediateWithoutAnimation, true);
+    try {
+        if (changes) {
+            changes();
+        }
+    } catch (...) {
+        immediateWithoutAnimation = previousImmediate;
+        captureDisabled = previous;
+        throw;
+    }
+    immediateWithoutAnimation = previousImmediate;
+    captureDisabled = previous;
+}
+
+bool ViewAnimationState::isCapturing() {
+    return !captureDisabled && !captureStack.empty();
+}
+
+bool ViewAnimationState::areAnimationsEnabled() {
+    return !captureDisabled;
+}
+
+double ViewAnimationState::currentAnimationDuration() {
+    return isCapturing() ? captureStack.back()->duration_ : 0;
+}
+
+std::optional<AnimatedValue> ViewAnimationState::targetValue(const View &view, AnimatedProperty property) {
+    // The newest running animation's target, or the model value of an additively animated property.
+    if (const auto *model = additiveModel(view, property)) {
+        return model->value;
+    }
+    std::optional<AnimatedValue> result;
+    for (const auto &state : view.propertyAnimations_) {
+        if (!state->running_) {
+            continue;
+        }
+        for (const auto &track : state->tracks_) {
+            if (track.property_ == property && track.view_.lock().get() == &view) {
+                result = track.to_;
+            }
+        }
+    }
+    return result;
+}
+
+std::optional<ipr::Rect> ViewAnimationState::targetBounds(const View &view) {
+    const auto target = targetValue(view, AnimatedProperty::Bounds);
+    return target ? std::optional(std::get<ipr::Rect>(*target)) : std::nullopt;
+}
+
+AnimatedValue ViewAnimationState::resolved(const Track &track, const AnimatedValue &value) {
+    const auto color = std::get_if<Color>(&value);
+    const auto view = track.view_.lock();
+    return color && view ? AnimatedValue(color->components(view->traitCollection())) : value;
+}
+
+void ViewAnimationState::apply(const Track &track, const AnimatedValue &value, bool updatesModel) {
+    const auto view = track.view_.lock();
+    if (!view) {
+        return;
+    }
+    ValueApplication application;
+    switch (track.property_) {
+        case AnimatedProperty::Bounds:
+            view->setBounds(std::get<ipr::Rect>(value));
+            break;
+        case AnimatedProperty::Center:
+            view->setCenter(std::get<ipr::Point>(value));
+            break;
+        case AnimatedProperty::Alpha:
+            view->setAlpha(std::clamp(std::get<double>(value), 0.0, 1.0));
+            break;
+        case AnimatedProperty::BackgroundColor:
+            // Animation frames change the displayed fill; the view keeps the color it was given
+            // unless an animation restores its previous color.
+            if (const auto color = std::get_if<Color>(&value)) {
+                if (updatesModel) {
+                    view->backgroundColor_ = *color;
+                }
+                view->layer_->setBackgroundColor(color->components(view->traitCollection()));
+            } else {
+                view->layer_->setBackgroundColor(std::get<ipr::Color>(value));
+            }
+            break;
+        case AnimatedProperty::Transform:
+            view->setTransform(std::get<ipr::Transform3D>(value));
+            break;
+        case AnimatedProperty::Contents:
+            view->layer_->setContent(std::get<std::shared_ptr<ipr::LayerContent>>(value));
+            break;
+    }
+}
+
+bool ViewAnimationState::affects(const View &view, AnimatedProperty property) const {
+    return running_ && std::any_of(tracks_.begin(), tracks_.end(), [&](const Track &track) {
+               return track.view_.lock().get() == &view && track.property_ == property;
+           });
+}
+
+bool ViewAnimationState::isRunning() const {
+    return running_;
+}
+
+void ViewAnimationState::advance(double timestamp) {
+    if (!running_ || !std::isfinite(timestamp) || (lastTimestamp_ && timestamp <= *lastTimestamp_)) {
+        return;
+    }
+    if (inProcess_) {
+        advanceInProcess(timestamp);
+        return;
+    }
+    lastTimestamp_ = timestamp;
+    if (!start_) {
+        start_ = timestamp;
+    }
+    const double elapsed = timestamp - *start_ - delay_;
+    if (elapsed < 0) {
+        return;
+    }
+    const double cycle = duration_ * (options_.autoreverses() ? 2 : 1);
+    if (options_.repeatCount() != 0 && elapsed >= cycle * options_.repeatCount()) {
+        stop(true);
+        return;
+    }
+    double time = std::fmod(elapsed, cycle);
+    if (options_.autoreverses() && time > duration_) {
+        time = cycle - time;
+    }
+    const double progress = spring_ ? springProgress(*spring_, velocity_, time)
+                                    : time / std::max(duration_, 1e-9);
+    progress_ = progress;
+    const auto tracks = tracks_;
+    bool hasTarget = false;
+    for (const auto &track : tracks) {
+        if (!running_) {
+            return;
+        }
+        if (!track.view_.expired()) {
+            hasTarget = true;
+            if (track.additive_) {
+                applyAdditive(track);
+            } else {
+                apply(track, interpolate(resolved(track, track.from_), resolved(track, track.to_), progress));
+            }
+        }
+    }
+    if (!hasTarget) {
+        complete(false);
+    }
+}
+
+void ViewAnimationState::stop(bool finished) {
+    if (!running_) {
+        return;
+    }
+    const auto lifetime = weak_from_this().lock();
+    running_ = false;
+    for (const auto &track : tracks_) {
+        if (track.additive_) {
+            // An ended additive animation's offset leaves the sum; a cancelled one leaves the property
+            // where it is when no other additive animation of it runs.
+            AnimatedValue displayed = track.to_;
+            if (!finished) {
+                if (const auto view = track.view_.lock()) {
+                    switch (track.property_) {
+                        case AnimatedProperty::Bounds:
+                            displayed = view->bounds();
+                            break;
+                        case AnimatedProperty::Center:
+                            displayed = view->center();
+                            break;
+                        default:
+                            displayed = view->transform();
+                            break;
+                    }
+                }
+            }
+            settleAdditive(track, displayed, finished);
+        } else if (finished) {
+            // The layer keeps the model value the setter gave it; once the animation is removed the
+            // property shows it, an autoreversing animation's included.
+            apply(track, track.to_);
+        }
+    }
+    complete(finished);
+}
+
+void ViewAnimationState::complete(bool finished) {
+    running_ = false;
+    const auto lifetime = weak_from_this().lock();
+    for (const auto &track : tracks_) {
+        if (const auto view = track.view_.lock()) {
+            std::erase(view->propertyAnimations_, lifetime);
+        }
+    }
+    tracks_.clear();
+    auto completion = std::move(completion_);
+    if (completion) {
+        CaptureSuspension suspension;
+        completion(finished);
+    }
+}
+} // namespace detail
+} // namespace uiui

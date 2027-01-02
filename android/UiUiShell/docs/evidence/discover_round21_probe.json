@@ -1,0 +1,138 @@
+{
+  "round": 21,
+  "generatedAt": "2026-12-26",
+  "proxy": "http://127.0.0.1:17890 (mihomo)",
+  "method": "JUnit LiveDiscoverProbeTest directly invoking project Discover sources; cover probe downloads/decrypts/decodes each sampled cover in parallel",
+  "modules": {
+    "one": {
+      "sampled": 50,
+      "categories": [
+        "全部",
+        "影视",
+        "点播"
+      ],
+      "listMs": {
+        "page1Ms": 6935,
+        "categoriesMs": 0
+      },
+      "detailAttempted": 10,
+      "detailOk": 10,
+      "playbackResolved": 10,
+      "cover": {
+        "sampled": 50,
+        "covers": 50,
+        "decoded": 50,
+        "aes": 0,
+        "p50": 1.64,
+        "p95": 4.5,
+        "max": 12.84,
+        "bad": []
+      },
+      "note": "全部=影视(3)+点播(6) 合并；上游单 model 当日约 27 条，两页合并 50 条；详情抽 10 条均解析到播链；首屏 6.9s 含首次 bootstrap 与会话建立"
+    },
+    "huangguo": {
+      "sampled": 50,
+      "categories": [
+        "黄果原创",
+        "精选推荐",
+        "最近上新",
+        "AI短剧",
+        "AI漫剧",
+        "全部"
+      ],
+      "listMs": {
+        "page1Ms": 2171,
+        "page2Ms": 1010,
+        "categoriesMs": 1
+      },
+      "detailAttempted": 50,
+      "detailOk": 50,
+      "playbackResolved": 50,
+      "cover": {
+        "sampled": 50,
+        "covers": 50,
+        "decoded": 50,
+        "aes": 50,
+        "p50": 0.21,
+        "p95": 0.27,
+        "max": 0.33,
+        "bad": []
+      }
+    },
+    "jav": {
+      "sampled": 50,
+      "categories": null,
+      "listMs": {
+        "pageMs": 2007
+      },
+      "detailAttempted": 50,
+      "detailOk": 50,
+      "playbackResolved": 48,
+      "cover": {
+        "sampled": 50,
+        "covers": 50,
+        "decoded": 50,
+        "aes": 0,
+        "p50": 1.73,
+        "p95": 3.39,
+        "max": 4.32,
+        "bad": []
+      },
+      "note": "详情 2 并发 + 20s 超时重试一次后 50/50；3 条无可用播链"
+    },
+    "buygua": {
+      "sampled": 50,
+      "categories": null,
+      "listMs": {
+        "page1Ms": 4972,
+        "page2Ms": 2534
+      },
+      "detailAttempted": 50,
+      "detailOk": 50,
+      "playbackResolved": 45,
+      "cover": {
+        "sampled": 50,
+        "covers": 50,
+        "decoded": 50,
+        "aes": 50,
+        "p50": 0.23,
+        "p95": 0.42,
+        "max": 0.45,
+        "bad": []
+      },
+      "note": "播放直链 45/50；其余 5 条详情页未解析出可播放直链，已保留详情页面资源作为兜底"
+    },
+    "ltx": {
+      "sampled": 50,
+      "categories": null,
+      "listMs": {
+        "page1Ms": 170,
+        "page2Ms": 1
+      },
+      "detailAttempted": 10,
+      "detailOk": 10,
+      "playbackResolved": 0,
+      "cover": {
+        "sampled": 50,
+        "covers": 50,
+        "decoded": 50,
+        "aes": 0,
+        "p50": 2.26,
+        "p95": 2.68,
+        "max": 5.81,
+        "bad": []
+      },
+      "note": "目录/分类/封面为项目内置 LTX 资产目录（9905 条）；播链依赖过门 Cookie，JVM 探针无浏览器会话，播链未实网验证"
+    }
+  },
+  "hub": {
+    "diag": "account=au_JmmUSjibt8sx cookieKeys=hgplaza_author cookieLen=119",
+    "catalogMs": 3571,
+    "count": 237,
+    "error": "票据请求失败：请先关注官方频道 @HGhubX 后重试，关注后刷新页面或点击「刷新认证状态」即可恢复。（HTTP 428 / CHANNEL_AUTH_REQUIRED）",
+    "firstPath": "/s/com.pornhub.cn.gay.json",
+    "downloadOk": false,
+    "firstId": "com.pornhub.cn.gay",
+    "note": "目录 239 条可达；真实下载路径 /s/<slug>.json 与顶层 author.id 已对齐；默认 key 被服务端要求关注官方频道，客户端原样透出 CHANNEL_AUTH_REQUIRED 替代文案"
+  }
+}
