@@ -3,13 +3,15 @@ import MOMDesign
 
 @MainActor
 private final class PeachJunkFileModel: ObservableObject {
-    @Published private(set) var candidates: [PeachJunkFileCandidate] = []
     @Published private(set) var isScanning = false
     @Published private(set) var isDeleting = false
-    @Published private(set) var scanCompleted = false
     @Published private(set) var progress = ""
     @Published private(set) var status = ""
     @Published private(set) var error = ""
+
+    private let results = PeachJunkFileStore.shared
+    var candidates: [PeachJunkFileCandidate] { results.candidates }
+    var scanCompleted: Bool { results.scanCompleted }
 
     private var scanTask: Task<Void, Never>?
     private var deleteTask: Task<Void, Never>?
@@ -30,9 +32,8 @@ private final class PeachJunkFileModel: ObservableObject {
         generation += 1
         scanTask?.cancel()
         scanTask = nil
-        candidates = []
+        results.clear()
         isScanning = false
-        scanCompleted = false
         progress = ""
         status = ""
         error = ""
@@ -44,14 +45,14 @@ private final class PeachJunkFileModel: ObservableObject {
         let generation = self.generation
         scanTask?.cancel()
         accountID = root.accountID
-        candidates = []
+        results.clear()
+        let startedAt = Date()
         isScanning = true
-        scanCompleted = false
         progress = "正在读取所选目录…"
         status = ""
         error = ""
         scanTask = Task { [weak self] in
-            await self?.performScan(root: root, generation: generation)
+            await self?.performScan(root: root, generation: generation, startedAt: startedAt)
         }
     }
 
@@ -61,7 +62,7 @@ private final class PeachJunkFileModel: ObservableObject {
         progress = "正在取消扫描…"
     }
 
-    private func performScan(root: Peach115Mount, generation: Int) async {
+    private func performScan(root: Peach115Mount, generation: Int, startedAt: Date) async {
         var queue: [(id: String, path: String)] = [(root.directoryID, normalizedRootPath(root))]
         var nextDirectory = 0
         var visited = Set<String>()
@@ -94,7 +95,8 @@ private final class PeachJunkFileModel: ObservableObject {
                     directoryID: directory.id,
                     path: listed.path,
                     releaseCode: PeachFilenameCodeRules.code(fromFileName: directoryName),
-                    files: descriptors
+                    files: descriptors,
+                    accountID: root.accountID
                 ))
                 scannedFiles += files.count
                 for entry in listed.entries where entry.isDirectory && !visited.contains(entry.entryID) {
@@ -115,18 +117,29 @@ private final class PeachJunkFileModel: ObservableObject {
         }
 
         guard self.generation == generation else { return }
-        candidates = PeachJunkFileRules.candidates(in: snapshots)
+        let found = PeachJunkFileRules.candidates(in: snapshots)
+        let partial = terminalError != nil || cancelled
+        let summary: String
+        if cancelled {
+            summary = snapshots.isEmpty ? "单独扫描已取消" : "单独扫描已取消，结果仅包含已扫描的 \(snapshots.count) 个目录、\(found.count) 个候选"
+        } else if terminalError != nil {
+            summary = snapshots.isEmpty ? "单独扫描失败" : "单独扫描已中止，结果仅包含已成功读取的 \(snapshots.count) 个目录、\(found.count) 个候选"
+        } else {
+            summary = "单独扫描完成：\(snapshots.count) 个目录、\(scannedFiles) 个文件，发现 \(found.count) 个候选"
+        }
+        results.replace(with: PeachJunkScanResult(
+            candidates: found,
+            directoryCount: snapshots.count,
+            fileCount: scannedFiles,
+            isPartial: partial,
+            source: "单独扫描",
+            startedAt: startedAt,
+            status: summary
+        ))
         isScanning = false
         scanTask = nil
-        scanCompleted = terminalError == nil && !cancelled
-        if cancelled {
-            status = snapshots.isEmpty ? "扫描已取消" : "扫描已取消，以下仅包含已扫描的 \(snapshots.count) 个目录"
-        } else if let terminalError {
-            status = snapshots.isEmpty ? "扫描失败" : "扫描已中止，以下仅包含已成功读取的 \(snapshots.count) 个目录"
-            error = terminalError.localizedDescription
-        } else {
-            status = "扫描完成：\(snapshots.count) 个目录、\(scannedFiles) 个文件，发现 \(candidates.count) 个候选"
-        }
+        status = ""
+        if let terminalError { error = terminalError.localizedDescription }
     }
 
     private func normalizedRootPath(_ root: Peach115Mount) -> String {
@@ -160,10 +173,10 @@ private final class PeachJunkFileModel: ObservableObject {
     }
 
     func delete(_ targets: [PeachJunkFileCandidate]) {
-        guard !busy, !targets.isEmpty, !accountID.isEmpty else { return }
-        let valid = targets.filter { $0.isDeletable }
+        guard !busy, !targets.isEmpty else { return }
+        let valid = targets.filter { $0.isDeletable && !$0.accountID.isEmpty }
         guard valid.count == targets.count else {
-            error = "选择中包含无效 115 文件 ID，未执行删除"
+            error = "选择中包含无效 115 文件 ID 或账号归属，未执行删除"
             return
         }
         isDeleting = true
@@ -177,9 +190,10 @@ private final class PeachJunkFileModel: ObservableObject {
 
     private func performDelete(_ targets: [PeachJunkFileCandidate], generation: Int) async {
         do {
-            let grouped = Dictionary(grouping: targets, by: \.parentID)
-            for (parentID, items) in grouped {
-                let listed = try await listDirectory(parentID, fallbackPath: items.first?.directoryPath ?? "", accountID: accountID)
+            let grouped = Dictionary(grouping: targets, by: { "\($0.accountID)|\($0.parentID)" })
+            for (_, items) in grouped {
+                guard let first = items.first else { continue }
+                let listed = try await listDirectory(first.parentID, fallbackPath: first.directoryPath, accountID: first.accountID)
                 let current = Dictionary(uniqueKeysWithValues: listed.entries.filter { !$0.isDirectory }.map { ($0.fileID.isEmpty ? $0.entryID : $0.fileID, $0) })
                 for item in items {
                     guard let entry = current[item.fileID] else {
@@ -200,7 +214,7 @@ private final class PeachJunkFileModel: ObservableObject {
         }
 
         var orderedBatches: [[PeachJunkFileCandidate]] = []
-        for (_, items) in Dictionary(grouping: targets, by: \.parentID).sorted(by: { $0.key < $1.key }) {
+        for (_, items) in Dictionary(grouping: targets, by: { "\($0.accountID)|\($0.parentID)" }).sorted(by: { $0.key < $1.key }) {
             for start in stride(from: 0, to: items.count, by: 60) {
                 orderedBatches.append(Array(items[start..<min(start + 60, items.count)]))
             }
@@ -211,9 +225,12 @@ private final class PeachJunkFileModel: ObservableObject {
         for batch in orderedBatches {
             do {
                 status = "正在删除…已成功 \(deletedIDs.count) / \(targets.count)"
+                guard let accountID = batch.first?.accountID, !accountID.isEmpty else {
+                    throw PeachError.message("候选缺少 115 账号归属，本批未删除")
+                }
                 try await Peach115Client.shared.deleteItems(itemIDs: batch.map(\.fileID), accountID: accountID)
                 deletedIDs.formUnion(batch.map(\.id))
-                candidates.removeAll { deletedIDs.contains($0.id) }
+                results.removeDeleted(candidateIDs: deletedIDs)
                 removeDeletedLibraryRecords(batch)
             } catch {
                 failure = error
@@ -234,9 +251,10 @@ private final class PeachJunkFileModel: ObservableObject {
 
     private func removeDeletedLibraryRecords(_ batch: [PeachJunkFileCandidate]) {
         let remoteIDs = Set(batch.map(\.fileID))
+        let accountID = batch.first?.accountID ?? ""
         let library = PeachLibraryStore.shared
         let affected = library.items.filter {
-            $0.record.source == .cloud115 && remoteIDs.contains($0.record.remoteIdentifier)
+            $0.record.source == .cloud115 && $0.record.accountID == accountID && remoteIDs.contains($0.record.remoteIdentifier)
         }
         for item in affected { library.remove(recordID: item.record.id) }
     }
@@ -250,6 +268,7 @@ public struct PeachJunkFileView: View {
     }
 
     @StateObject private var model = PeachJunkFileModel()
+    @StateObject private var results = PeachJunkFileStore.shared
     @StateObject private var accounts = Peach115AccountStore.shared
     @State private var accountID = ""
     @State private var selectedDirectoryID = ""
@@ -271,6 +290,10 @@ public struct PeachJunkFileView: View {
 
     private var selectedRoot: Peach115Mount? {
         availableRoots.first { $0.directoryID == selectedDirectoryID }
+    }
+
+    private var resultStatus: String {
+        model.status.isEmpty ? results.status : model.status
     }
 
     private var filteredCandidates: [PeachJunkFileCandidate] {
@@ -316,7 +339,10 @@ public struct PeachJunkFileView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(model.isDeleting)
         .hidesTabBar()
-        .onAppear(perform: prepareSelection)
+        .onAppear {
+            prepareSelection()
+            Task { await results.restoreIfNeeded() }
+        }
         .onDisappear { model.cancelScan() }
         .sheet(isPresented: $showDirectoryPicker) {
             PeachNavigationContainer {
@@ -397,13 +423,13 @@ public struct PeachJunkFileView: View {
                             model.start(root: selectedRoot)
                         }
                     } label: {
-                        Label(model.isScanning ? "取消扫描" : "开始识别", systemImage: model.isScanning ? "xmark.circle" : "magnifyingglass")
+                        Label(model.isScanning ? "取消扫描" : "单独扫描", systemImage: model.isScanning ? "xmark.circle" : "magnifyingglass")
                             .frame(maxWidth: .infinity)
                     }
                     .buttonStyle(.borderedProminent)
                     .disabled(model.isDeleting || (!model.isScanning && selectedRoot == nil))
                 }
-                Text("只列文件，不删除文件夹；字幕、作品资料、分卷、有效番号媒体及正片配套图会被保护。所有候选默认不勾选。")
+                Text("常规「扫描 / 扫描与入库 / 全量对账」会在同一次目录扫描中直接更新垃圾结果；这里也可按所选目录单独扫描。只列文件，不删除文件夹；字幕、作品资料、分卷、有效番号媒体及正片配套图会被保护。所有候选默认不勾选。")
                     .font(.caption)
                     .foregroundStyle(TextColor.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -425,11 +451,16 @@ public struct PeachJunkFileView: View {
                         .foregroundStyle(TextColor.secondary)
                         .lineLimit(3)
                 }
-                if !model.status.isEmpty {
-                    Text(model.status)
+                if !resultStatus.isEmpty {
+                    Text(resultStatus)
                         .font(.footnote)
                         .foregroundStyle(TextColor.secondary)
                         .fixedSize(horizontal: false, vertical: true)
+                }
+                if results.hasResult {
+                    Text("结果来源：\(results.source)")
+                        .font(.caption)
+                        .foregroundStyle(TextColor.secondary)
                 }
                 if !model.candidates.isEmpty {
                     let high = model.candidates.filter { !$0.requiresReview }.count
@@ -447,7 +478,7 @@ public struct PeachJunkFileView: View {
                 Image(systemName: model.scanCompleted ? "checkmark.shield" : "trash.circle")
                     .font(.title2)
                     .foregroundStyle(Brand.accentText)
-                Text(model.scanCompleted ? "未发现符合规则的垃圾文件" : "选择目录后开始识别")
+                Text(model.scanCompleted ? "未发现符合规则的垃圾文件" : (results.hasResult ? "部分目录未完成扫描" : "常规扫描后自动显示，也可单独扫描"))
                     .font(.headline)
                     .foregroundStyle(.primary)
                 Text("识别结合文件名、类型、大小、同目录正片、作品番号和跨目录重复附件评分。分数只用于复核，不会自动删除。")
@@ -560,8 +591,8 @@ public struct PeachJunkFileView: View {
     }
 
     private func clearResults() {
+        // 仅切换下一次单独扫描的范围；常规扫描结果由共享仓库保留，候选自身携带账号归属。
         selected.removeAll()
-        model.reset()
     }
 
     private func formatBytes(_ bytes: UInt64) -> String {

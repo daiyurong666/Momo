@@ -23,6 +23,7 @@ let protected = PeachJunkDirectorySnapshot(directoryID: "p", path: "/ABC-123", r
     file("2", "ABC-123.nfo", 1000),
     file("3", "ABC-123.strm", 1000),
     file("4", "poster.jpg", 1000),
+    file("fans", "fans.jpg", 1000),
     file("5", "fanart-2.jpg", 1000),
     file("6", "ABC-123.mp4", 1024, code: "ABC-123"),
     file("7", "ABC-123.jpg", 1024, code: "ABC-123"),
@@ -96,6 +97,10 @@ let cluster = PeachJunkDirectorySnapshot(directoryID: "cluster", path: "/incomin
 })
 let clusterResult = candidates([cluster])
 expect(clusterResult.count == 3 && clusterResult.allSatisfy { !$0.requiresReview }, "三个相似推广文件形成目录集群证据")
+
+let owned = PeachJunkDirectorySnapshot(directoryID: "owned", path: "/owned", files: [file("900001", "saved.url", 128)], accountID: "account-a")
+let ownedCandidates = candidates([owned])
+expect(ownedCandidates.count == 1 && ownedCandidates[0].accountID == "account-a", "候选从规则生成时保留所属 115 账号")
 
 expect(PeachJunkFileRules.isDeletableIdentifier("123456"), "纯数字非零 115 ID 可删除")
 expect(!PeachJunkFileRules.isDeletableIdentifier("0"), "目录根 ID 不可作为文件删除")

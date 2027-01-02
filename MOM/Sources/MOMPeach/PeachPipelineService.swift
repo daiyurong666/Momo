@@ -477,6 +477,10 @@ public final class PeachPipelineService: ObservableObject {
         next.scanTotal = max(next.scanTotal, update.directoriesDiscovered, update.directoriesProcessed, update.directoriesQueued)
         next.scanPages = update.pages
         next.scanCurrent = update.current
+        if update.junkScanCompleted {
+            next.scanJunkCandidates = update.junkCandidateCount
+            next.scanJunkCompleted = true
+        }
         next.elapsed = self.elapsed
         if update.pages > 0 || update.directoriesQueued > 0 || update.directoriesProcessed > 0 || update.directoriesDiscovered > 0 {
             let totalDirs = max(next.scanTotal, 1)
@@ -838,11 +842,19 @@ public final class PeachPipelineService: ObservableObject {
                         self.handleCloudScanPrepared(prepared)
                     }
                 }
+                let junkHandler: @Sendable (PeachJunkScanResult) async -> Void = { [self] result in
+                    await MainActor.run {
+                        guard self.generation == runGeneration else { return }
+                        PeachJunkFileStore.shared.replace(with: result)
+                        self.progress.scanJunkCandidates = result.candidates.count
+                        self.progress.scanJunkCompleted = true
+                    }
+                }
                 let scanConfig = config
                 // 强制把整段扫描调度到无 MainActor 继承的独立任务：即使系统把文件/网络回调派回主线程，
                 // 也不会占住主线程；界面只通过显式的 progressHandler 接收节流后的状态。
                 let scanTask = Task.detached(priority: .utility) {
-                    try await PeachMediaScanner.shared.scan(config: scanConfig, progress: progressHandler, onBatch: batchHandler, onCloudPrepared: preparedHandler, forceFullScan: forceFullScan)
+                    try await PeachMediaScanner.shared.scan(config: scanConfig, progress: progressHandler, onBatch: batchHandler, onCloudPrepared: preparedHandler, onJunkResults: junkHandler, forceFullScan: forceFullScan)
                 }
                 records = try await withTaskCancellationHandler {
                     try await scanTask.value

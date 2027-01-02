@@ -2742,7 +2742,7 @@ fixed_has "B771af 同步不自动触发 STRM 的界面说明" '「同步」动�
 fixed_has "B771ag 上传初始化 405/429 归类限流" '115 上传初始化触发频率限制' "$ROOT/Sources/MOMPeach/Peach115Client.swift"
 fixed_has "B771ah 只扫描显式挂载目录，不自动追加 /MOM_STRM" '严格按已挂载目录扫描' "$SCAN"
 fixed_not "B771ah2 扫描器不再自动追加 /MOM_STRM" '115 扫描：自动加入 /MOM_STRM 索引目录' "$SCAN"
-fixed_has "B771ah3 严格挂载签名隔离旧断点" 'strictMounts=v1' "$SCAN"
+fixed_has "B771ah3 严格挂载与完整垃圾快照签名隔离旧断点" 'strictMounts=v2-junk-full-entries' "$SCAN"
 fixed_has "B771ai 115 扫描强制识别 strm 扩展名" 'extensions.insert("strm")' "$SCAN"
 fixed_has "B771aj STRM 目录不被增量/断点跳过" 'completedKeys.contains(childKey) && !isSTRMChild' "$SCAN"
 fixed_has "B771ak STRM 目录始终重读且旧记录成功后才替换" 'let isSTRMDirectory = strmDirectoryKeys.contains(visitKey)' "$SCAN"
@@ -2890,7 +2890,7 @@ fixed_has "B775u 旧快照缺条目缓存自动全量补齐" 'let catalogHasEntr
 fixed_has "B775v 旧快照缺条目缓存日志" '旧目录快照不含条目 pickcode 缓存' "$SCAN_FILE"
 fixed_has "B775w 设置页全量对账间隔 24–72h 步进" 'in: 24...72, step: 24' "$PEACH/PeachAlignedViews.swift"
 fixed_has "B775x 扫描模拟器登记快照水化与跳复列用例" '[Case 11] artifactSnapshot' "$ROOT/tools/scan_sim/main.swift"
-fixed_has "B775y 扫描模拟器升级为 13 个用例" '13 个用例全部通过' "$ROOT/tools/scan_sim/main.swift"
+fixed_has "B775y 扫描模拟器升级为 14 个用例" '14 个用例全部通过' "$ROOT/tools/scan_sim/main.swift"
 fixed_has "B775z 扫描模拟器校验旧配置迁移 72h" '一次性迁移为 72h' "$ROOT/tools/scan_sim/main.swift"
 fixed_has "B775aa 扫描模拟器校验 48h 仍在增量窗口" '48h 仍在 72h 间隔内' "$ROOT/tools/scan_sim/main.swift"
 fixed_has "B775ab 扫描模拟器校验手动全量刷新 lastFullScanAt" '手动全量对账刷新 lastFullScanAt' "$ROOT/tools/scan_sim/main.swift"
@@ -2898,7 +2898,7 @@ fixed_has "B775ac 扫描模拟器校验快照产物 pickcode" '快照保留 NFO/
 fixed_has "B775ad 扫描模拟器校验未齐全跳过 115 远端复列" 'scanArtifactsComplete=false → 跳过 115 远端复列' "$ROOT/tools/scan_sim/main.swift"
 fixed_has "B775ae 条目快照只持久化目录与产物候选" 'private nonisolated static func persistedSnapshotEntries' "$SCAN_FILE"
 fixed_has "B775af 条目快照过滤正片视频与字幕" 'entriesByDirectory[visitKey] = Self.persistedSnapshotEntries(outcome.entries)' "$SCAN_FILE"
-fixed_has "B775ag 扫描模拟器校验快照不写正片视频" '不写入正片视频' "$ROOT/tools/scan_sim/main.swift"
+fixed_has "B775ag 扫描模拟器校验完整快照保留垃圾线索且水化隔离" '完整快照下水化仍只选目录内' "$ROOT/tools/scan_sim/main.swift"
 mkdir -p "$ROOT/../MOM/gates" 2>/dev/null || true
 has "B790d Cloud LTX 浏览器额度改为等待冷却" 'LTX_BROWSER_MIN_LAUNCH_INTERVAL_MS' "$ROOT/../MOM-Cloud/backend/src/index.ts"
 not "B791a JavService 不再包含 SupJav/MissAV 播放源" 'resolveSupJavPlayback|resolveMissAVPlayback' "$JAVSRC/JavService.swift"
@@ -3064,7 +3064,7 @@ fixed_has "B776at 入库读取成功一次清待读并写元数据" 'existing.ne
 fixed_has "B776au 入库读取失败保持待读标记" 'updated[index].needsMetadataHydration = true' "$STORE_FILE"
 fixed_has "B776av 扫描模拟器新增跨轮持久化与在线产物夹具" '[Case 12] scanPersistenceOnline' "$ROOT/tools/scan_sim/main.swift"
 fixed_has "B776aw 扫描模拟器纳入在线产物源码" 'Peach115OnlineArtifactSource.swift' "$ROOT/tools/scan_sim/build_and_run.sh"
-fixed_has "B776ax 扫描模拟器 13 用例全部通过" '13 个用例全部通过' "$ROOT/tools/scan_sim/main.swift"
+fixed_has "B776ax 扫描模拟器 14 用例全部通过" '14 个用例全部通过' "$ROOT/tools/scan_sim/main.swift"
 if python3 - "$PIPE" "$STORE_FILE" "$READER_FILE" <<'PYCHECK'
 import sys
 pipe, store, reader = [open(p, encoding='utf-8').read() for p in sys.argv[1:4]]
@@ -3702,9 +3702,9 @@ def check(t):
     lines = [l.strip() for l in t.splitlines() if l.strip()]
     items = [l for l in lines[1:] if re.match(r'^\d+\.\s', l)]
     return (bool(lines) and lines[0] == 'MOM 0.13.3 更新内容：' and len(items) == 3
-            and '网络波动' in t and '误显示为零' in t
-            and '旧请求覆盖最新内容' in t and '123AV' in t
-            and 'JavDay' not in t)
+            and '常规扫描' in t and '单独扫描' in t
+            and '增量扫描' in t and '多账号' in t
+            and '女优库头像' not in t)
 sys.exit(0 if check(readme) and check(manifest) else 1)
 PY
 then ok "B911 更新说明只保留当前版本内容（不累积历史条目）"; else bad "B911 更新说明只保留当前版本内容（不累积历史条目）" "README/MOMUpdate.json 仍含累积或旧构建条目"; fi
@@ -3906,6 +3906,16 @@ if [ -f "$ROOT/JUNK_FILES.md" ]; then
 else
   bad "B917e 垃圾识别规则、上游边界与真机缺口已登记" "缺少 JUNK_FILES.md"
 fi
+fixed_has "B917f 常规扫描与独立扫描共享垃圾结果" 'onJunkResults: junkHandler' "$ROOT/Sources/MOMPeach/PeachPipelineService.swift"
+fixed_has "B917g 旧过滤快照自动完整对账一次" 'strictMounts=v2-junk-full-entries' "$ROOT/Sources/MOMPeach/PeachMediaScanner.swift"
+if python3 -m py_compile "$ROOT/tools/peach115_live/verify_upload_delete.py"; then
+  ok "B917h 115 专用临时对象上传删除实测工具可解析"
+else
+  bad "B917h 115 专用临时对象上传删除实测工具可解析" "实测工具语法检查失败"
+fi
+fixed_has "B917i 扫描结果按开始时间拒绝旧任务迟到覆盖" 'junkResultOwnership' "$ROOT/tools/scan_sim/main.swift"
+fixed_has "B917j 垃圾识别仅覆盖当前挂载树可达目录" 'includedKeys' "$ROOT/Sources/MOMPeach/PeachMediaScanner.swift"
+fixed_has "B917k 账号缺失拒绝删除而非回填当前账号" '选择中包含无效 115 文件 ID 或账号归属' "$JUNK_VIEW"
 
 echo "── 行为门禁 · 女优库本人头像与原图比例布局（2027-01-02）──"
 fixed_has "B918a 女优行使用独立自适应头像组件" 'PeachActressAvatarImage(name: group.name, exactAvatarURL: group.avatarURL)' "$ROOT/Sources/MOMPeach/PeachViews.swift"

@@ -9,14 +9,19 @@ public struct PeachScanUpdate: Sendable {
     public var current: String
     /// 已发现的目录总数（含尚未处理、正在排队与 115 根目录分页中刚列出的子文件夹），用于消除根目录分页“前几页 0 条”的误解。
     public var directoriesDiscovered: Int
+    /// 本轮常规扫描直接识别的垃圾候选数；仅在最终垃圾结果已计算时发布。
+    public var junkCandidateCount: Int
+    public var junkScanCompleted: Bool
 
-    public init(found: Int, directoriesProcessed: Int, directoriesQueued: Int, pages: Int, current: String, directoriesDiscovered: Int = 0) {
+    public init(found: Int, directoriesProcessed: Int, directoriesQueued: Int, pages: Int, current: String, directoriesDiscovered: Int = 0, junkCandidateCount: Int = 0, junkScanCompleted: Bool = false) {
         self.found = found
         self.directoriesProcessed = directoriesProcessed
         self.directoriesQueued = directoriesQueued
         self.pages = pages
         self.current = current
         self.directoriesDiscovered = max(directoriesDiscovered, max(directoriesQueued, directoriesProcessed))
+        self.junkCandidateCount = junkCandidateCount
+        self.junkScanCompleted = junkScanCompleted
     }
 }
 
@@ -63,6 +68,7 @@ public actor PeachMediaScanner {
         progress: @escaping @Sendable (PeachScanUpdate) -> Void,
         onBatch: (@Sendable ([PeachMediaRecord]) -> Void)? = nil,
         onCloudPrepared: (@Sendable (PeachCloudScanPrepared) async -> Void)? = nil,
+        onJunkResults: (@Sendable (PeachJunkScanResult) async -> Void)? = nil,
         forceFullScan: Bool = false
     ) async throws -> [PeachMediaRecord] {
         Peach115RateGate.shared.configureListRate(qps: config.qps, qpm: config.qpm)
@@ -74,7 +80,7 @@ public actor PeachMediaScanner {
             if !local.isEmpty { onBatch?(local) }
         }
         if source == "all" || source == "cloud115" {
-            let cloud = try await scanCloud115(config: config, progress: progress, onBatch: onBatch, onCloudPrepared: onCloudPrepared, forceFullScan: forceFullScan)
+            let cloud = try await scanCloud115(config: config, progress: progress, onBatch: onBatch, onCloudPrepared: onCloudPrepared, onJunkResults: onJunkResults, forceFullScan: forceFullScan)
             records.append(contentsOf: cloud)
         }
         PeachLog("扫描完成：共 \(records.count) 条（source=\(source)）")
@@ -265,15 +271,101 @@ public actor PeachMediaScanner {
         return entries
     }
 
-    /// 目录条目快照只保留目录与会被水化读取的产物候选扩展名（NFO/封面/剧照），
-    /// 不把正片视频/字幕写进每次断点的 JSON，避免 3000+ 目录时断点体积与磁盘写入膨胀。
+    /// 新版快照保留目录内的完整条目：垃圾识别需要网页快捷方式、推广附件、无番号视频及正片兄弟文件。
+    /// 扫描签名已升级，旧版过滤快照会在首次扫描自动完整对账一次；之后增量与断点续扫无需重复列旧目录。
     private nonisolated static func persistedSnapshotEntries(_ entries: [Peach115Entry]) -> [Peach115Entry] {
-        entries.filter { entry in
-            if entry.isDirectory { return true }
-            let ext = (entry.name as NSString).pathExtension.lowercased()
-            // .strm 索引映射单也保留在目录快照里：后续扫描对比 fileID/sha1/大小，未变化时复用已读映射，避免每次重下 3000 个文本。
-            return ext == "strm" || ext == "nfo" || ext == "jpg" || ext == "jpeg" || ext == "png" || ext == "webp"
+        entries
+    }
+
+    /// 从常规媒体扫描已经取得的目录快照直接生成垃圾结果，不执行任何网络请求或删除。
+    public nonisolated static func identifyJunkFiles(
+        entriesByDirectory: [String: [Peach115Entry]],
+        roots: [Peach115Mount],
+        failedDirectoryCount: Int = 0,
+        startedAt: Date = Date()
+    ) -> PeachJunkScanResult {
+        func splitKey(_ key: String) -> (accountID: String, directoryID: String) {
+            guard let separator = key.lastIndex(of: "|") else { return ("", key) }
+            return (String(key[..<separator]), String(key[key.index(after: separator)...]))
         }
+        var childNameByKey: [String: String] = [:]
+        var childrenByParent: [String: [String]] = [:]
+        for (parentKey, entries) in entriesByDirectory {
+            let parentAccount = splitKey(parentKey).accountID
+            for entry in entries where entry.isDirectory && !entry.entryID.isEmpty {
+                let accountID = entry.accountID.isEmpty ? parentAccount : entry.accountID
+                let childKey = "\(accountID)|\(entry.entryID)"
+                childNameByKey[childKey] = entry.name
+                childrenByParent[parentKey, default: []].append(childKey)
+            }
+        }
+        var pathByKey: [String: String] = [:]
+        var queue: [String] = []
+        for root in roots {
+            let key = "\(root.accountID)|\(root.directoryID)"
+            let configured = root.path.trimmingCharacters(in: .whitespacesAndNewlines)
+            let name = root.name.trimmingCharacters(in: .whitespacesAndNewlines)
+            let path = configured.isEmpty ? "/" + (name.isEmpty ? "115" : name) : configured
+            if pathByKey[key] == nil {
+                pathByKey[key] = path
+                queue.append(key)
+            }
+        }
+        var index = 0
+        while index < queue.count {
+            let parent = queue[index]
+            index += 1
+            let parentPath = pathByKey[parent] ?? "/115"
+            for child in childrenByParent[parent] ?? [] where pathByKey[child] == nil {
+                let name = childNameByKey[child] ?? "115"
+                pathByKey[child] = (parentPath == "/" ? "" : parentPath) + "/" + name
+                queue.append(child)
+            }
+        }
+
+        var snapshots: [PeachJunkDirectorySnapshot] = []
+        var fileCount = 0
+        let includedKeys = entriesByDirectory.keys.sorted().filter { key in
+            roots.isEmpty || pathByKey[key] != nil
+        }
+        for key in includedKeys {
+            let identity = splitKey(key)
+            let entries = entriesByDirectory[key] ?? []
+            let files = entries.filter { !$0.isDirectory }
+            fileCount += files.count
+            let path = pathByKey[key] ?? "/" + (childNameByKey[key] ?? "115")
+            let directoryName = (path as NSString).lastPathComponent
+            let descriptors = files.map { entry in
+                PeachJunkFileDescriptor(
+                    id: entry.id,
+                    fileID: entry.fileID.isEmpty ? entry.entryID : entry.fileID,
+                    name: entry.name,
+                    bytes: entry.bytes,
+                    code: PeachFilenameCodeRules.code(fromFileName: entry.name)
+                )
+            }
+            snapshots.append(PeachJunkDirectorySnapshot(
+                directoryID: identity.directoryID,
+                path: path,
+                releaseCode: PeachFilenameCodeRules.code(fromFileName: directoryName),
+                files: descriptors,
+                accountID: identity.accountID
+            ))
+        }
+        let candidates = PeachJunkFileRules.candidates(in: snapshots)
+        let partial = failedDirectoryCount > 0
+        let status = partial
+            ? "常规媒体扫描已直接识别，但有 \(failedDirectoryCount) 个目录读取失败；当前覆盖 \(snapshots.count) 个目录、\(fileCount) 个文件，发现 \(candidates.count) 个候选"
+            : "常规媒体扫描已直接识别：\(snapshots.count) 个目录、\(fileCount) 个文件，发现 \(candidates.count) 个候选"
+        return PeachJunkScanResult(
+            candidates: candidates,
+            directoryCount: snapshots.count,
+            fileCount: fileCount,
+            isPartial: partial,
+            source: "常规媒体扫描",
+            startedAt: startedAt,
+            status: status
+        )
     }
 
     /// 纯函数：从目录条目快照中取某番号的候选文件（本目录文件 + 名字含番号的一层子目录文件），与 5.1 远端候选口径一致。
@@ -285,12 +377,17 @@ public actor PeachMediaScanner {
     ) -> [Peach115Entry]? {
         let parentKey = "\(accountID)|\(directoryID)"
         guard let parent = entriesByDirectory[parentKey] else { return nil }
-        var candidates = parent.filter { !$0.isDirectory }
+        // 完整目录快照同时服务垃圾识别；作品资料水化仍只读取原有的 STRM/NFO/图片候选。
+        let artifactExtensions: Set<String> = ["strm", "nfo", "jpg", "jpeg", "png", "webp"]
+        func isArtifact(_ entry: Peach115Entry) -> Bool {
+            !entry.isDirectory && artifactExtensions.contains((entry.name as NSString).pathExtension.lowercased())
+        }
+        var candidates = parent.filter(isArtifact)
         let codeLower = code.lowercased()
         for folder in parent where folder.isDirectory && folder.name.lowercased().contains(codeLower) {
             let folderID = folder.entryID.isEmpty ? folder.id : folder.entryID
             if let child = entriesByDirectory["\(accountID)|\(folderID)"] {
-                candidates.append(contentsOf: child.filter { !$0.isDirectory })
+                candidates.append(contentsOf: child.filter(isArtifact))
             }
         }
         return candidates
@@ -362,8 +459,10 @@ public actor PeachMediaScanner {
         progress: @escaping @Sendable (PeachScanUpdate) -> Void,
         onBatch: (@Sendable ([PeachMediaRecord]) -> Void)? = nil,
         onCloudPrepared: (@Sendable (PeachCloudScanPrepared) async -> Void)? = nil,
+        onJunkResults: (@Sendable (PeachJunkScanResult) async -> Void)? = nil,
         forceFullScan: Bool = false
     ) async throws -> [PeachMediaRecord] {
+        let junkScanStartedAt = Date()
         let store = Peach115AccountStore.shared
         // 115 扫描固定识别 .strm，即使用户自定义的视频扩展名列表里没有 strm，否则 /MOM_STRM 映射单会被扩展名过滤直接吞掉。
         var extensions = Set(config.videoExtensions.map { $0.lowercased() })
@@ -414,7 +513,7 @@ public actor PeachMediaScanner {
         //   只列根目录并处理新增文件夹，旧目录记录复用快照；超时/关闭增量/参数变化时全量对账。
         // 自动附加的 /MOM_STRM 不写进签名：它在首次上传后才出现/变化，不应让整库快照作废重扫全部视频目录。
         let baseSignature = ([userMountSignatureParts.sorted().joined(separator: ","),
-                              "strictMounts=v1",
+                              "strictMounts=v2-junk-full-entries",
                               "\(pageLimit)", "\(maxDepth)", "\(minBytes)",
                               "poster=\(config.artifactConfig.scrapePoster)", "still=\(config.artifactConfig.scrapeStill)",
                               extensions.sorted().joined(separator: ",")]).joined(separator: "|")
@@ -552,7 +651,9 @@ public actor PeachMediaScanner {
                 directoriesQueued: update.directoriesQueued,
                 pages: update.pages,
                 current: update.current,
-                directoriesDiscovered: max(update.directoriesDiscovered, knownFolderKeys.count)
+                directoriesDiscovered: max(update.directoriesDiscovered, knownFolderKeys.count),
+                junkCandidateCount: update.junkCandidateCount,
+                junkScanCompleted: update.junkScanCompleted
             )
             liveSnapshot.update(normalized)
             progress(normalized)
@@ -1127,11 +1228,20 @@ public actor PeachMediaScanner {
         } else {
             persist()
         }
+        let junkRoots = mounts.map { Peach115Mount(accountID: $0.accountID, directoryID: $0.directoryID, name: $0.name) }
+        let junkResult = Self.identifyJunkFiles(
+            entriesByDirectory: entriesByDirectory,
+            roots: junkRoots,
+            failedDirectoryCount: failedDirectories,
+            startedAt: junkScanStartedAt
+        )
+        await onJunkResults?(junkResult)
+        PeachLog("115 常规扫描垃圾识别：目录=\(junkResult.directoryCount) 文件=\(junkResult.fileCount) 候选=\(junkResult.candidates.count) 部分结果=\(junkResult.isPartial)")
         let failedSuffix = failedDirectories > 0 ? " · 失败目录 \(failedDirectories) 个" : ""
         let modeText = incrementalMode ? "增量模式 · 跳过旧目录 \(incrementalSkippedCount) 个" : "全量模式"
         let summaryText = incrementalMode
-            ? "扫描完成（增量）· 跳过旧目录 \(incrementalSkippedCount) 个 · 新增目录 \(max(0, knownFolderKeys.count - initialPending.count)) 个 · 视频 \(finalized.count) 条\(failedSuffix)"
-            : "扫描完成 · 已发现目录 \(knownFolderKeys.count) 个 · 视频 \(finalized.count) 条\(failedSuffix)"
+            ? "扫描完成（增量）· 跳过旧目录 \(incrementalSkippedCount) 个 · 新增目录 \(max(0, knownFolderKeys.count - initialPending.count)) 个 · 视频 \(finalized.count) 条 · 垃圾候选 \(junkResult.candidates.count) 个\(failedSuffix)"
+            : "扫描完成 · 已发现目录 \(knownFolderKeys.count) 个 · 视频 \(finalized.count) 条 · 垃圾候选 \(junkResult.candidates.count) 个\(failedSuffix)"
         PeachLog("115 扫描完成[\(modeText)]：本次处理目录 \(directoriesProcessed) 个（跳过断点 \(directoriesSkipped)，失败跳过 \(failedDirectories)），页 \(totalPages) 页，快照/结果 \(finalized.count) 条，产物齐全 \(finalized.filter(\.scanArtifactsComplete).count) 条")
         emit(PeachScanUpdate(
             found: finalized.count,
@@ -1139,7 +1249,9 @@ public actor PeachMediaScanner {
             directoriesQueued: 0,
             pages: totalPages,
             current: summaryText,
-            directoriesDiscovered: max(knownFolderKeys.count, 1)
+            directoriesDiscovered: max(knownFolderKeys.count, 1),
+            junkCandidateCount: junkResult.candidates.count,
+            junkScanCompleted: true
         ))
         return finalized
     }

@@ -187,6 +187,9 @@ public final class SimWorld: @unchecked Sendable {
                 ("SSNI-003.mp4", false),
                 ("SSNI-003.nfo", false),
                 ("SSNI-003.jpg", false),
+                ("最新地址.txt", false),
+                ("saved.url", false),
+                ("setup.apk", false),
             ]
             let entries = names.enumerated().map { i, pair in
                 Peach115Entry(id: "mix-\(i)", entryID: "mix-\(i)", name: pair.0, isDirectory: false, pickCode: "mixpc\(i)", parentID: cid, fileID: "mix-\(i)", bytes: pair.0.hasSuffix(".mp4") ? 2_000_000_000 : 1024, accountID: "acc-sim")
@@ -209,7 +212,11 @@ public final class SimWorld: @unchecked Sendable {
                 let index = Int(cid.dropFirst(2)) ?? 0
                 let videoName = String(format: "INC-%04d.mp4", index)
                 let entry = Peach115Entry(id: "f-\(index)", entryID: "f-\(index)", name: videoName, isDirectory: false, pickCode: "pc\(index)", parentID: cid, fileID: "f-\(index)", bytes: 2_000_000_000, accountID: "acc-sim")
-                return Peach115BrowsePage(entries: [entry], totalCount: 1, receivedCount: 1, path: "/LTX/INC-\(index)", offset: 0, limit: safeLimit, reachedEnd: true)
+                var entries = [entry]
+                if index == 0 {
+                    entries.append(Peach115Entry(id: "junk-\(index)", entryID: "junk-\(index)", name: "saved.url", isDirectory: false, pickCode: "junkpc\(index)", parentID: cid, fileID: "junk-\(index)", bytes: 128, accountID: "acc-sim"))
+                }
+                return Peach115BrowsePage(entries: entries, totalCount: entries.count, receivedCount: entries.count, path: "/LTX/INC-\(index)", offset: 0, limit: safeLimit, reachedEnd: true)
             }
             return Peach115BrowsePage(entries: [], totalCount: 0, receivedCount: 0, offset: 0, limit: safeLimit, reachedEnd: true)
         }
@@ -285,6 +292,7 @@ public final class SimMetrics: @unchecked Sendable {
     private var uniqueIDs = Set<String>()
     private var lastBatchRecords: [PeachMediaRecord] = []
     private var lastUpdate: PeachScanUpdate?
+    private var junkResult: PeachJunkScanResult?
     private var maxProcessedValue = 0
     private var firstProcessedValue = -1
 
@@ -297,6 +305,16 @@ public final class SimMetrics: @unchecked Sendable {
         maxDiscovered = max(maxDiscovered, update.directoriesDiscovered)
         lastUpdate = update
         lock.unlock()
+    }
+
+    public func recordJunk(_ result: PeachJunkScanResult) {
+        lock.lock()
+        junkResult = result
+        lock.unlock()
+    }
+
+    public var junkSnapshot: PeachJunkScanResult? {
+        lock.lock(); defer { lock.unlock() }; return junkResult
     }
 
     public func batch(_ records: [PeachMediaRecord]) {

@@ -576,6 +576,8 @@ private struct PeachTaskProgressSection: View {
         } else {
             countText = isScanMode ? "已处理 0 / 总数 0" : "已完成 0 / 总数 0 · 失败 0"
         }
+        let junkSuffix = progress.scanJunkCompleted && scanOperation ? " · 垃圾候选 \(progress.scanJunkCandidates)" : ""
+        let displayCountText = countText + junkSuffix
         let fraction: Double
         let totalDirs = max(progress.scanTotal, progress.scanDiscoveredDirectories, progress.scanQueuedDirectories, progress.scanDirectories)
         if (running || paused) && importOperation && progress.total > 0 {
@@ -609,7 +611,7 @@ private struct PeachTaskProgressSection: View {
                     .animation(Motion.control, value: fraction)
                     .accessibilityLabel("任务进度")
                 HStack {
-                    Text(countText)
+                    Text(displayCountText)
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(TextColor.secondary)
                         .lineLimit(1)

@@ -333,9 +333,9 @@ _readme_notes = (ROOT / "README.md").read_text(encoding="utf-8")
 _notes_lines = [l.strip() for l in _readme_notes.splitlines() if l.strip()]
 must(bool(_notes_lines) and _notes_lines[0] == "MOM 0.13.3 更新内容："
      and len([l for l in _notes_lines[1:] if re.match(r"^\d+\.\s", l)]) == 3
-     and "网络波动" in _readme_notes and "误显示为零" in _readme_notes
-     and "旧请求覆盖最新内容" in _readme_notes and "123AV" in _readme_notes
-     and "JavDay" not in _readme_notes,
+     and "常规扫描" in _readme_notes and "单独扫描" in _readme_notes
+     and "增量扫描" in _readme_notes and "多账号" in _readme_notes
+     and "女优库头像" not in _readme_notes,
      "README 更新说明必须只保留当前版本内容（3 条）")
 if _notes_filter.is_file():
     _swiftc = shutil.which("swiftc") or ("/home/user/.local/bin/swiftc" if pathlib.Path("/home/user/.local/bin/swiftc").exists() else None)

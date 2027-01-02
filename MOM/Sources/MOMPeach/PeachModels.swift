@@ -1079,6 +1079,9 @@ public struct PeachPipelineProgress: Equatable, Sendable {
     public var scanDiscoveredDirectories: Int = 0
     public var scanPages: Int = 0
     public var scanCurrent: String = ""
+    /// 常规扫描同次识别出的垃圾候选数；completed 区分“未识别”和“已识别但为 0”。
+    public var scanJunkCandidates: Int = 0
+    public var scanJunkCompleted: Bool = false
     /// 扫描候选中已具备 115 产物、满足刮削配置要求、可直接计入入库的条数。
     public var scanArtifactsReady: Int = 0
     /// 扫描结果暂存（未入库）条数；入库完成后清零。

@@ -56,7 +56,8 @@ struct ScanSimMain {
             let records = try await PeachMediaScanner.shared.scan(
                 config: config,
                 progress: { metrics.progress($0) },
-                onBatch: { metrics.batch($0) }
+                onBatch: { metrics.batch($0) },
+                onJunkResults: { metrics.recordJunk($0) }
             )
             let elapsed = Date().timeIntervalSince(start)
             let snap = metrics.snapshot
@@ -69,6 +70,11 @@ struct ScanSimMain {
             check(metrics.maxDiscoveredValue == 3001, "根目录分页期间已发现目录实时累计到 3001（挂载根 + 3000 子目录，实际 \(metrics.maxDiscoveredValue)）")
             check(snap.batchedRecords == 3000 && snap.uniqueBatchedIDs == 3000, "onBatch 汇总 == 3000 且去重 3000（实际 \(snap.batchedRecords)/\(snap.uniqueBatchedIDs)）")
             check(SimWorld.shared.browseCallCount == 3006, "列目录请求数 == 3006（根 6 页 + 3000 子目录，实际 \(SimWorld.shared.browseCallCount)）")
+            check(metrics.junkSnapshot?.directoryCount == 3001 && metrics.junkSnapshot?.candidates.isEmpty == true,
+                  "常规扫描直接发布垃圾结果：3001 个目录、0 候选，无额外目录扫描")
+            check(snap.last?.junkScanCompleted == true && snap.last?.junkCandidateCount == 0,
+                  "最终进度明确标记垃圾识别完成，即使候选为 0")
+            check(SimWorld.shared.browseCallCount == 3006, "垃圾识别后列目录请求仍为 3006，不重复扫描")
             check(snap.last?.found == 3000, "最后一条进度 found == 3000")
             check(!checkpointExists(), "扫描成功后断点文件已清理")
             check(records.allSatisfy { !$0.name.isEmpty && $0.bytes > 0 }, "记录字段有效（name/bytes 非空）")
@@ -391,7 +397,7 @@ struct ScanSimMain {
 
             SimWorld.shared.configure(.incrementalBase)
             let m1 = SimMetrics()
-            let r1 = try await PeachMediaScanner.shared.scan(config: incConfig, progress: { m1.progress($0) }, onBatch: { m1.batch($0) })
+            let r1 = try await PeachMediaScanner.shared.scan(config: incConfig, progress: { m1.progress($0) }, onBatch: { m1.batch($0) }, onJunkResults: { m1.recordJunk($0) })
             let calls1 = SimWorld.shared.browseCallCount
             check(r1.count == 2 && calls1 == 3, "首次无快照→全量建快照：2 条、列目录 3 次（根 1 + 2 目录，实际 \(calls1)）")
             check(m1.snapshot.batchCount == 2 && m1.snapshot.batchedRecords == 2, "首次全量逐目录回调 2 批 2 条")
@@ -402,25 +408,30 @@ struct ScanSimMain {
             check(((raw1?["version"] as? NSNumber)?.intValue ?? 0) == 2, "目录快照 schema v2（旧配置仍可缺 entriesByDirectory 回退）")
             let entriesRaw1 = raw1?["entriesByDirectory"] as? [String: Any]
             check((entriesRaw1?.count ?? 0) == 3, "目录快照持久化 3 个目录的原始条目（根 + 2 子目录，实际 \(entriesRaw1?.count ?? 0)）")
+            check(m1.junkSnapshot?.candidates.map(\.name) == ["saved.url"], "首次常规扫描直接识别 saved.url")
 
             SimWorld.shared.configure(.incrementalBase)
             let m2 = SimMetrics()
-            let r2 = try await PeachMediaScanner.shared.scan(config: incConfig, progress: { m2.progress($0) }, onBatch: { m2.batch($0) })
+            let r2 = try await PeachMediaScanner.shared.scan(config: incConfig, progress: { m2.progress($0) }, onBatch: { m2.batch($0) }, onJunkResults: { m2.recordJunk($0) })
             let calls2 = SimWorld.shared.browseCallCount
             check(r2.count == 2 && Set(r2.map(\.name)) == ["INC-0000.mp4", "INC-0001.mp4"], "增量无新增：返回快照旧记录 2 条，不丢历史")
             check(calls2 == 1, "增量无新增只列根目录 1 次，旧目录 0 请求（实际 \(calls2)）")
             check(m2.snapshot.batchCount == 0, "增量无新增不产生新 onBatch")
             check(!checkpointExists(), "增量成功后断点已清理")
+            check(calls2 == 1 && m2.junkSnapshot?.candidates.map(\.name) == ["saved.url"],
+                  "旧目录 0 请求时仍从完整快照保留垃圾候选，不需单独重扫")
 
             SimWorld.shared.configure(.incrementalNew)
             let m3 = SimMetrics()
-            let r3 = try await PeachMediaScanner.shared.scan(config: incConfig, progress: { m3.progress($0) }, onBatch: { m3.batch($0) })
+            let r3 = try await PeachMediaScanner.shared.scan(config: incConfig, progress: { m3.progress($0) }, onBatch: { m3.batch($0) }, onJunkResults: { m3.recordJunk($0) })
             let calls3 = SimWorld.shared.browseCallCount
             check(r3.count == 3 && Set(r3.map(\.name)) == ["INC-0000.mp4", "INC-0001.mp4", "INC-0002.mp4"],
                   "根目录新增第 3 个文件夹：旧 2 条保留 + 新 1 条 = 3 条")
             check(calls3 == 2, "增量有新增：只列根目录 1 次 + 新目录 1 次（实际 \(calls3)）")
             check(m3.snapshot.batchCount == 1 && m3.snapshot.batchedRecords == 1 && m3.batchRecordsSnapshot.first?.name == "INC-0002.mp4",
                   "只有新目录的 1 条进入 onBatch 实时分流")
+            check(calls3 == 2 && m3.junkSnapshot?.candidates.map(\.name) == ["saved.url"],
+                  "只读取新增目录后仍保留旧快照垃圾候选")
             let raw3 = catalogRaw()
             check((raw3?["completedKeys"] as? [String])?.count == 3, "快照更新为 3 个已完成目录")
             if let old = fullAt1, let new = rawDouble(raw3?["lastFullScanAt"]) {
@@ -707,15 +718,22 @@ struct ScanSimMain {
             let snapshotRecords = try await PeachMediaScanner.shared.scan(
                 config: snapshotConfig,
                 progress: { snapshotMetrics.progress($0) },
-                onBatch: { snapshotMetrics.batch($0) }
+                onBatch: { snapshotMetrics.batch($0) },
+                onJunkResults: { snapshotMetrics.recordJunk($0) }
             )
             check(snapshotRecords.count == 3 && snapshotRecords.filter(\.scanArtifactsComplete).count == 1,
                   "artifactsMixed 快照：3 条视频、仅 SSNI-001 齐全")
             let cachedEntries = PeachMediaScanner.loadCachedDirectoryEntries()
             let rootKey = "acc-sim|3553222009745835539"
             let rootEntries = cachedEntries[rootKey] ?? []
-            check(rootEntries.count == 5 && rootEntries.allSatisfy { !$0.name.hasSuffix(".mp4") },
-                  "目录条目快照只持久化产物候选 5 条（NFO/封面/剧照），不写入正片视频（实际 \(rootEntries.count)）")
+            check(rootEntries.count == 11 && rootEntries.filter { $0.name.hasSuffix(".mp4") }.count == 3,
+                  "目录条目快照完整保留 11 条：产物、3 条正片及 3 个垃圾线索（实际 \(rootEntries.count)）")
+            check(snapshotMetrics.junkSnapshot?.candidates.count == 3 &&
+                  Set(snapshotMetrics.junkSnapshot?.candidates.map(\.name) ?? []).isSuperset(of: ["最新地址.txt", "saved.url", "setup.apk"]),
+                  "常规扫描同次识别 3 个垃圾候选，保护正片与作品资料")
+            check(snapshotMetrics.junkSnapshot?.candidates.allSatisfy { $0.accountID == "acc-sim" } == true,
+                  "垃圾候选保留所属 115 账号，供删除前按账号复核")
+            check(SimWorld.shared.browseCallCount == 1, "垃圾识别复用同次目录结果，未增加任何请求")
             let nfoEntry = rootEntries.first { $0.name == "SSNI-001.nfo" }
             let posterEntry = rootEntries.first { $0.name == "SSNI-001.jpg" }
             let stillEntry = rootEntries.first { $0.name == "SSNI-001-1.jpg" }
@@ -728,8 +746,8 @@ struct ScanSimMain {
                 code: "SSNI-001"
             ) ?? []
             let candidateNames = Set(candidates.map(\.name))
-            check(candidateNames.isSuperset(of: ["SSNI-001.nfo", "SSNI-001.jpg", "SSNI-001-1.jpg"]),
-                  "快照候选文件包含齐全条目的 NFO/封面/剧照（实际 \(candidateNames.sorted())）")
+            check(candidateNames == Set(["SSNI-001.nfo", "SSNI-001.jpg", "SSNI-001-1.jpg", "SSNI-003.nfo", "SSNI-003.jpg"]),
+                  "完整快照下水化仍只选目录内 NFO/图片，不混入正片和垃圾附件（实际 \(candidateNames.sorted())）")
             var incomplete = snapshotRecords.first { $0.name == "SSNI-002.mp4" }!
             var complete = snapshotRecords.first { $0.name == "SSNI-001.mp4" }!
             incomplete.scanArtifactsComplete = false
@@ -860,9 +878,44 @@ struct ScanSimMain {
             check(pruned == 0 && store.items.count == 1, "已入库条目不被未刮削清理误删")
         }
 
+        // 用例 13：垃圾结果扫描意图归属 + 当前挂载树可达性
+        await MainActor.run {
+            print("\n[Case 13] junkResultOwnership：旧扫描迟到不覆盖 + 移除不可达旧目录")
+            let junkStore = PeachJunkFileStore.shared
+            func result(_ source: String, startedAt: Date) -> PeachJunkScanResult {
+                PeachJunkScanResult(candidates: [], directoryCount: 1, fileCount: 0, isPartial: false, source: source, startedAt: startedAt, status: source)
+            }
+            junkStore.replace(with: result("较新独立扫描", startedAt: Date(timeIntervalSince1970: 200)))
+            junkStore.replace(with: result("较旧常规扫描", startedAt: Date(timeIntervalSince1970: 100)))
+            check(junkStore.source == "较新独立扫描", "旧常规扫描晚完成不得覆盖较新独立扫描")
+            junkStore.clear()
+            junkStore.replace(with: result("清空后的旧任务", startedAt: Date(timeIntervalSinceNow: -1000)))
+            check(junkStore.result == nil, "用户清空或开始新任务后，旧任务迟到结果不得复活")
+
+            let rootKey = "acc-prune|root"
+            let entries: [String: [Peach115Entry]] = [
+                rootKey: [
+                    Peach115Entry(id: "d1", entryID: "d1", name: "ABC-001", isDirectory: true, parentID: "root", bytes: 0, accountID: "acc-prune"),
+                    Peach115Entry(id: "d2", entryID: "d2", name: "ABC-002", isDirectory: true, parentID: "root", bytes: 0, accountID: "acc-prune"),
+                ],
+                "acc-prune|d1": [Peach115Entry(id: "101", entryID: "101", name: "saved.url", isDirectory: false, parentID: "d1", bytes: 128, accountID: "acc-prune")],
+                "acc-prune|d2": [Peach115Entry(id: "102", entryID: "102", name: "old.url", isDirectory: false, parentID: "d2", bytes: 128, accountID: "acc-prune")],
+            ]
+            // 当前根目录只剩 d1；d2 仅是旧快照残留，不应进入候选。
+            var current = entries
+            current[rootKey] = entries[rootKey]?.filter { $0.entryID == "d1" }
+            let pruned = PeachMediaScanner.identifyJunkFiles(
+                entriesByDirectory: current,
+                roots: [Peach115Mount(accountID: "acc-prune", directoryID: "root", name: "LTX", path: "/LTX")]
+            )
+            check(pruned.directoryCount == 2 && pruned.candidates.map(\.name) == ["saved.url"],
+                  "垃圾结果只覆盖当前挂载树，可达目录保留、不可达旧目录剔除")
+            junkStore.clear()
+        }
+
         print("\nPeakRSS(end): \(peakRSSKB()) KB")
         if failures.isEmpty {
-            print("RESULT: PASS — 13 个用例全部通过，0 挂起 / 0 崩溃 / 0 断言失败")
+            print("RESULT: PASS — 14 个用例全部通过，0 挂起 / 0 崩溃 / 0 断言失败")
             exit(0)
         } else {
             print("RESULT: FAIL — \(failures.count) 项失败：")

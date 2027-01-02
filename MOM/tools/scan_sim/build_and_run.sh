@@ -15,7 +15,10 @@ swiftc -swift-version 5 -O -parse-as-library \
   "$MOM/Sources/MOMPeach/PeachModels.swift" \
   "$MOM/Sources/MOMPeach/PeachCodeRules.swift" \
   "$MOM/Sources/MOMPeach/PeachFilenameCodeRules.swift" \
+  "$MOM/Sources/MOMPeach/PeachJunkFileRules.swift" \
+  "$MOM/Sources/MOMPeach/PeachJunkFileStore.swift" \
   "$MOM/Sources/MOMPeach/Peach115ListRateState.swift" \
+  "$MOM/Sources/MOMPeach/Peach115UploadPolicy.swift" \
   "$MOM/Sources/MOMPeach/Peach115DownurlBatchPlanner.swift" \
   "$MOM/Sources/MOMPeach/Peach115OnlineArtifactSource.swift" \
   "$MOM/Sources/MOMPeach/PeachMediaScanner.swift" \

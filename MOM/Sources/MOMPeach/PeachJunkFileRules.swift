@@ -23,16 +23,18 @@ public struct PeachJunkDirectorySnapshot: Equatable, Sendable {
     public var path: String
     public var releaseCode: String
     public var files: [PeachJunkFileDescriptor]
+    public var accountID: String
 
-    public init(directoryID: String, path: String, releaseCode: String = "", files: [PeachJunkFileDescriptor]) {
+    public init(directoryID: String, path: String, releaseCode: String = "", files: [PeachJunkFileDescriptor], accountID: String = "") {
         self.directoryID = directoryID
         self.path = path
         self.releaseCode = releaseCode
         self.files = files
+        self.accountID = accountID
     }
 }
 
-public struct PeachJunkFileCandidate: Identifiable, Equatable, Sendable {
+public struct PeachJunkFileCandidate: Identifiable, Equatable, Sendable, Codable {
     public var id: String
     public var fileID: String
     public var parentID: String
@@ -41,8 +43,9 @@ public struct PeachJunkFileCandidate: Identifiable, Equatable, Sendable {
     public var bytes: UInt64
     public var score: Int
     public var reasons: [String]
+    public var accountID: String
 
-    public init(id: String, fileID: String, parentID: String, name: String, directoryPath: String, bytes: UInt64, score: Int, reasons: [String]) {
+    public init(id: String, fileID: String, parentID: String, name: String, directoryPath: String, bytes: UInt64, score: Int, reasons: [String], accountID: String = "") {
         self.id = id
         self.fileID = fileID
         self.parentID = parentID
@@ -51,11 +54,35 @@ public struct PeachJunkFileCandidate: Identifiable, Equatable, Sendable {
         self.bytes = bytes
         self.score = score
         self.reasons = reasons
+        self.accountID = accountID
     }
 
     /// 60 分以上仍需用户手动选择；分数只区分证据强度，不代表自动删除授权。
     public var requiresReview: Bool { score < PeachJunkFileRules.highConfidenceThreshold }
     public var isDeletable: Bool { PeachJunkFileRules.isDeletableIdentifier(fileID) }
+}
+
+/// 常规媒体扫描与单独垃圾扫描共用的结果快照。只保存识别证据，不代表任何删除授权。
+public struct PeachJunkScanResult: Codable, Equatable, Sendable {
+    public var candidates: [PeachJunkFileCandidate]
+    public var directoryCount: Int
+    public var fileCount: Int
+    public var isPartial: Bool
+    public var source: String
+    public var startedAt: Date
+    public var completedAt: Date
+    public var status: String
+
+    public init(candidates: [PeachJunkFileCandidate], directoryCount: Int, fileCount: Int, isPartial: Bool, source: String, startedAt: Date = Date(), completedAt: Date = Date(), status: String) {
+        self.candidates = candidates
+        self.directoryCount = directoryCount
+        self.fileCount = fileCount
+        self.isPartial = isPartial
+        self.source = source
+        self.startedAt = startedAt
+        self.completedAt = completedAt
+        self.status = status
+    }
 }
 
 /// 独立 Swift 规则实现：吸收老司机的附件分类与 Peach 的保守评分思想，不执行上游代码。
@@ -94,7 +121,7 @@ public enum PeachJunkFileRules {
     private static let promoFiller = regex(#"(?:免费\d*禁|免费|免費|手游|手遊|成人遊?戲|成人游戏|下载安装|安装|安裝|访问|訪問)"#)
     private static let promoDirectory = regex(#"(?:論壇文宣|论坛文宣|宣傳文本|宣传文本|文宣|宣傳|一键约炮|一鍵約炮|全国外围|聊天室|免费体验|限时免费|第一会所宣传|第一會所宣傳)"#)
     private static let directoryPack = regex(#"[a-z0-9][a-z0-9-]{1,30}\.[a-z]{2,10}[-_ ]+\[?[a-z]{2,6}-?\d{2,5}"#)
-    private static let artworkName = regex(#"^(?:poster|fanart|thumb|cover|folder|landscape|backdrop|clearlogo|clearart)(?:[-_ ]?\d+)?$"#)
+    private static let artworkName = regex(#"^(?:poster|fanart|fans|thumb|cover|folder|landscape|backdrop|clearlogo|clearart)(?:[-_ ]?\d+)?$"#)
     private static let shotTail = regex(#"[-_. ]?(?:s|t|pl|ps|thumb|poster|cover|fanart|big|small)$"#)
     private static let discTail = regex(#"[-_. ]?(?:bd|bdmv|bdiso|bdrip|dvd|dvdiso|iso|uhd|fhd|hd)$"#)
     private static let partMark = regex(#"(?:(?:cd|part|pt|disc|disk|dvd|vol)[-_ ]?\d{1,2}|[-_ ]\d{1,2}|\(\d+\))$"#)
@@ -179,7 +206,8 @@ public enum PeachJunkFileRules {
                     directoryPath: directory.path,
                     bytes: fact.descriptor.bytes,
                     score: assessment.score,
-                    reasons: assessment.reasons
+                    reasons: assessment.reasons,
+                    accountID: directory.accountID
                 ))
             }
         }
