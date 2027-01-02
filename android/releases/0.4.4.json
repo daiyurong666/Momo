@@ -8,29 +8,36 @@
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://aka.doubaocdn.com/s/r2NUaJV4JQ",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
       "sha256": "dcfdf4913ed8a349a6d0484f8ab220ee79155cce36d4c2609905d8f3d079fd80"
     },
     {
       "name": "MOM-Android-0.4.4-debug.apk",
-      "url": "https://aka.doubaocdn.com/s/7JC3u5zqof",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-debug.apk",
       "sha256": "bf43ea51ded2cb09d5f1fef3ed00d876bd090fce0ab5779d8b5c5977d295256e"
     },
     {
       "name": "MOM-Android-0.4.4-source.zip",
-      "url": "https://aka.doubaocdn.com/s/JeV4F1yNgW",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-source.zip",
       "sha256": "c17e33723c0a8b6d0d9256c5c24af5e85c067673504e1dd258ea31f726b2e00e",
       "extract_member": false
     },
     {
       "name": "MOM-Android-0.4.4-BUILD_REPORT.md",
-      "url": "https://aka.doubaocdn.com/s/1bcLUHP46M",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-BUILD_REPORT.md",
       "sha256": "547e06fb3d55b6c8f04f0cacc202b525d2043f7f5452534829c49dee1c95da09"
     },
     {
       "name": "MOM-Android-0.4.4-SHA256SUMS.txt",
-      "url": "https://aka.doubaocdn.com/s/i6O59Vl7jZ",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-SHA256SUMS.txt",
       "sha256": "82bc5177803a933d563d07c6a0174fd0511088be36b209deb8709319d552f678"
     }
-  ]
+  ],
+  "source_sync": {
+    "source_asset": "MOM-Android-0.4.4-source.zip",
+    "trees": {
+      "MOM-Android": "android/UiUiShell",
+      "UiUi": "android/UiUi"
+    }
+  }
 }
