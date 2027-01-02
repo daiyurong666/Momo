@@ -21,6 +21,8 @@ class AsyncImageDecoder {
         uint64_t sequence = 0;
         std::string key;
         std::shared_ptr<const uiui::Image> image;
+        // 图片引用在首次投递后会释放，但解码成功事实必须保留给尚未轮询的页面。
+        bool succeeded = false;
     };
 
     static AsyncImageDecoder &shared();
@@ -43,10 +45,14 @@ class AsyncImageDecoder {
     /** 主线程：取回 sequence 大于 cursor 的完成结果（多页面共享同一解码器，各自独立消费），并写入 LRU 缓存。 */
     std::vector<Completed> drain(uint64_t &cursor);
 
+    /** 主线程：系统内存告急时释放可再生像素缓存，不降低解码尺寸或材质质量。 */
+    void trimMemory();
+
     /** 仍有排队/进行中/待取回的任务。 */
     bool hasOutstanding() const;
 
     private:
+    friend class AsyncImageDecoderTestPeer;
     AsyncImageDecoder();
     ~AsyncImageDecoder();
     AsyncImageDecoder(const AsyncImageDecoder &) = delete;

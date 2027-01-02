@@ -21,22 +21,17 @@ class MOMCloudClient(context: Context) {
     fun health(): JSONObject = getJson("/api/health", timeoutMs = 6000)
 
     /**
-     * MOM-Cloud 快闪随机池（0.12.4 云端聚合）：
-     *  - [client] 为匿名安装级 ID，云端据此维护已看集合；
-     *  - [seenIds] 作为无状态兜底一并上报，避免换设备/清 KV 后立刻重复；
-     *  - 返回体字段：items / total / seen / exhausted / source_blocked。
+     * MOM-Cloud 快闪随机池：请求字段与 iOS FlashCloudRandomService 完全一致。
+     * 已看集合由云端按匿名 client 维护，本机只负责持久化 PeachFlashSeenIDs 作为 Feed 去重依据。
      */
     fun flashRandom(
         client: String,
-        seenIds: Collection<Int> = emptyList(),
-        limit: Int = 40,
+        limit: Int = 24,
         timeoutMs: Int = 18000,
     ): JSONObject {
         val params = ArrayList<String>()
+        params.add("client=${encode(client)}")
         params.add("limit=${limit.coerceIn(1, 60)}")
-        if (client.isNotBlank()) params.add("client=${encode(client)}")
-        val seen = seenIds.filter { it > 0 }.takeLast(120).joinToString(",")
-        if (seen.isNotEmpty()) params.add("seen=${encode(seen)}")
         return getJson("/api/flash/random?${params.joinToString("&")}", timeoutMs)
     }
 

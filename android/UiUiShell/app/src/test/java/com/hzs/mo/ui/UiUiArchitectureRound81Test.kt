@@ -50,7 +50,7 @@ class UiUiArchitectureRound81Test {
         val discover = cpp("DiscoverSubscriptionPages.cpp")
         for (needle in listOf(
             "makePageBadgeView", "attachCardTap", "zoomStageAnchors", "stageScrollOffsets",
-            "momui::animatePageInFromSource(page, container, *zoomAnchor, 0.0)",
+            "momui::animatePageInFromSource(page, container, zoomAnchor->rect",
             "momui::animatePageOutToSource(outgoingScroll, page, localAnchor",
             "convertPointFromSuperview", "owner->insertSubview(scroll, 0)"
         )) {
@@ -60,6 +60,10 @@ class UiUiArchitectureRound81Test {
             discover.split("attachCardTap(card,").size - 1 >= 16)
         assertEquals("发现页和订阅页都必须保留旧详情并执行 zoom 返回", 2,
             discover.split("momui::animatePageOutToSource(outgoingScroll, page, localAnchor").size - 1)
+        assertEquals("发现页和订阅页都必须接入左缘交互返回", 2,
+            discover.split("momui::InteractiveEdgeBackController::attach(page").size - 1)
+        assertTrue("订阅 zoom 锚点必须与转场统一使用父视图坐标",
+            discover.split("pageRectOfViewInContainer(source, container, rect)").size - 1 >= 2)
         assertFalse("玻璃卡内部角标不得再嵌套 makePageGlassCard(11.0, false)",
             discover.contains("const auto pill = makePageGlassCard(11.0, false);"))
         assertFalse("玻璃卡内部操作胶囊不得再嵌套 makePageGlassCard(12.0",

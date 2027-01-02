@@ -6,6 +6,7 @@ import com.hzs.mo.domain.flash.FlashAVScanParser
 import com.hzs.mo.domain.flash.FlashContentFilter
 import com.hzs.mo.domain.flash.FlashParser
 import com.hzs.mo.domain.model.FlashAVScanResult
+import com.hzs.mo.domain.model.FlashCloudRandomPage
 import com.hzs.mo.domain.model.FlashFeedSnapshot
 import com.hzs.mo.domain.model.FlashFilterCacheEntry
 import com.hzs.mo.domain.model.FlashItem
@@ -52,12 +53,6 @@ class FlashRepositoryImpl @Inject constructor(
                 cloudPrefs.edit().putString(KEY_FLASH_CLOUD_CLIENT, id).apply()
             }
     }
-    private val cloudSeenIds = LinkedHashSet<Int>()
-
-    /** 云端快闪池熔断截止时间：源站拒绝机房出口或连续失败时先走本机直连，避免每次翻页白等。 */
-    @Volatile
-    private var cloudFlashBlockedUntilMs: Long = 0L
-
     private val thumbCache = object : LinkedHashMap<String, ByteArray>(0, 0.75f, true) {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, ByteArray>?): Boolean = size > 48
     }
@@ -69,62 +64,76 @@ class FlashRepositoryImpl @Inject constructor(
     // ---- 网络 ----
 
     /**
-     * 快闪分页：Cloud 开启时优先请求 `/api/flash/random`（对齐 MOM-Cloud 0.12.4 的跨区域聚合池），
-     * 云端熔断/空池/失败时无感回退本机直连；两条通道都输出同一种 [FlashItem]，上层过滤逻辑不变。
+     * 本机榜单只负责指定页解析；Cloud 随机由 FeedEngine 显式选择，避免刷新时误重置云端游标。
      * 本机直连对瞬时网络错误再重试一次，减少 VPN 抖动导致的「网络请求失败」。
      */
     override suspend fun fetchPage(page: Int): List<FlashItem> = withContext(Dispatchers.IO) {
-        if (page <= BASE_PAGE) cloudSeenIds.clear()
-        if (cloudClient.enabled && System.currentTimeMillis() >= cloudFlashBlockedUntilMs) {
-            val cloudItems = try {
-                fetchCloudPage()
-            } catch (_: Exception) {
-                cloudFlashBlockedUntilMs = System.currentTimeMillis() + CLOUD_FAILURE_COOLDOWN_MS
-                emptyList()
-            }
-            if (cloudItems.isNotEmpty()) return@withContext cloudItems
-        }
         fetchDirectPage(page)
     }
 
-    private fun fetchCloudPage(): List<FlashItem> {
-        val root = cloudClient.flashRandom(cloudClientId, cloudSeenIds.toList(), limit = 60)
-        if (root.optBoolean("source_blocked", false)) {
-            cloudFlashBlockedUntilMs = System.currentTimeMillis() + CLOUD_BLOCKED_COOLDOWN_MS
-            return emptyList()
-        }
-        val array = root.optJSONArray("items")
-        if (array == null || array.length() == 0) {
-            cloudFlashBlockedUntilMs = System.currentTimeMillis() + CLOUD_EMPTY_COOLDOWN_MS
-            return emptyList()
-        }
-        val result = ArrayList<FlashItem>(array.length())
-        for (i in 0 until array.length()) {
-            val obj = array.optJSONObject(i) ?: continue
-            val videoUrl = obj.optString("video_url").trim()
-            if (videoUrl.isEmpty()) continue
-            val id = obj.optInt("id", 0)
-            if (id <= 0) continue
-            val item = FlashItem(
-                id = id,
-                urlCode = optionalText(obj.optString("url_code")),
-                videoUrl = videoUrl,
-                thumbUrl = optionalText(obj.optString("thumb_url")),
-                duration = obj.optInt("duration", 0),
-                account = optionalText(obj.optString("account")),
-                animeTitle = optionalText(obj.optString("anime_title")),
-                views = obj.optInt("views", 0),
-                favorites = obj.optInt("favorites", 0),
+    override fun cloudRandomEnabled(): Boolean = cloudClient.enabled && !cloudCircuitShouldSkip()
+
+    /** 对齐 iOS FlashCloudRandomService.fetch：24 条由调用方传入，源站受限立即熔断 120 秒。 */
+    override suspend fun fetchCloudRandom(limit: Int): FlashCloudRandomPage = withContext(Dispatchers.IO) {
+        if (cloudCircuitShouldSkip()) return@withContext FlashCloudRandomPage(emptyList(), exhausted = true)
+        try {
+            val root = cloudClient.flashRandom(cloudClientId, limit = limit)
+            if (root.optBoolean("source_blocked", false)) {
+                recordCloudFailure(CLOUD_SOURCE_BLOCKED_COOLDOWN_MS, threshold = 1)
+                return@withContext FlashCloudRandomPage(emptyList(), exhausted = true)
+            }
+            recordCloudSuccess()
+            val array = root.optJSONArray("items") ?: JSONArray()
+            val result = ArrayList<FlashItem>(array.length())
+            for (i in 0 until array.length()) {
+                val obj = array.optJSONObject(i) ?: continue
+                val videoUrl = obj.optString("video_url").trim()
+                if (videoUrl.isEmpty()) continue
+                val id = obj.optInt("id", 0)
+                if (id <= 0) continue
+                result.add(FlashItem(
+                    id = id,
+                    urlCode = optionalText(obj.optString("url_code")),
+                    videoUrl = videoUrl,
+                    thumbUrl = optionalText(obj.optString("thumb_url")),
+                    duration = obj.optInt("duration", 0),
+                    account = optionalText(obj.optString("account")),
+                    animeTitle = optionalText(obj.optString("anime_title")),
+                    views = obj.optInt("views", 0),
+                    favorites = obj.optInt("favorites", 0),
+                ))
+            }
+            FlashCloudRandomPage(
+                items = result,
+                exhausted = root.optBoolean("exhausted", false),
+                reset = root.optBoolean("reset", false),
             )
-            result.add(item)
-            cloudSeenIds.add(id)
+        } catch (error: Exception) {
+            recordCloudFailure(CLOUD_FAILURE_COOLDOWN_MS, threshold = 2)
+            throw error
         }
-        while (cloudSeenIds.size > 180) {
-            val first = cloudSeenIds.firstOrNull() ?: break
-            cloudSeenIds.remove(first)
+    }
+
+    @Synchronized
+    private fun cloudCircuitShouldSkip(): Boolean =
+        System.currentTimeMillis() < cloudPrefs.getLong(KEY_CIRCUIT_UNTIL, 0L)
+
+    @Synchronized
+    private fun recordCloudSuccess() {
+        cloudPrefs.edit().putInt(KEY_CIRCUIT_FAILURES, 0).putLong(KEY_CIRCUIT_UNTIL, 0L).apply()
+    }
+
+    @Synchronized
+    private fun recordCloudFailure(cooldownMs: Long, threshold: Int) {
+        val failures = cloudPrefs.getInt(KEY_CIRCUIT_FAILURES, 0) + 1
+        val editor = cloudPrefs.edit()
+        if (failures >= threshold) {
+            editor.putInt(KEY_CIRCUIT_FAILURES, 0)
+                .putLong(KEY_CIRCUIT_UNTIL, System.currentTimeMillis() + cooldownMs)
+        } else {
+            editor.putInt(KEY_CIRCUIT_FAILURES, failures)
         }
-        cloudFlashBlockedUntilMs = 0L
-        return result
+        editor.apply()
     }
 
     private fun fetchDirectPage(page: Int): List<FlashItem> {
@@ -341,7 +350,7 @@ class FlashRepositoryImpl @Inject constructor(
             if (!snapshotFile.exists()) return@withContext null
             val root = JSONObject(snapshotFile.readText(Charsets.UTF_8))
             val schema = root.optInt("schemaVersion", -1)
-            val nextPage = root.optInt("nextPage", BASE_PAGE)
+            val nextPage = root.optInt("nextPage", 6) // 仅解析旧快照字段；新随机队列不读取它。
             val savedAt = root.optLong("savedAtMs", 0L)
             val array = root.optJSONArray("items") ?: JSONArray()
             val items = ArrayList<FlashItem>(array.length())
@@ -401,16 +410,20 @@ class FlashRepositoryImpl @Inject constructor(
             if (!filterCacheFile.exists()) return@withContext emptyMap()
             val root = JSONObject(filterCacheFile.readText(Charsets.UTF_8))
             val result = HashMap<String, FlashFilterCacheEntry>()
+            val cutoff = System.currentTimeMillis() - FILTER_CACHE_TTL_MS
             val keys = root.keys()
             while (keys.hasNext()) {
                 val code = keys.next()
                 val obj = root.optJSONObject(code) ?: continue
-                result[code] = FlashFilterCacheEntry(
+                val entry = FlashFilterCacheEntry(
                     blocked = obj.optBoolean("blocked", false),
                     checkedAtMs = obj.optLong("checkedAtMs", 0L),
                 )
+                if (entry.checkedAtMs >= cutoff) result[code] = entry
             }
-            result
+            result.entries.sortedByDescending { it.value.checkedAtMs }
+                .take(FILTER_CACHE_MAX_ENTRIES)
+                .associate { it.key to it.value }
         } catch (_: Exception) {
             emptyMap()
         }
@@ -419,16 +432,47 @@ class FlashRepositoryImpl @Inject constructor(
     override suspend fun saveFilterCache(cache: Map<String, FlashFilterCacheEntry>) = withContext(Dispatchers.IO) {
         try {
             val root = JSONObject()
-            for ((code, entry) in cache) {
+            val entries = if (cache.size > FILTER_CACHE_MAX_ENTRIES) {
+                cache.entries.sortedByDescending { it.value.checkedAtMs }.take(FILTER_CACHE_MAX_ENTRIES * 3 / 4)
+            } else {
+                cache.entries.toList()
+            }
+            for (entry in entries) {
+                val code = entry.key
+                val value = entry.value
                 root.put(code, JSONObject().apply {
-                    put("blocked", entry.blocked)
-                    put("checkedAtMs", entry.checkedAtMs)
+                    put("blocked", value.blocked)
+                    put("checkedAtMs", value.checkedAtMs)
                 })
             }
             writeAtomically(filterCacheFile, root.toString())
         } catch (_: Exception) {
             // 同上：缓存写失败可忽略。
         }
+    }
+
+    override suspend fun loadSeenIds(): List<Int> = withContext(Dispatchers.IO) {
+        val raw = cloudPrefs.getString(KEY_SEEN_IDS, "[]").orEmpty()
+        runCatching {
+            val array = JSONArray(raw)
+            val result = LinkedHashSet<Int>()
+            for (index in 0 until array.length()) {
+                val id = array.optInt(index, 0)
+                if (id > 0) result.add(id)
+            }
+            result.toList().takeLast(SEEN_IDS_LIMIT)
+        }.getOrDefault(emptyList())
+    }
+
+    override suspend fun saveSeenIds(ids: List<Int>) = withContext(Dispatchers.IO) {
+        val array = JSONArray()
+        val unique = LinkedHashSet<Int>()
+        ids.filter { it > 0 }.forEach { id ->
+            unique.remove(id)
+            unique.add(id)
+        }
+        unique.toList().takeLast(SEEN_IDS_LIMIT).forEach { array.put(it) }
+        cloudPrefs.edit().putString(KEY_SEEN_IDS, array.toString()).apply()
     }
 
     private fun writeAtomically(target: File, text: String) {
@@ -469,12 +513,16 @@ class FlashRepositoryImpl @Inject constructor(
         const val KEY_FAVORITE_IDS = "favorite_ids"
         const val KEY_AUTO_REFRESH_HOURS = "PeachFlashAutoRefreshHoursKey"
         const val KEY_LAST_AUTO_REFRESH_AT = "last_auto_refresh_at_ms"
-        const val BASE_PAGE = 6
         const val PREFS_FLASH_CLOUD = "mom_flash_cloud"
         const val KEY_FLASH_CLOUD_CLIENT = "client_id"
-        const val CLOUD_BLOCKED_COOLDOWN_MS = 5 * 60 * 1000L
-        const val CLOUD_EMPTY_COOLDOWN_MS = 60 * 1000L
-        const val CLOUD_FAILURE_COOLDOWN_MS = 30 * 1000L
+        const val KEY_SEEN_IDS = "PeachFlashSeenIDs"
+        const val KEY_CIRCUIT_FAILURES = "flash.random.failures"
+        const val KEY_CIRCUIT_UNTIL = "flash.random.until"
+        const val SEEN_IDS_LIMIT = 3_500
+        const val FILTER_CACHE_TTL_MS = 24L * 60L * 60L * 1000L
+        const val FILTER_CACHE_MAX_ENTRIES = 2_000
+        const val CLOUD_SOURCE_BLOCKED_COOLDOWN_MS = 120_000L
+        const val CLOUD_FAILURE_COOLDOWN_MS = 90_000L
         const val DESKTOP_USER_AGENT =
             "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) " +
                 "Version/17.0 Safari/605.1.15"

@@ -116,7 +116,7 @@ object JavPlaybackSource {
             val resolved = runCatching { URL(URL(url), candidate).toString() }.getOrNull() ?: continue
             val lower = resolved.lowercase(Locale.ROOT)
             if (!lower.startsWith("http://") && !lower.startsWith("https://")) continue
-            if (lower.contains("preview") || lower.contains("sample") || lower.contains("/trailer")) continue
+            if (JavStreamFilter.isAdOrPreview(resolved, candidate)) continue
             val pathOnly = lower.substringBefore('?').substringBefore('#')
             val pngContainer = pathOnly.endsWith(".png") &&
                 (lower.contains("javplaypro") || pathOnly.contains("/sp/"))
@@ -208,7 +208,14 @@ object JavPlaybackSource {
                 }
                 val lower = resolved.lowercase(Locale.ROOT)
                 if (!lower.startsWith("http://") && !lower.startsWith("https://")) continue
-                if (lower.endsWith(".jpg") || lower.endsWith(".jpeg") || lower.endsWith(".png") || lower.endsWith(".webp")) continue
+                val pathOnly = lower.substringBefore('?').substringBefore('#')
+                val pngContainer = (pathOnly.endsWith(".png") || pathOnly.endsWith(".jplp") || pathOnly.endsWith(".jpvr")) &&
+                    (lower.contains("javplaypro") || pathOnly.contains("/sp/") ||
+                        entry.optString("container").equals("jplp", true))
+                if (JavStreamFilter.isAdOrPreview(resolved, rawUrl)) continue
+                if (pathOnly.endsWith(".jpg") || pathOnly.endsWith(".jpeg") || pathOnly.endsWith(".gif") ||
+                    pathOnly.endsWith(".webp") || (pathOnly.endsWith(".png") && !pngContainer)
+                ) continue
                 if (resolved !in candidates) candidates.add(resolved)
                 if (candidates.size >= 8) break
             }

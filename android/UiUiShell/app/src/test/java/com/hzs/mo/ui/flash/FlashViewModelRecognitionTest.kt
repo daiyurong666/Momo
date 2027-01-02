@@ -13,6 +13,7 @@ import com.hzs.mo.testing.FakeFlashSearchRepository
 import com.hzs.mo.testing.FakeSettingsRepository
 import com.hzs.mo.testing.MainDispatcherRule
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -110,7 +111,8 @@ class FlashViewModelRecognitionTest {
     @Before
     fun setUp() {
         flashRepository = FakeFlashRepository().apply {
-            pages[6] = listOf(item())
+            // FlashFeedEngine 使用 iOS 的 1...10 随机页队列，夹具必须覆盖整个队列。
+            for (page in 1..10) pages[page] = listOf(item())
         }
         searchRepository = FakeFlashSearchRepository().apply {
             ltxResult = listOf(ltxItem())
@@ -122,6 +124,7 @@ class FlashViewModelRecognitionTest {
             searchRepository = searchRepository,
             settingsRepository = FakeSettingsRepository(),
             clipboard = clipboard,
+            engineDispatcher = Dispatchers.Main,
         )
         viewModel.imageListener = { key, bytes -> pushedImages.add(key to bytes) }
     }

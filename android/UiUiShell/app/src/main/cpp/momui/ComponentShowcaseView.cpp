@@ -440,7 +440,7 @@ ComponentShowcaseView::ComponentShowcaseView() {
     // 13. Static capability rows for the remaining animators/effects (all compiled and unit-tested;
     //     transitions are driven by controller transitions, press/pull/droplet by gesture playback).
     auto motionNote = makeLabel(
-        "GlassPressEffect 0.965 · GlassPullStretch 0.16 · DropletMorph SDF · "
+        "GlassPressEffect 0.96 · GlassPullStretch 0.16 · DropletMorph SDF · "
         "MenuPresentationAnimator 0.24s · SweepTransitionAnimator 0.48s · ZoomTransitionController 0.42s",
         12.0,
         uiui::FontWeight::Regular,

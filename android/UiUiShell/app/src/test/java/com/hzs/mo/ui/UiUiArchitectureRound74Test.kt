@@ -179,7 +179,7 @@ class UiUiArchitectureRound74Test {
         for (needle in listOf("kMinimumRecomputeInterval", "scrollActive_", "animationActive_", "generation_")) {
             assertContains("GlassEnvironment.cpp", needle, envCpp)
         }
-        for (needle in listOf("class GlassPressEffect", "kPressedScale = 0.965", "kRestScale = 1.0",
+        for (needle in listOf("class GlassPressEffect", "kPressedScale = 0.96", "kRestScale = 1.0",
             "motion::press()", "void setPressed", "void reset()")) {
             assertContains("GlassPressEffect.h", needle, momui("GlassPressEffect.h").readText())
         }

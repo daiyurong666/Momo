@@ -1,9 +1,13 @@
 package com.hzs.mo.domain.flash
 
+import com.hzs.mo.domain.model.FlashCloudRandomPage
 import com.hzs.mo.domain.model.FlashFeedSnapshot
 import com.hzs.mo.domain.model.FlashFilterCacheEntry
 import com.hzs.mo.domain.model.FlashItem
 import com.hzs.mo.testing.FakeFlashRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -13,9 +17,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.random.Random
 
-/** FlashFeedEngine：分页过滤、动漫元数据补判、快照恢复、刷新的行为测试（等价 MOM FlashFeedStore）。 */
+/** FlashFeedEngine 行为测试，契约来源为 ios_ref_013/MOMFlash/FlashFeedStore.swift。 */
+@OptIn(ExperimentalCoroutinesApi::class)
 class FlashFeedEngineTest {
-
     private val now = 1_000_000_000_000L
 
     private fun item(
@@ -24,310 +28,330 @@ class FlashFeedEngineTest {
         urlCode: String? = "code$id",
         animeTitle: String? = null,
         account: String? = "acc",
-    ) = FlashItem(
-        id = id,
-        urlCode = urlCode,
-        videoUrl = "https://video.twimg.com/$id.mp4",
-        thumbUrl = "https://pbs.twimg.com/$id.jpg",
-        duration = duration,
-        account = account,
-        animeTitle = animeTitle,
-        views = 0,
-        favorites = 0,
-    )
+    ) = FlashItem(id, urlCode, "https://video.twimg.com/$id.mp4", "https://pbs.twimg.com/$id.jpg",
+        duration, account, animeTitle, 0, 0)
 
-    @Test
-    fun loadFirstPageIfNeeded_fetchesBasePageAndPersistsSnapshot() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pages[FlashFeedEngine.BASE_PAGE] = listOf(item(1), item(2))
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+    private fun TestScope.engine(repository: FakeFlashRepository, seed: Int = 7) = FlashFeedEngine(
+        repository, { now }, Random(seed), StandardTestDispatcher(testScheduler))
 
-        engine.loadFirstPageIfNeeded()
+    private fun queue(seed: Int = 7): List<Int> = (1..10).shuffled(Random(seed))
 
-        assertEquals(listOf(1, 2), engine.items.map { it.id })
-        assertEquals(FlashFeedEngine.BASE_PAGE + 1, engine.nextPage)
-        assertTrue(engine.hasMore)
-        assertFalse(engine.isLoading)
-        assertNull(engine.errorText)
-        val snapshot = repository.savedSnapshots.last()
-        assertEquals(FlashFeedEngine.SNAPSHOT_SCHEMA_VERSION, snapshot.schemaVersion)
-        assertEquals(listOf(1, 2), snapshot.items.map { it.id })
-        assertEquals(FlashFeedEngine.BASE_PAGE + 1, snapshot.nextPage)
-        assertEquals(now, snapshot.savedAtMs)
+    private fun fillPages(repository: FakeFlashRepository) {
+        for (page in 1..10) repository.pages[page] = listOf(item(page))
     }
 
     @Test
-    fun loadFirstPageIfNeeded_isNoOpWhenItemsAlreadyPresent() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pages[FlashFeedEngine.BASE_PAGE] = listOf(item(1))
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+    fun loadFirstUsesRandomQueueAndPersistsSeenIdsWithoutSnapshot() = runTest {
+        val repository = FakeFlashRepository().apply { fillPages(this) }
+        val engine = engine(repository)
+
         engine.loadFirstPageIfNeeded()
+
+        assertEquals(queue().first(), repository.pageRequests.single())
+        assertEquals(1, engine.items.size)
+        assertTrue(repository.savedSeenIds.last().contains(engine.items.single().id))
+        assertTrue(repository.savedSnapshots.isEmpty())
+        assertFalse(engine.isLoading)
+        assertNull(engine.errorText)
+    }
+
+    @Test
+    fun loadFirstWithExistingItemsOnlyReshuffles() = runTest {
+        val repository = FakeFlashRepository().apply { fillPages(this) }
+        val engine = engine(repository)
+        engine.loadNext()
         repository.pageRequests.clear()
+        val ids = engine.items.map { it.id }.toSet()
 
         engine.loadFirstPageIfNeeded()
 
         assertTrue(repository.pageRequests.isEmpty())
+        assertEquals(ids, engine.items.map { it.id }.toSet())
     }
 
     @Test
-    fun loadNext_filtersShortItemsAndBlockedMetadata() = runTest {
+    fun loadNextFiltersShortItemsAndBlockedMetadata() = runTest {
+        val first = queue().first()
         val repository = FakeFlashRepository().apply {
-            pages[FlashFeedEngine.BASE_PAGE] = listOf(
-                item(1, duration = 20),
-                item(2, duration = 21),
-                item(3, duration = 45, urlCode = "blocked"),
-            )
+            pages[first] = listOf(item(1, 20), item(2, 21), item(3, 45, "blocked"))
             metadataBlocked["blocked"] = true
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
         engine.loadNext()
 
         assertEquals(listOf(2), engine.items.map { it.id })
-        assertEquals(listOf("code2", "blocked"), repository.metadataRequests)
-        assertEquals(FlashFeedEngine.BASE_PAGE + 1, engine.nextPage)
+        assertEquals(setOf("code2", "blocked"), repository.metadataRequests.toSet())
     }
 
     @Test
-    fun loadNext_skipsFullyFilteredPagesAndStopsAfterThreeAttempts() = runTest {
+    fun refreshUsesThreeFreshAttemptsThenThreeRecycledAttempts() = runTest {
+        val random = Random(7)
+        val pages = (1..10).shuffled(random)
+        val recycled = (1..10).shuffled(random)
         val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1, duration = 10))
-            pages[7] = listOf(item(2, urlCode = "blocked2"))
-            pages[8] = listOf(item(3), item(4, duration = 15))
-            metadataBlocked["blocked2"] = true
+            this.pages[pages[0]] = listOf(item(1, 10))
+            this.pages[pages[1]] = listOf(item(2, urlCode = "blocked"))
+            this.pages[pages[2]] = listOf(item(3, 15))
+            this.pages[recycled[0]] = listOf(item(4, 45))
+            metadataBlocked["blocked"] = true
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
-        engine.loadNext()
+        engine.refresh()
 
-        assertEquals(listOf(6, 7, 8), repository.pageRequests)
-        assertEquals(listOf(3), engine.items.map { it.id })
-        assertEquals(9, engine.nextPage)
+        // iOS 只有刷新会在第一轮已看过滤后清空 seen 并再扫三页；续页不回收。
+        assertEquals(pages.take(3) + recycled.take(1), repository.pageRequests)
+        assertEquals(listOf(4), engine.items.map { it.id })
+        assertNull(engine.errorText)
     }
 
     @Test
-    fun loadNext_setsErrorWhenAllAttemptsFilteredOut() = runTest {
+    fun refreshReturnsDeterministicEmptyStateAfterBothThreeAttemptBudgets() = runTest {
+        val random = Random(7)
+        val pages = (1..10).shuffled(random)
+        val recycled = (1..10).shuffled(random)
         val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1, duration = 5))
-            pages[7] = listOf(item(2, duration = 6))
-            pages[8] = listOf(item(3, duration = 7))
+            (pages.take(3) + recycled.take(3)).distinct().forEachIndexed { index, page ->
+                this.pages[page] = listOf(item(index + 1, 15))
+            }
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
-        engine.loadNext()
+        engine.refresh()
 
-        assertEquals(listOf(6, 7, 8), repository.pageRequests)
+        assertEquals(pages.take(3) + recycled.take(3), repository.pageRequests)
         assertTrue(engine.items.isEmpty())
         assertEquals("暂无可播放的视频", engine.errorText)
     }
 
     @Test
-    fun loadNext_deduplicatesAcrossPagesAndContinues() = runTest {
+    fun pageNetworkFailureDoesNotPreventNextRandomPage() = runTest {
+        val pages = queue()
         val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1), item(2))
-            pages[7] = listOf(item(2), item(3))
+            pageErrors[pages[0]] = IllegalStateException("boom")
+            this.pages[pages[1]] = listOf(item(22))
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
         engine.loadNext()
-        engine.loadNext()
 
-        assertEquals(listOf(1, 2, 3), engine.items.map { it.id })
-        assertEquals(8, engine.nextPage)
+        assertEquals(listOf(22), engine.items.map { it.id })
+        assertEquals(pages.take(2), repository.pageRequests)
+        assertNull(engine.errorText)
     }
 
     @Test
-    fun loadNext_metadataFailureKeepsCandidateAndDoesNotCacheNegativeResult() = runTest {
+    fun loadNextDeduplicatesAgainstCurrentAndPersistedSeenIds() = runTest {
+        val pages = queue()
         val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1), item(2, urlCode = "flaky"))
+            this.pages[pages[0]] = listOf(item(1))
+            this.pages[pages[1]] = listOf(item(1), item(2))
+        }
+        val engine = engine(repository)
+
+        engine.loadNext()
+        engine.loadNext()
+
+        assertEquals(setOf(1, 2), engine.items.map { it.id }.toSet())
+        assertEquals(2, engine.items.size)
+    }
+
+    @Test
+    fun metadataFailureKeepsCandidateAndDoesNotCacheNegativeResult() = runTest {
+        val first = queue().first()
+        val repository = FakeFlashRepository().apply {
+            pages[first] = listOf(item(1), item(2, urlCode = "flaky"))
             metadataErrors.add("flaky")
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
         engine.loadNext()
 
         assertEquals(listOf(1, 2), engine.items.map { it.id })
-        val saved = repository.savedFilterCaches.last()
-        assertTrue(saved.containsKey("code1"))
-        assertFalse(saved.containsKey("flaky"))
+        assertTrue(repository.savedFilterCaches.last().containsKey("code1"))
+        assertFalse(repository.savedFilterCaches.last().containsKey("flaky"))
     }
 
     @Test
-    fun loadNext_usesFilterCacheAndSkipsMetadataRequests() = runTest {
+    fun filterCacheAvoidsFreshRequestsAndRechecksExpiredEntries() = runTest {
+        val first = queue().first()
         val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1, urlCode = "ok"), item(2, urlCode = "bad"), item(3, urlCode = "stale"))
+            pages[first] = listOf(item(1, urlCode = "ok"), item(2, urlCode = "bad"), item(3, urlCode = "stale"))
             filterCache = mapOf(
-                "ok" to FlashFilterCacheEntry(blocked = false, checkedAtMs = now - 1_000L),
-                "bad" to FlashFilterCacheEntry(blocked = true, checkedAtMs = now - 1_000L),
-                "stale" to FlashFilterCacheEntry(blocked = true, checkedAtMs = now - FlashFeedEngine.FILTER_CACHE_TTL_MS - 1L),
+                "ok" to FlashFilterCacheEntry(false, now - 1_000L),
+                "bad" to FlashFilterCacheEntry(true, now - 1_000L),
+                "stale" to FlashFilterCacheEntry(true, now - FlashFeedEngine.FILTER_CACHE_TTL_MS - 1L),
             )
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
-        engine.hydrate()
         engine.loadNext()
 
         assertEquals(listOf("stale"), repository.metadataRequests)
-        // stale 已过期重新判定：请求失败(null) → 不误删。
         assertEquals(listOf(1, 3), engine.items.map { it.id })
     }
 
     @Test
-    fun loadNext_networkError_setsMessageAndResetsLoadingFlag() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pageErrors[6] = IllegalStateException("boom")
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
-
+    fun refreshFailureRetainsCurrentItems() = runTest {
+        val repository = FakeFlashRepository().apply { fillPages(this) }
+        val engine = engine(repository)
         engine.loadNext()
+        val before = engine.items
+        for (page in 1..10) repository.pageErrors[page] = IllegalStateException("offline")
 
-        assertTrue(engine.items.isEmpty())
-        assertEquals("网络请求失败：boom", engine.errorText)
-        assertFalse(engine.isLoading)
-        assertTrue(engine.hasMore)
-    }
-
-    @Test
-    fun loadNext_emptyPage_stopsHasMoreAndReportsEmptyParse() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pages[6] = emptyList()
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
-
-        engine.loadNext()
-
-        assertFalse(engine.hasMore)
-        assertEquals("这一页没有解析到视频", engine.errorText)
-    }
-
-    @Test
-    fun retry_clearsErrorAndLoadsAgain() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pageErrors[6] = IllegalStateException("offline")
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
-        engine.loadNext()
-        assertNotNull(engine.errorText)
-
-        repository.pageErrors.clear()
-        repository.pages[6] = listOf(item(1))
-        engine.retry()
-
-        assertNull(engine.errorText)
-        assertEquals(listOf(1), engine.items.map { it.id })
-    }
-
-    @Test
-    fun refresh_clearsItemsAndRefetchesFromBasePage() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1))
-            pages[7] = listOf(item(2))
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
-        engine.loadNext()
-        engine.loadNext()
-        assertEquals(listOf(1, 2), engine.items.map { it.id })
-
-        repository.pages[6] = listOf(item(9))
         engine.refresh()
 
-        assertEquals(listOf(9), engine.items.map { it.id })
-        assertEquals(listOf(6, 7, 6), repository.pageRequests)
-        assertEquals(7, engine.nextPage)
+        assertEquals(before, engine.items)
+        assertTrue(engine.errorText?.contains("offline") == true)
+        assertFalse(engine.isLoading)
     }
 
     @Test
-    fun hydrate_restoresFreshSnapshotAndDropsDisallowedItems() = runTest {
+    fun emptyPageContinuesWithinAttemptBudget() = runTest {
+        val pages = queue()
         val repository = FakeFlashRepository().apply {
-            snapshot = FlashFeedSnapshot(
-                schemaVersion = FlashFeedEngine.SNAPSHOT_SCHEMA_VERSION,
-                items = listOf(item(1), item(2, duration = 10), item(3, animeTitle = "Anime clip")),
-                nextPage = 11,
-                savedAtMs = now - 1_000L,
-            )
+            this.pages[pages[0]] = emptyList()
+            this.pages[pages[1]] = listOf(item(8))
         }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+        val engine = engine(repository)
 
-        engine.hydrate()
-
-        assertEquals(listOf(1), engine.items.map { it.id })
-        assertEquals(11, engine.nextPage)
-    }
-
-    @Test
-    fun hydrate_ignoresStaleOrForeignSnapshots() = runTest {
-        val repository = FakeFlashRepository().apply {
-            snapshot = FlashFeedSnapshot(
-                schemaVersion = FlashFeedEngine.SNAPSHOT_SCHEMA_VERSION,
-                items = listOf(item(1)),
-                nextPage = 11,
-                savedAtMs = now - FlashFeedEngine.SNAPSHOT_MAX_AGE_MS - 1L,
-            )
-        }
-        val staleEngine = FlashFeedEngine(repository, nowMs = { now })
-        staleEngine.hydrate()
-        assertTrue(staleEngine.items.isEmpty())
-
-        repository.snapshot = FlashFeedSnapshot(
-            schemaVersion = 1,
-            items = listOf(item(2)),
-            nextPage = 9,
-            savedAtMs = now,
-        )
-        val foreignEngine = FlashFeedEngine(repository, nowMs = { now })
-        foreignEngine.hydrate()
-        assertTrue(foreignEngine.items.isEmpty())
-        assertEquals(FlashFeedEngine.BASE_PAGE, foreignEngine.nextPage)
-    }
-
-    @Test
-    fun hydrate_dropsExpiredFilterCacheEntries() = runTest {
-        val repository = FakeFlashRepository().apply {
-            pages[6] = listOf(item(1, urlCode = "old"), item(2, urlCode = "fresh"))
-            filterCache = mapOf(
-                "old" to FlashFilterCacheEntry(blocked = true, checkedAtMs = now - FlashFeedEngine.FILTER_CACHE_TTL_MS - 1L),
-                "fresh" to FlashFilterCacheEntry(blocked = true, checkedAtMs = now - 1_000L),
-            )
-            metadataBlocked["old"] = false
-        }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
-
-        engine.hydrate()
         engine.loadNext()
 
-        assertEquals(listOf("old"), repository.metadataRequests)
-        assertEquals(listOf(1), engine.items.map { it.id })
+        assertEquals(listOf(8), engine.items.map { it.id })
+        assertEquals(pages.take(2), repository.pageRequests)
     }
 
     @Test
-    fun reshuffle_keepsSameItemsAndIsSeededReproducible() = runTest {
-        val items = (1..12).map { item(it) }
-        val repositoryA = FakeFlashRepository().apply { pages[6] = items }
-        val repositoryB = FakeFlashRepository().apply { pages[6] = items }
-        val engineA = FlashFeedEngine(repositoryA, { now }, Random(42))
-        val engineB = FlashFeedEngine(repositoryB, { now }, Random(42))
+    fun retryAfterEmptyFailureCanRefreshSuccessfully() = runTest {
+        val repository = FakeFlashRepository().apply {
+            for (page in 1..10) pageErrors[page] = IllegalStateException("offline")
+        }
+        val engine = engine(repository)
+        engine.loadNext()
+        assertNotNull(engine.errorText)
+        repository.pageErrors.clear()
+        fillPages(repository)
+
+        engine.retry()
+
+        assertTrue(engine.items.isNotEmpty())
+        assertNull(engine.errorText)
+    }
+
+    @Test
+    fun hydrateIgnoresLegacySnapshotAndRestoresPersistentSeenIds() = runTest {
+        val pages = queue()
+        val repository = FakeFlashRepository().apply {
+            snapshot = FlashFeedSnapshot(2, listOf(item(99)), 9, now - 1_000L)
+            seenIds = listOf(1)
+            this.pages[pages[0]] = listOf(item(1))
+            this.pages[pages[1]] = listOf(item(2))
+        }
+        val engine = engine(repository)
+
+        engine.loadNext()
+
+        assertFalse(engine.items.any { it.id == 99 })
+        assertEquals(listOf(2), engine.items.map { it.id })
+    }
+
+    @Test
+    fun seenIdsAreBoundedToMostRecent3500() = runTest {
+        val first = queue().first()
+        val repository = FakeFlashRepository().apply {
+            seenIds = (1..4_000).toList()
+            pages[first] = listOf(item(4_001))
+        }
+        val engine = engine(repository)
+
+        engine.loadNext()
+
+        val saved = repository.savedSeenIds.last()
+        assertEquals(3_500, saved.size)
+        assertFalse(saved.contains(501))
+        assertTrue(saved.contains(4_001))
+    }
+
+    @Test
+    fun reshuffleIsSeededReproducibleAndPreservesSet() = runTest {
+        val repoA = FakeFlashRepository().apply { fillPages(this) }
+        val repoB = FakeFlashRepository().apply { fillPages(this) }
+        val engineA = engine(repoA, 42)
+        val engineB = engine(repoB, 42)
         engineA.loadNext()
         engineB.loadNext()
+        val before = engineA.items.map { it.id }.toSet()
 
         engineA.reshuffle()
         engineB.reshuffle()
 
-        val expected = items.map { it.id }.toMutableList().also { it.shuffle(Random(42)) }
-        assertEquals(expected, engineA.items.map { it.id })
         assertEquals(engineA.items.map { it.id }, engineB.items.map { it.id })
-        assertEquals(items.map { it.id }.toSet(), engineA.items.map { it.id }.toSet())
+        assertEquals(before, engineA.items.map { it.id }.toSet())
     }
 
     @Test
-    fun reshuffle_singleItemIsNoOp() = runTest {
-        val repository = FakeFlashRepository().apply { pages[6] = listOf(item(1)) }
-        val engine = FlashFeedEngine(repository, nowMs = { now })
+    fun cloudUses24ItemBatchWithoutLocalPageRequest() = runTest {
+        val repository = FakeFlashRepository().apply {
+            cloudEnabled = true
+            cloudPages.add(FlashCloudRandomPage(listOf(item(101), item(102))))
+        }
+        val engine = engine(repository)
+
         engine.loadNext()
 
-        engine.reshuffle()
+        assertEquals(listOf(24), repository.cloudRequests)
+        assertTrue(repository.pageRequests.isEmpty())
+        assertEquals(setOf(101, 102), engine.items.map { it.id }.toSet())
+    }
 
+    @Test
+    fun cloudFailureFallsBackToLocalRandomQueue() = runTest {
+        val repository = FakeFlashRepository().apply {
+            cloudEnabled = true
+            cloudErrors.add(IllegalStateException("cloud down"))
+            fillPages(this)
+        }
+        val engine = engine(repository)
+
+        engine.loadNext()
+
+        assertEquals(listOf(24), repository.cloudRequests)
+        assertEquals(queue().first(), repository.pageRequests.first())
+        assertTrue(engine.items.isNotEmpty())
+    }
+
+    @Test
+    fun cloudEmptyBatchFallsBackToLocalInsteadOfReturningEarly() = runTest {
+        val pages = queue()
+        val repository = FakeFlashRepository().apply {
+            cloudEnabled = true
+            cloudPages.add(FlashCloudRandomPage(emptyList(), exhausted = false))
+            this.pages[pages.first()] = listOf(item(77))
+        }
+        val engine = engine(repository)
+
+        engine.loadNext()
+
+        assertEquals(listOf(24), repository.cloudRequests)
+        assertEquals(listOf(77), engine.items.map { it.id })
+        assertNull(engine.errorText)
+    }
+
+    @Test
+    fun localLoadNextDoesNotRecyclePagesOrReplaySeenItems() = runTest {
+        val pages = queue()
+        val repository = FakeFlashRepository().apply {
+            this.pages[pages.first()] = listOf(item(1))
+        }
+        val engine = engine(repository)
+        engine.loadNext()
+        repository.pageRequests.clear()
+
+        engine.loadNext()
+
+        assertEquals(pages.drop(1).take(3), repository.pageRequests)
         assertEquals(listOf(1), engine.items.map { it.id })
+        assertTrue(engine.hasMore)
     }
 }

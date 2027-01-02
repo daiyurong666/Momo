@@ -93,26 +93,22 @@ class UiUiArchitectureRound78Test {
         for (needle in listOf(
             "fun flashRandom(",
             "\"/api/flash/random?",
-            "limit=\${limit.coerceIn(1, 60)}",
+            "limit: Int = 24",
             "client=",
-            "seen=",
-            "source_blocked",
         )) {
             assertContains("MOMCloudClient.kt", needle, client)
         }
         val repository = rootFile("app/src/main/java/com/hzs/mo/data/FlashRepositoryImpl.kt").readText()
         for (needle in listOf(
             "private val cloudClient by lazy { MOMCloudClient(context) }",
-            "if (page <= BASE_PAGE) cloudSeenIds.clear()",
-            "cloudClient.enabled && System.currentTimeMillis() >= cloudFlashBlockedUntilMs",
-            "val cloudItems = try {",
-            "fetchCloudPage()",
-            "if (cloudItems.isNotEmpty()) return@withContext cloudItems",
-            "fetchDirectPage(page)",
+            "override fun cloudRandomEnabled()",
+            "override suspend fun fetchCloudRandom(limit: Int)",
+            "cloudCircuitShouldSkip()",
+            "recordCloudFailure(CLOUD_SOURCE_BLOCKED_COOLDOWN_MS, threshold = 1)",
+            "recordCloudFailure(CLOUD_FAILURE_COOLDOWN_MS, threshold = 2)",
             "root.optBoolean(\"source_blocked\", false)",
-            "CLOUD_BLOCKED_COOLDOWN_MS = 5 * 60 * 1000L",
-            "CLOUD_EMPTY_COOLDOWN_MS = 60 * 1000L",
-            "CLOUD_FAILURE_COOLDOWN_MS = 30 * 1000L",
+            "CLOUD_SOURCE_BLOCKED_COOLDOWN_MS = 120_000L",
+            "CLOUD_FAILURE_COOLDOWN_MS = 90_000L",
             "obj.optString(\"video_url\")",
             "obj.optString(\"url_code\")",
             "obj.optString(\"thumb_url\")",
@@ -120,8 +116,10 @@ class UiUiArchitectureRound78Test {
         )) {
             assertContains("FlashRepositoryImpl.kt", needle, repository)
         }
-        assertTrue("Cloud 返回必须继续经过同一套 FlashItem 解析",
-            repository.contains("FlashItem(") && repository.contains("cloudSeenIds.add(id)"))
+        val engine = rootFile("app/src/main/java/com/hzs/mo/domain/flash/FlashFeedEngine.kt").readText()
+        for (needle in listOf("CLOUD_BATCH_SIZE", "cloudFallback = true", "takeFreshFromRandomPages", "METADATA_BATCH_SIZE = 20")) {
+            assertContains("FlashFeedEngine.kt", needle, engine)
+        }
     }
 
     @Test

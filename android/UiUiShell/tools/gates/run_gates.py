@@ -170,7 +170,12 @@ REQUIRED_TEST_CLASSES = {
     "com.hzs.mo.ui.shell.ShellViewModelTest": 9,
     "com.hzs.mo.domain.flash.FlashParserTest": 6,
     "com.hzs.mo.domain.flash.FlashContentFilterTest": 8,
-    "com.hzs.mo.domain.flash.FlashFeedEngineTest": 17,
+    "com.hzs.mo.domain.flash.FlashFeedEngineTest": 19,
+    "com.hzs.mo.domain.flash.FlashFeedEngineParityRound83Test": 3,
+    "com.hzs.mo.ui.ProjectAuditRound83Test": 5,
+    "com.hzs.mo.data.discover.JavPlaybackGatewayRecoveryTest": 1,
+    "com.hzs.mo.data.discover.JavQualityProbeTest": 3,
+    "com.hzs.mo.data.discover.JavStreamFilterTest": 1,
     "com.hzs.mo.ui.flash.FlashUiStateTest": 9,
     "com.hzs.mo.ui.settings.SettingsReducerTest": 16,
     "com.hzs.mo.data.MomStoragePathsTest": 6,
@@ -2755,7 +2760,7 @@ def run_selftest(verbose: bool = True) -> list[str]:
     expect("BH15 剩余 Swift 逻辑缺失项被拦截", len(scan_flash_remaining_parity(bad_rem)) >= 5, str(scan_flash_remaining_parity(bad_rem)[:3]))
     good_r7 = {
         "overlay_cpp": (
-            "class RetainingTapGestureRecognizer final : public uiui::TapGestureRecognizer {} "
+            "class RetainingTapGestureRecognizer final : public momui::PressFeedbackTapGestureRecognizer {} "
             "tap->holdTarget(target); momui::SpringSheetDrag::attach( "
             "applyState drag.settleToFrame( showGrabber = true "
             "sheetExpanded_ ? expandedGeo : mediumGeo "
@@ -4163,9 +4168,9 @@ impl_->hide(false);
     for key in list(bad_r80.keys()):
         bad_r80[key] = ""
     bad_r80["view_cpp"] = 'throw std::invalid_argument("frame can only be set with an identity transform");'
-    bad_r80["discover_cpp"] = ("void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override {\n"
-                               "        uiui::TapGestureRecognizer::touchesEnded(touches, event);\n"
-                               "        press(false);\n    }\n")
+    bad_r80["press_feedback"] = ("void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override {\n"
+                                  "        uiui::TapGestureRecognizer::touchesEnded(touches, event);\n"
+                                  "        setPressed(view(), false);\n    }\n")
     bad_r80_issues = scan_round80(bad_r80)
     expect("BH96 identity 断言回流/先派发后松手/文档未登记被拦截",
            len(bad_r80_issues) >= 28, str(bad_r80_issues[:8]))
@@ -4193,6 +4198,18 @@ impl_->hide(false);
     bad_r82_issues = scan_round82(bad_r82)
     expect("BH98 缺刷新收尾/回调解绑/独立临时文件/原子替换/文档登记被拦截",
            len(bad_r82_issues) >= 35, str(bad_r82_issues[:8]))
+
+    # ---- 第八十三轮 BH99 夹具：iOS 对照、像素所有权、按压与 zoom/左缘返回 ----
+    good_r83 = {key: (path.read_text(encoding="utf-8", errors="replace") if path.exists() else "")
+                for key, path in ROUND83_PATHS.items()}
+    good_r83_issues = scan_round83(good_r83)
+    expect("BH99 第八十三轮 iOS 对照与交互/内存契约放行", good_r83_issues == [], str(good_r83_issues[:12]))
+    bad_r83 = dict(good_r83)
+    for key in list(bad_r83.keys()):
+        bad_r83[key] = ""
+    bad_r83_issues = scan_round83(bad_r83)
+    expect("BH99 缺随机回退/回环重建/trim 重取/模块按压/双页面坐标与文档被拦截",
+           len(bad_r83_issues) >= 35, str(bad_r83_issues[:8]))
 
     # ---- 第六十一轮审查修复 BH75 夹具 ----
     good_r61f = {key: "" for key in (
@@ -4725,7 +4742,7 @@ def scan_flash_round7_parity(texts: dict[str, str]) -> list[str]:
     ]:
         if text.count("holdTarget(target)") < min_hold:
             issues.append(f"{name} 手势 target 未被强持有（点击/拖拽回调会全部失效）")
-    if "class RetainingTapGestureRecognizer final : public uiui::TapGestureRecognizer" not in overlay:
+    if "class RetainingTapGestureRecognizer final : public momui::PressFeedbackTapGestureRecognizer" not in overlay:
         issues.append("overlay 缺少 RetainingTapGestureRecognizer")
     if "auto tap = std::make_shared<uiui::TapGestureRecognizer>(1);" in (overlay + flash + settings):
         issues.append("仍存在局部 TapGestureRecognizer + 局部 TapTarget 的弱引用写法")
@@ -10993,7 +11010,7 @@ ROUND74_CORE_NEEDLES = [
     "rimIntensity", "topReflection", "innerShading", "causticStrength", "shadowSoftness", "shadowOffsetY",
     "static GlassOptics regular()", "static GlassOptics pressed()", "static GlassOptics frosted()",
     "class GlassEnvironment", "kMinimumRecomputeInterval = 0.2", "submitAmbientSample", "setScrollActive",
-    "class GlassPressEffect", "kPressedScale = 0.965", "motion::press()", "class GlassPullStretch",
+    "class GlassPressEffect", "kPressedScale = 0.96", "motion::press()", "class GlassPullStretch",
     "kRubberBandCoefficient", "kMaxStretch = 0.16", "class DropletMorph", "SDFLayer", "SDFElementLayer",
     "class GlassTextSwap : public uiui::View", "class GlassRevealView : public uiui::View", "setRevealProgress",
     "enum class SweepDirection", "class SweepTransitionAnimator final", "kDefaultDuration = 0.48",
@@ -11688,23 +11705,24 @@ def scan_round78(sources: dict[str, str]) -> list[str]:
 
     cloud = sources.get("cloud_client", "")
     for needle in ("fun flashRandom(", '"/api/flash/random?', "limit=${limit.coerceIn(1, 60)}",
-                   "client=", "seen="):
+                   "client=", "limit: Int = 24"):
         need("cloud_client", needle, "MOMCloudClient 快闪接口")
+    if "seen=" in cloud:
+        issues.append("MOMCloudClient 不应再由 Android 上传本机 seen 集合")
     repo = sources.get("flash_repo", "")
     for needle in ("private val cloudClient by lazy { MOMCloudClient(context) }",
-                   "if (page <= BASE_PAGE) cloudSeenIds.clear()",
-                   "cloudClient.enabled && System.currentTimeMillis() >= cloudFlashBlockedUntilMs",
-                   "val cloudItems = try {", "fetchCloudPage()",
-                   "if (cloudItems.isNotEmpty()) return@withContext cloudItems",
-                   "fetchDirectPage(page)", 'root.optBoolean("source_blocked", false)',
-                   "CLOUD_BLOCKED_COOLDOWN_MS = 5 * 60 * 1000L",
-                   "CLOUD_EMPTY_COOLDOWN_MS = 60 * 1000L",
-                   "CLOUD_FAILURE_COOLDOWN_MS = 30 * 1000L",
+                   "override fun cloudRandomEnabled()", "override suspend fun fetchCloudRandom(limit: Int)",
+                   "cloudCircuitShouldSkip()", "fetchDirectPage(page)", 'root.optBoolean("source_blocked", false)',
+                   "CLOUD_SOURCE_BLOCKED_COOLDOWN_MS = 120_000L",
+                   "CLOUD_FAILURE_COOLDOWN_MS = 90_000L",
                    'obj.optString("video_url")', 'obj.optString("url_code")',
                    'obj.optString("thumb_url")', 'obj.optString("anime_title")'):
         need("flash_repo", needle, "FlashRepositoryImpl Cloud 快闪")
-    if "FlashItem(" not in repo or "cloudSeenIds.add(id)" not in repo:
-        issues.append("FlashRepositoryImpl 未把云端条目映射为 FlashItem/已看集合")
+    if "FlashItem(" not in repo or "PeachFlashSeenIDs" not in repo:
+        issues.append("FlashRepositoryImpl 未把云端条目映射为 FlashItem/持久已看集合")
+    for forbidden in ("cloudSeenIds", "page <= BASE_PAGE"):
+        if forbidden in repo:
+            issues.append(f"FlashRepositoryImpl 仍保留旧 Cloud 分页/本机 seen 上传语义：{forbidden}")
 
     test_src = sources.get("round78_test", "")
     for needle in ("class UiUiArchitectureRound78Test",
@@ -11747,6 +11765,7 @@ ROUND79_PATHS = {
     "showcase_cpp": ROOT / "app/src/main/cpp/momui/ComponentShowcaseView.cpp",
     "page_transition": ROOT / "app/src/main/cpp/momui/PageTransition.h",
     "discover_cpp": ROOT / "app/src/main/cpp/DiscoverSubscriptionPages.cpp",
+    "press_feedback": ROOT / "app/src/main/cpp/momui/PressFeedbackTapGestureRecognizer.h",
     "settings_cpp": ROOT / "app/src/main/cpp/SettingsPageView.cpp",
     "shell_cpp": ROOT / "app/src/main/cpp/ShellRootViewController.cpp",
     "dynamic_bg_cpp": ROOT / "app/src/main/cpp/MOMDynamicBackground.cpp",
@@ -11803,12 +11822,14 @@ def scan_round79(sources: dict[str, str]) -> list[str]:
         need("page_transition", needle, "PageTransition 弹簧缩放/复位")
 
     discover = sources.get("discover_cpp", "")
-    for needle in ("void press(bool down) {", "const double scale = down ? 0.965 : 1.0;",
-                   "void touchesBegan(const uiui::Touches &touches, const uiui::Event &event) override",
-                   "pageSharedGroup = \"mom.discover.shared\"",
+    for needle in ("pageSharedGroup = \"mom.discover.shared\"",
                    "return makeGlassCard(radius, interactive, style, pageSharedGroup);",
                    "// 历史实现：return makeGlassCard(radius, interactive, style);"):
-        need("discover_cpp", needle, "发现页按压反馈/背板捕获组")
+        need("discover_cpp", needle, "发现页背板捕获组")
+    for needle in ("static void setPressed", "double pressedScale = 0.96", "double pressedAlpha = 0.78",
+                   "void touchesBegan(const uiui::Touches &touches, const uiui::Event &event) override",
+                   "setPressed(view(), false);"):
+        need("press_feedback", needle, "公共按压反馈")
     resets = re.findall(r"momui::resetPageTransition\(content\);\n\s+content->setFrame", discover)
     if len(resets) != 2:
         issues.append(f"发现页 content setFrame 前复位 transform 次数异常：{len(resets)}")
@@ -11859,6 +11880,7 @@ def gate_round79(ctx) -> tuple[str, str]:
 ROUND80_PATHS = {
     "view_cpp": ROOT.parent / "UiUi/Source/Views/View/View.cpp",
     "discover_cpp": ROOT / "app/src/main/cpp/DiscoverSubscriptionPages.cpp",
+    "press_feedback": ROOT / "app/src/main/cpp/momui/PressFeedbackTapGestureRecognizer.h",
     "page_transition": ROOT / "app/src/main/cpp/momui/PageTransition.h",
     "view_animation": ROOT.parent / "UiUi/Source/Animation/ViewAnimation/ViewAnimation.cpp",
     "overlay_view_animation": ROOT / "uiui-overlay/Source/Animation/ViewAnimation/ViewAnimation.cpp",
@@ -11885,21 +11907,22 @@ def scan_round80(sources: dict[str, str]) -> list[str]:
                    "outermostLayer()->setTransform(ipr::Transform3D::identity);"):
         need("view_cpp", needle, "View::setFrame transform 复位")
 
-    discover = sources.get("discover_cpp", "")
-    ended = discover.find("void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override")
+    press = sources.get("press_feedback", "")
+    ended = press.find("void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override")
     if ended < 0:
-        issues.append("缺少 RetainingTapGestureRecognizer::touchesEnded")
+        issues.append("缺少 PressFeedbackTapGestureRecognizer::touchesEnded")
     else:
-        block = discover[ended:discover.find("void touchesCancelled", ended) if "void touchesCancelled" in discover[ended:] else len(discover)]
-        if not ("press(false);" in block and "TapGestureRecognizer::touchesEnded" in block
-                and block.find("press(false);") < block.find("TapGestureRecognizer::touchesEnded")):
-            issues.append("touchesEnded 未做到先 press(false) 再派发点按回调")
-    cancelled = discover.find("void touchesCancelled(const uiui::Touches &touches, const uiui::Event &event) override")
+        end = press.find("void touchesCancelled", ended)
+        block = press[ended:end if end >= 0 else len(press)]
+        if not ("setPressed(view(), false);" in block and "uiui::TapGestureRecognizer::touchesEnded" in block
+                and block.find("setPressed(view(), false);") < block.find("uiui::TapGestureRecognizer::touchesEnded")):
+            issues.append("touchesEnded 未做到先恢复按压再派发点按回调")
+    cancelled = press.find("void touchesCancelled(const uiui::Touches &touches, const uiui::Event &event) override")
     if cancelled >= 0:
-        cblock = discover[cancelled:cancelled + 520]
-        if not ("press(false);" in cblock and "TapGestureRecognizer::touchesCancelled" in cblock
-                and cblock.find("press(false);") < cblock.find("TapGestureRecognizer::touchesCancelled")):
-            issues.append("touchesCancelled 未做到先 press(false) 再派发取消")
+        cblock = press[cancelled:cancelled + 520]
+        if not ("setPressed(view(), false);" in cblock and "uiui::TapGestureRecognizer::touchesCancelled" in cblock
+                and cblock.find("setPressed(view(), false);") < cblock.find("uiui::TapGestureRecognizer::touchesCancelled")):
+            issues.append("touchesCancelled 未做到先恢复按压再派发取消")
 
     for needle in ("pageScaleTransform(0.975)", "pageScaleTransform(0.985)", "inline void resetPageTransition"):
         need("page_transition", needle, "PageTransition 契约保留")
@@ -12001,7 +12024,7 @@ def scan_round81(sources: dict[str, str]) -> list[str]:
         need("shell_cpp", needle, "ShellRoot 防误移除/尺寸守卫")
     discover = sources.get("discover_cpp", "")
     for needle in ("makePageBadgeView", "attachCardTap", "zoomStageAnchors", "stageScrollOffsets",
-                   "momui::animatePageInFromSource(page, container, *zoomAnchor, 0.0)",
+                   "momui::animatePageInFromSource(page, container, zoomAnchor->rect",
                    "convertPointFromSuperview", "owner->insertSubview(scroll, 0)"):
         need("discover_cpp", needle, "发现页 zoom/去嵌套")
     if discover.count("attachCardTap(card,") < 16:
@@ -12227,6 +12250,110 @@ def gate_round82(ctx) -> tuple[str, str]:
     return ("PASS", "第八十二轮 BH98：JAV 首页成功/失败均结束刷新；ViewModel 销毁解绑单例归档回调；"
             "十类非续传缓存/快照统一独立临时文件与同目录替换提交，失败保留旧目标；"
             "并发封面实测、原子写入正常/并发/失败回归与文档登记齐全，续传分片边界不变，真机未验收")
+
+
+ROUND83_PATHS = {
+    "flash_engine": ROOT / "app/src/main/java/com/hzs/mo/domain/flash/FlashFeedEngine.kt",
+    "flash_repo": ROOT / "app/src/main/java/com/hzs/mo/data/FlashRepositoryImpl.kt",
+    "cloud_client": ROOT / "app/src/main/java/com/hzs/mo/data/cloud/MOMCloudClient.kt",
+    "flash_vm": ROOT / "app/src/main/java/com/hzs/mo/ui/flash/FlashViewModel.kt",
+    "jav_gateway": ROOT / "app/src/main/java/com/hzs/mo/data/discover/JavPlaybackGateway.kt",
+    "jav_filter": ROOT / "app/src/main/java/com/hzs/mo/data/discover/JavStreamFilter.kt",
+    "jav_quality": ROOT / "app/src/main/java/com/hzs/mo/data/discover/JavQualityProbe.kt",
+    "decoder_h": ROOT / "app/src/main/cpp/AsyncImageDecoder.h",
+    "decoder_cpp": ROOT / "app/src/main/cpp/AsyncImageDecoder.cpp",
+    "press": ROOT / "app/src/main/cpp/momui/PressFeedbackTapGestureRecognizer.h",
+    "transition": ROOT / "app/src/main/cpp/momui/PageTransition.h",
+    "edge_back": ROOT / "app/src/main/cpp/momui/InteractiveEdgeBackController.h",
+    "pages": ROOT / "app/src/main/cpp/DiscoverSubscriptionPages.cpp",
+    "shell_cpp": ROOT / "app/src/main/cpp/UiUiShell.cpp",
+    "host": ROOT / "app/src/main/java/com/hzs/mo/ui/host/UiUiShellHost.kt",
+    "native_decoder_test": ROOT / "app/src/test/cpp/AsyncImageDecoderTests.cpp",
+    "native_press_test": ROOT / "app/src/test/cpp/PressFeedbackTests.cpp",
+    "native_zoom_test": ROOT / "app/src/test/cpp/PageTransitionRound83Tests.cpp",
+    "round83_test": ROOT / "app/src/test/java/com/hzs/mo/ui/ProjectAuditRound83Test.kt",
+    "round83_doc": ROOT / "docs/ROUND83_IOS_PARITY_PERFORMANCE.md",
+    "gates_doc": ROOT / "docs/GATES.md",
+    "agents": ROOT / "AGENTS.md",
+    "build_report": ROOT / "docs/BUILD_REPORT.md",
+}
+
+
+def scan_round83(sources: dict[str, str]) -> list[str]:
+    """第八十三轮：iOS 快闪语义、原生交互和图片像素所有权。"""
+    issues: list[str] = []
+
+    def need(key: str, needle: str, label: str) -> None:
+        if needle not in sources.get(key, ""):
+            issues.append(label)
+
+    def count(key: str, needle: str, expected: int, label: str) -> None:
+        if sources.get(key, "").count(needle) != expected:
+            issues.append(label)
+
+    for needle in ("METADATA_BATCH_SIZE = 20", "cloudBatchSize = 24", "localFallbackRandom()",
+                   "applyRandomBatch", "appendUnique", "clearSeenIds()", "saveSeenIds",
+                   "takeFreshFromRandomPages(filterSeen = false)", "engineDispatcher: CoroutineDispatcher"):
+        key = "flash_vm" if needle == "engineDispatcher: CoroutineDispatcher" else "flash_engine"
+        need(key, needle, f"快闪随机池/测试调度契约缺失: {needle}")
+    for needle in ("PeachFlashSeenIDs", "FILTER_CACHE_MAX_ENTRIES = 2_000", "FILTER_CACHE_TTL_MS",
+                   "flashRandom(cloudClientId, limit = limit)", "cloudCircuitShouldSkip",
+                   "CLOUD_SOURCE_BLOCKED_COOLDOWN_MS", "CLOUD_FAILURE_COOLDOWN_MS"):
+        need("flash_repo", needle, f"快闪持久化/熔断/缓存边界缺失: {needle}")
+    for needle in ("fun flashRandom(", "client=", "limit: Int = 24", "/api/flash/random?"):
+        need("cloud_client", needle, f"Cloud 随机接口缺失: {needle}")
+
+    for needle in ("serverIsHealthyLocked", "socket.isBound", "!socket.isClosed", "server = null", "port = 0",
+                   "if (server === socket)"):
+        need("jav_gateway", needle, f"JAV 回环监听健康检查/重建缺失: {needle}")
+    for needle in ("preroll_card", "preview", "magnet:", "ed2k:"):
+        need("jav_filter", needle, f"JAV 线路过滤缺失: {needle}")
+    for needle in ("resolutionFromMedia", "h264SPSDimensions", "probePlaylistText", "tkhdDimensions", "JavContainer"):
+        need("jav_quality", needle, f"JAV 清晰度解析缺失: {needle}")
+
+    for needle in ("bool succeeded", "trimMemory"):
+        need("decoder_h", needle, f"图片完成状态/回收接口缺失: {needle}")
+    for needle in ("done.image.reset()", "void AsyncImageDecoder::trimMemory()", "cache_.clear()",
+                   "for (auto &done : completed_) done.image.reset();"):
+        need("decoder_cpp", needle, f"图片强像素释放/内存回收缺失: {needle}")
+    need("shell_cpp", "AsyncImageDecoder::shared().trimMemory()", "JNI 内存回调未接图片 LRU")
+    count("pages", "entry.succeeded && !entry.image", 2, "发现/订阅必须分别重取 trim 后已释放的成功封面")
+
+    for needle in ("ImpactFeedbackGenerator::create", "pressedScale_", "pressedAlpha_",
+                   "setPressed(view(), true, pressedScale_, pressedAlpha_)", "setPressed(view(), false);"):
+        need("press", needle, f"公共按压/模块触感缺失: {needle}")
+    need("pages", "strongFeedback ? 0.93 : 0.96", "JAV/黄果 0.93 按压缩放缺失")
+    need("pages", "strongFeedback ? 0.76 : 0.78", "JAV/黄果 0.76 按压透明度缺失")
+    for needle in ("PageZoomCornerTicker", "updatePageZoomInteraction", "pageZoomLayerCornerRadius", "reduceMotion"):
+        need("transition", needle, f"zoom 圆角/交互/reduced-motion 缺失: {needle}")
+    need("edge_back", "x <= 28.0", "左缘返回 28pt 边界缺失")
+    count("pages", "InteractiveEdgeBackController::attach(page", 2, "发现/订阅必须各接一次左缘返回")
+    count("pages", "pageRectOfViewInContainer(source, container, rect)", 2, "发现/订阅 zoom 锚点必须统一父视图坐标")
+    need("host", "ANIMATOR_DURATION_SCALE", "系统动画缩放未读取")
+    need("host", "setReduceMotion", "系统 reduced-motion 未桥接 native")
+
+    need("native_decoder_test", "trim-released successful covers are eligible for a fresh decode", "缺 trim 后重新解码原生回归")
+    need("native_press_test", "JAV/Huangguo press reaches native 0.93 scale", "缺模块按压原生回归")
+    need("native_zoom_test", "repeated interactive progress does not feed", "缺交互 zoom 重复进度回归")
+    for needle in ("class ProjectAuditRound83Test", "nativeInteractionMatchesModuleFeedbackAndUsesConsistentZoomCoordinates",
+                   "round83DocsGateAndDeviceBoundaryAreRegistered"):
+        need("round83_test", needle, "第八十三轮静态契约不完整")
+    for needle in ("第八十三轮", "BH99", "真机未验收", "模拟器未验收", "完全等价"):
+        need("round83_doc", needle, "第八十三轮文档/设备边界不完整")
+    for key, label in (("gates_doc", "GATES.md"), ("agents", "AGENTS.md"), ("build_report", "BUILD_REPORT.md")):
+        need(key, "BH99", f"{label} 未登记 BH99")
+    return issues
+
+
+def gate_round83(ctx) -> tuple[str, str]:
+    files = {key: (path.read_text(encoding="utf-8", errors="replace") if path.exists() else "")
+             for key, path in ROUND83_PATHS.items()}
+    issues = scan_round83(files)
+    if issues:
+        return "FAIL", "第八十三轮 iOS 对照/性能审查门禁失败：" + "；".join(issues[:12])
+    return ("PASS", "第八十三轮 BH99：快闪随机池/回退、JAV 回环重建与解析、图片像素所有权和 trim 重取、"
+            "模块按压/reduced-motion、双页面 zoom 圆角与左缘返回均有契约和回归；"
+            "JAV 清晰度可见 UI 未闭合，真机未验收、模拟器未验收，不宣称完全等价或设备 FPS 提升")
 
 
 ROUND66_PATHS = {
@@ -13053,7 +13180,7 @@ ROUND71_CONTRACT = {
         "Source/Controllers/Presentation/PopoverPresentationController.cpp",
     ],
     "motion_tokens": [
-        "kPressOmega = 16.0", "kPressZeta = 0.6", "kHoverXOmega = 17.0", "kHoverXZeta = 0.42",
+        "kPressResponse = 0.22", "kPressZeta = 0.72", "kPressOmega = 2.0 * kPi / kPressResponse", "kHoverXOmega = 17.0", "kHoverXZeta = 0.42",
         "kHoverYOmega = 12.0", "kHoverYZeta = 0.34", "kSlideOmega = 14.0", "kSlideZeta = 0.75",
         "kDragOmega = 40.0", "kDragZeta = 0.999", "kRubberBandCoefficient = 0.55",
         "kSheetResponse = 0.344", "kSheetDamping = 1.0", "kSheetFlickDamping = 0.8",
@@ -13503,6 +13630,7 @@ BEHAVIOR_GATES = [
     ("BH96", "round80_frame_transform_freeze", gate_round80),
     ("BH97", "round81_uiui_review_fix", gate_round81),
     ("BH98", "round82_project_audit", gate_round82),
+    ("BH99", "round83_ios_parity_performance", gate_round83),
 ]
 
 FAMILIES = [

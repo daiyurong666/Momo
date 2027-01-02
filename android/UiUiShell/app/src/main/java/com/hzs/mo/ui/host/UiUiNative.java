@@ -55,6 +55,9 @@ public final class UiUiNative {
     /** 第六十一轮：上报折叠屏硬件能力与系统字体缩放（Configuration.fontScale）。 */
     public static native void setLayoutEnvironment(long handle, boolean foldableHardware, double fontScale);
 
+    /** Android animator duration scale = 0 时开启 MOM 减弱动态效果。 */
+    public static native void setReduceMotion(long handle, boolean reduceMotion);
+
     /** iOS DynamicBackground 同款根画布：style = flowingGradient / iridescence / northernLights。 */
     public static native void setDynamicBackground(long handle, boolean enabled, String style);
 

@@ -180,7 +180,7 @@ class UiUiArchitectureRound71Test {
     fun motionTokensAndGlassPerfMonitorDisclosePendingIntegration() {
         val tokens = appCpp("momui/MotionTokens.h").readText()
         for (needle in listOf(
-            "kPressOmega = 16.0", "kPressZeta = 0.6", "kHoverXOmega = 17.0", "kHoverXZeta = 0.42",
+            "kPressResponse = 0.22", "kPressZeta = 0.72", "kPressOmega = 2.0 * kPi / kPressResponse", "kHoverXOmega = 17.0", "kHoverXZeta = 0.42",
             "kHoverYOmega = 12.0", "kHoverYZeta = 0.34", "kSlideOmega = 14.0", "kSlideZeta = 0.75",
             "kDragOmega = 40.0", "kDragZeta = 0.999", "kRubberBandCoefficient = 0.55",
             "kSheetResponse = 0.344", "kSheetDamping = 1.0", "kSheetFlickDamping = 0.8",

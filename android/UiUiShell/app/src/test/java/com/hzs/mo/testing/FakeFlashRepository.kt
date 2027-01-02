@@ -1,17 +1,22 @@
 package com.hzs.mo.testing
 
 import com.hzs.mo.domain.model.FlashAVScanResult
+import com.hzs.mo.domain.model.FlashCloudRandomPage
 import com.hzs.mo.domain.model.FlashFeedSnapshot
 import com.hzs.mo.domain.model.FlashFilterCacheEntry
 import com.hzs.mo.domain.model.FlashItem
 import com.hzs.mo.domain.repository.FlashRepository
 
-/** 快闪仓库的内存假实现：页面/元数据/异常/识图/截帧/远程图片均可编排，并记录调用轨迹供断言。 */
+/** 快闪仓库的内存假实现：页面、Cloud、已看 ID、元数据、异常与识图均可编排。 */
 class FakeFlashRepository : FlashRepository {
-
     val pages = mutableMapOf<Int, List<FlashItem>>()
     val pageErrors = mutableMapOf<Int, Exception>()
     val pageRequests = mutableListOf<Int>()
+
+    var cloudEnabled = false
+    val cloudPages = ArrayDeque<FlashCloudRandomPage>()
+    val cloudErrors = ArrayDeque<Exception>()
+    val cloudRequests = mutableListOf<Int>()
 
     val metadataBlocked = mutableMapOf<String, Boolean>()
     val metadataErrors = mutableSetOf<String>()
@@ -21,6 +26,8 @@ class FakeFlashRepository : FlashRepository {
     val savedSnapshots = mutableListOf<FlashFeedSnapshot>()
     var filterCache: Map<String, FlashFilterCacheEntry> = emptyMap()
     val savedFilterCaches = mutableListOf<Map<String, FlashFilterCacheEntry>>()
+    var seenIds: List<Int> = emptyList()
+    val savedSeenIds = mutableListOf<List<Int>>()
 
     var favoriteIds: Set<Int> = emptySet()
     var autoRefresh = 0
@@ -45,6 +52,15 @@ class FakeFlashRepository : FlashRepository {
         return pages[page].orEmpty()
     }
 
+    override fun cloudRandomEnabled(): Boolean = cloudEnabled
+
+    override suspend fun fetchCloudRandom(limit: Int): FlashCloudRandomPage {
+        cloudRequests.add(limit)
+        if (cloudErrors.isNotEmpty()) throw cloudErrors.removeFirst()
+        return if (cloudPages.isNotEmpty()) cloudPages.removeFirst()
+        else FlashCloudRandomPage(emptyList(), exhausted = true)
+    }
+
     override suspend fun fetchMetadataBlocked(code: String): Boolean? {
         metadataRequests.add(code)
         if (code in metadataErrors) return null
@@ -63,6 +79,13 @@ class FakeFlashRepository : FlashRepository {
     override suspend fun saveFilterCache(cache: Map<String, FlashFilterCacheEntry>) {
         savedFilterCaches.add(cache)
         filterCache = cache
+    }
+
+    override suspend fun loadSeenIds(): List<Int> = seenIds
+
+    override suspend fun saveSeenIds(ids: List<Int>) {
+        seenIds = ids
+        savedSeenIds.add(ids)
     }
 
     override suspend fun fetchThumbnail(url: String): ByteArray? {

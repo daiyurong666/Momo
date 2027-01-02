@@ -2,6 +2,7 @@ package com.hzs.mo.ui.host
 
 import android.content.ComponentCallbacks2
 import android.content.Context
+import android.provider.Settings
 import android.util.Log
 import android.view.Surface
 import com.hzs.mo.domain.model.ShellAppearance
@@ -136,6 +137,16 @@ class UiUiShellHost(private val context: Context) : UiUiHostView.HostDelegate {
         pushedThumbIds.clear()
         view.setNativeHandle(nativeHandle)
         refreshLayoutEnvironment()
+        refreshMotionEnvironment()
+    }
+
+    /** Android「移除动画/动画时长缩放 0」对应 iOS accessibilityReduceMotion。 */
+    fun refreshMotionEnvironment() {
+        if (nativeHandle == 0L) return
+        val animatorScale = runCatching {
+            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1.0f)
+        }.getOrDefault(1.0f)
+        UiUiNative.setReduceMotion(nativeHandle, !(animatorScale > 0.0f))
     }
 
     /** 上报折叠屏硬件与系统字体缩放；UiUiShell native 侧据此选择 Phone/Foldable/Pad 分档表。 */
@@ -160,6 +171,7 @@ class UiUiShellHost(private val context: Context) : UiUiHostView.HostDelegate {
      */
     fun onAppResumed() {
         if (nativeHandle == 0L) return
+        refreshMotionEnvironment()
         view.resumeRendering()
     }
 

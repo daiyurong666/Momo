@@ -14,6 +14,7 @@ import com.hzs.mo.domain.repository.FlashSearchRepository
 import com.hzs.mo.domain.repository.SettingsRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -42,14 +43,22 @@ import javax.inject.Inject
  *      · 切换条目时重置识图/搜索/非进行中的下载状态，任务取消，不把旧结果带进新条目。
  */
 @HiltViewModel
-class FlashViewModel @Inject constructor(
+class FlashViewModel internal constructor(
     private val repository: FlashRepository,
     private val searchRepository: FlashSearchRepository,
     private val settingsRepository: SettingsRepository,
     private val clipboard: FlashClipboard,
+    engineDispatcher: CoroutineDispatcher,
 ) : ViewModel() {
+    @Inject
+    constructor(
+        repository: FlashRepository,
+        searchRepository: FlashSearchRepository,
+        settingsRepository: SettingsRepository,
+        clipboard: FlashClipboard,
+    ) : this(repository, searchRepository, settingsRepository, clipboard, Dispatchers.IO)
 
-    private val engine = FlashFeedEngine(repository)
+    private val engine = FlashFeedEngine(repository, ioDispatcher = engineDispatcher)
     private val _uiState = MutableStateFlow(
         FlashUiState(favorites = runCatching { repository.favorites() }.getOrDefault(emptySet()))
     )

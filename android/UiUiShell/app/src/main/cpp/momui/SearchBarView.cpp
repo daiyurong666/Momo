@@ -1,5 +1,6 @@
 #include "SearchBarView.h"
 #include "GlassStyleKit.h"
+#include "PressFeedbackTapGestureRecognizer.h"
 #include "../SettingsIcons.h"
 
 #include "UiUi/Gestures/TapGestureRecognizer/TapGestureRecognizer.h"
@@ -18,9 +19,9 @@ class SearchBarView::TapTarget {
     }
 };
 
-class SearchBarView::RetainingTapGestureRecognizer final : public uiui::TapGestureRecognizer {
+class SearchBarView::RetainingTapGestureRecognizer final : public PressFeedbackTapGestureRecognizer {
     public:
-    RetainingTapGestureRecognizer() : uiui::TapGestureRecognizer(1) {}
+    RetainingTapGestureRecognizer() : PressFeedbackTapGestureRecognizer() {}
     void holdTarget(const std::shared_ptr<TapTarget> &target) { target_ = target; }
 
     private:

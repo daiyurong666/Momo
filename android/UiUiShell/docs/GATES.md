@@ -309,3 +309,11 @@ python3 tools/gates/run_gates.py --selftest
 - 回归：`ProjectAuditRound82Test` 6 条（含本机双并发 HTTP 封面夹具、原子提交装配、原生确定性/可移植性与镜像）与 `AtomicCacheWriterTest` 3 条（同时打开独立临时文件、并发读取只见完整版本、失败保留旧目标）；修复前五条审查回归真实失败，其中并发结果为 `[1,0]`；原生另有 GCC `rectForBounds` 告警与 `SystemColors.cpp` 编译失败证据。
 - 夹具：`scan_round82` 正例读取当前源码，全空反例至少触发 35 项问题，防止门禁空放行。
 - 边界：只证明已接入路径的源码与 JVM 并发行为；不覆盖网络成功率、外部存储持久化保证、真实设备帧率或真机生命周期，真机未验收。
+
+## BH99 · 第八十三轮：iOS 对照、交互与图片内存所有权审查
+
+- 门禁函数：`gate_round83`（`tools/gates/run_gates.py`）。
+- 断言：快闪 1～10 随机页、3500 持久 seen、Cloud 24 条、空批次/无新条回本机回退、仅刷新清 seen 二次扫描、20 路分批元数据与过滤缓存 TTL/上限；JAV 失效回环 socket 健康检查与重建、线路过滤及 HLS/H264/MP4/容器清晰度解析；图片完成记录释放强像素、`trimMemory` 接 JNI、trim 后成功无像素记录重新入队；公共按压先恢复再派发、JAV/黄果 0.93/0.76 与 light impact、系统 reduced-motion；发现/订阅 zoom 圆角 morph、父视图统一锚点及双页面左缘返回。
+- 回归：`FlashFeedEngineTest` 19 条、`FlashFeedEngineParityRound83Test` 3 条、`JavPlaybackGatewayRecoveryTest` 1 条、`JavQualityProbeTest` 3 条、`JavStreamFilterTest` 1 条、`ProjectAuditRound83Test` 5 条；另有图片 trim、按压、zoom/左缘和 UiUi 动画宿主原生测试。
+- 夹具：`scan_round83` 正例读取当前源码，全空反例至少触发 35 项问题；`run_selftest()` 同步登记。
+- 边界：JAV 清晰度尚未接可见线路 UI，完整业务完全等价未证实；无设备 FPS/GPU 数据，真机未验收、模拟器未验收。详见 `ROUND83_IOS_PARITY_PERFORMANCE.md`。

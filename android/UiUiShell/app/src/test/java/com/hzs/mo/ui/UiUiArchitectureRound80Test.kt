@@ -45,17 +45,17 @@ class UiUiArchitectureRound80Test {
 
     @Test
     fun pressReleaseRunsBeforeTapCallbackDispatch() {
-        val discover = cpp("DiscoverSubscriptionPages.cpp")
-        val ended = discover.indexOf("void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override")
-        assertTrue("缺少 RetainingTapGestureRecognizer::touchesEnded", ended >= 0)
-        val endedBlock = discover.substring(ended, discover.indexOf("void touchesCancelled", ended))
-        val releaseAt = endedBlock.indexOf("press(false);")
-        val dispatchAt = endedBlock.indexOf("TapGestureRecognizer::touchesEnded")
+        val press = cpp("momui/PressFeedbackTapGestureRecognizer.h")
+        val ended = press.indexOf("void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override")
+        assertTrue("缺少公共 PressFeedbackTapGestureRecognizer::touchesEnded", ended >= 0)
+        val endedBlock = press.substring(ended, press.indexOf("void touchesCancelled", ended))
+        val releaseAt = endedBlock.indexOf("setPressed(view(), false);")
+        val dispatchAt = endedBlock.indexOf("uiui::TapGestureRecognizer::touchesEnded")
         assertTrue("touchesEnded 必须先松手复位再派发点按回调", releaseAt >= 0 && dispatchAt > releaseAt)
-        val cancelled = discover.indexOf("void touchesCancelled(const uiui::Touches &touches, const uiui::Event &event) override")
-        val cancelledBlock = discover.substring(cancelled, discover.indexOf("\n    }", cancelled) + 6)
-        val cancelReleaseAt = cancelledBlock.indexOf("press(false);")
-        val cancelDispatchAt = cancelledBlock.indexOf("TapGestureRecognizer::touchesCancelled")
+        val cancelled = press.indexOf("void touchesCancelled(const uiui::Touches &touches, const uiui::Event &event) override")
+        val cancelledBlock = press.substring(cancelled, press.indexOf("\n    }", cancelled) + 6)
+        val cancelReleaseAt = cancelledBlock.indexOf("setPressed(view(), false);")
+        val cancelDispatchAt = cancelledBlock.indexOf("uiui::TapGestureRecognizer::touchesCancelled")
         assertTrue("touchesCancelled 必须先松手复位再派发取消", cancelReleaseAt >= 0 && cancelDispatchAt > cancelReleaseAt)
     }
 

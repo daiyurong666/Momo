@@ -15,7 +15,6 @@ import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
-import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * JAV 原生线路专用回环网关（Android 对齐 iOS MOMJav/JavPlaybackGateway.swift）：
@@ -46,7 +45,6 @@ object JavPlaybackGateway {
     }
 
     private val lock = Any()
-    private val started = AtomicBoolean(false)
     private var server: ServerSocket? = null
     @Volatile private var port: Int = 0
     private val executor: ExecutorService = Executors.newCachedThreadPool { runnable ->
@@ -64,33 +62,50 @@ object JavPlaybackGateway {
     }
     private val inFlightPrewarm = ConcurrentHashMap<String, Boolean>()
 
-    private fun ensureServer(): Boolean {
-        if (port > 0) return true
-        synchronized(lock) {
-            if (port > 0) return true
-            if (!started.compareAndSet(false, true)) {
-                // 另一个线程正在启动，短暂等待端口就绪。
-                repeat(50) {
-                    if (port > 0) return true
-                    runCatching { Thread.sleep(20) }
-                }
-                return port > 0
-            }
-            return try {
-                val socket = ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"))
-                server = socket
-                port = socket.localPort
-                Thread({
+    private fun serverIsHealthyLocked(): Boolean {
+        val socket = server ?: return false
+        return port > 0 && socket.isBound && !socket.isClosed
+    }
+
+    private fun ensureServer(): Boolean = synchronized(lock) {
+        if (serverIsHealthyLocked()) return true
+
+        // ServerSocket 被系统回收或 accept 线程退出后，旧实现仍保留 port/started，
+        // 后续租约只会返回死端口。这里完整复位并重建监听，失败也必须如实返回 false。
+        val stale = server
+        server = null
+        port = 0
+        runCatching { stale?.close() }
+        val socket = try {
+            ServerSocket(0, 64, InetAddress.getByName("127.0.0.1"))
+        } catch (_: Throwable) {
+            return false
+        }
+        try {
+            server = socket
+            port = socket.localPort
+            Thread({
+                try {
                     while (!socket.isClosed) {
                         val client = runCatching { socket.accept() }.getOrNull() ?: break
                         executor.execute { handleClient(client) }
                     }
-                }, "jav-gateway-accept").apply { isDaemon = true }.start()
-                true
-            } catch (_: Throwable) {
-                port = 0
-                true
-            }
+                } finally {
+                    runCatching { socket.close() }
+                    synchronized(lock) {
+                        if (server === socket) {
+                            server = null
+                            port = 0
+                        }
+                    }
+                }
+            }, "jav-gateway-accept").apply { isDaemon = true }.start()
+            true
+        } catch (_: Throwable) {
+            runCatching { socket.close() }
+            if (server === socket) server = null
+            port = 0
+            false
         }
     }
 
@@ -283,7 +298,7 @@ object JavPlaybackGateway {
         val cacheKey = remote.toString()
 
         if (mayBeContainer || headerType.contains("image/png") || headerType.contains("octet-stream")) {
-            val extracted = extractContainerPayload(raw, "JPLP") ?: extractContainerPayload(raw, "JPVR")
+            val extracted = JavContainer.extractPayload(raw, "JPLP") ?: JavContainer.extractPayload(raw, "JPVR")
             if (extracted != null && extracted.isNotEmpty()) {
                 val text = playlistText(extracted)
                 if (text != null && looksLikePlaylist(text)) {
@@ -673,35 +688,6 @@ object JavPlaybackGateway {
         val path = runCatching { URI(toString()).path }.getOrNull().orEmpty()
         val name = path.substringAfterLast('/')
         return if (name.contains('.')) name.substringAfterLast('.') else ""
-    }
-
-    private fun extractContainerPayload(data: ByteArray, magic: String): ByteArray? {
-        val marker = magic.toByteArray(Charsets.US_ASCII)
-        var location = -1
-        outer@ for (i in 0..(data.size - marker.size)) {
-            var matched = true
-            for (j in marker.indices) {
-                if (data[i + j] != marker[j]) {
-                    matched = false
-                    break
-                }
-            }
-            if (matched) {
-                location = i
-                break@outer
-            }
-        }
-        if (location < 0 || location + 16 > data.size) return null
-        val b0 = data[location + 8].toLong() and 0xFF
-        val b1 = (data[location + 9].toLong() and 0xFF) shl 8
-        val b2 = (data[location + 10].toLong() and 0xFF) shl 16
-        val b3 = (data[location + 11].toLong() and 0xFF) shl 24
-        val declared = (b0 or b1 or b2 or b3).toInt()
-        val offset = location + 16
-        val available = data.size - offset
-        val length = if (declared > 0) minOf(declared, available) else available
-        if (length <= 0) return null
-        return data.copyOfRange(offset, offset + length)
     }
 
     private fun sniffMediaType(data: ByteArray, fallbackURL: URL): String {

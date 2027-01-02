@@ -59,6 +59,13 @@ data class FlashFeedSnapshot(
     val savedAtMs: Long,
 )
 
+/** Cloud 随机池响应，字段等价 iOS FlashCloudRandomService.fetch。 */
+data class FlashCloudRandomPage(
+    val items: List<FlashItem>,
+    val exhausted: Boolean = false,
+    val reset: Boolean = false,
+)
+
 /** 元数据判定缓存条目（24 小时有效）。 */
 data class FlashFilterCacheEntry(
     val blocked: Boolean,

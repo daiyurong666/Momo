@@ -10,6 +10,7 @@
 #include "SettingsIcons.h"
 #include "MOMDesignTokens.h"
 #include "MOMLayoutMetrics.h"
+#include "momui/PressFeedbackTapGestureRecognizer.h"
 
 #include "UiUi/Animation/ViewAnimation/ViewAnimation.h"
 #include "UiUi/Colors/Color.h"
@@ -62,9 +63,9 @@ class TapTarget {
 };
 
 // UiUi 手势 target 是 weak_ptr；由手势自身强持有回调 target，避免局部 shared_ptr 析构后点击失效。
-class RetainingTapGestureRecognizer final : public uiui::TapGestureRecognizer {
+class RetainingTapGestureRecognizer final : public momui::PressFeedbackTapGestureRecognizer {
     public:
-    RetainingTapGestureRecognizer() : uiui::TapGestureRecognizer(1) {}
+    RetainingTapGestureRecognizer() : momui::PressFeedbackTapGestureRecognizer() {}
     void holdTarget(const std::shared_ptr<TapTarget> &target) { target_ = target; }
 
     private:

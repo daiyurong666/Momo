@@ -530,3 +530,14 @@
 - Debug APK：44,093,305 字节，SHA-256 `ac6df4d99009c1ce79312da5c80739729221cbb9f89c9ff596b90279069478c3`；签名证书与 Release/旧包一致。
 - 三份更新清单已同步：`build_id=e715097e7a9a0e7b`、`apk_size=22766427`、`apk_sha256=ce7d0a2e...`，notes 仅本轮 3 条通俗说明，永久 GitHub Release 下载地址保持不变。
 - **真机未验收（无真机/模拟器）**：刷新控件设备观感、进程内真实生命周期与内存、线上缓存恢复、外部存储持久化、真实触摸卡死恢复、动画观感、低端机 FPS/120Hz 抖动及 Adreno/Mali GPU 耗时均未验证；宿主机并发与原生行为测试不等同于设备或外部系统保证。
+
+## 第八十三轮（BH99）：UiUi 交互、快闪随机池、JAV 链路与图片内存审查
+
+- 版本保持 `0.4.4 / build 8`。快闪改为 iOS 随机页、持久 seen、Cloud 24 条与本机回退；JAV 回环失效监听可重建，线路过滤和清晰度解析有真实回环/二进制夹具；共享图片缓存释放完成历史强像素并支持 trim 后重取；公共按压、模块 0.93/0.76 触感、系统 reduced-motion、zoom 圆角与双页面左缘返回已接入。
+- 中间构建真实发现并修复发现/订阅左缘方法归属及订阅 zoom 坐标系错误；全量测试初次失败还暴露固定第 6 页测试夹具与真实 IO 调度假设，已通过覆盖随机页队列和测试调度器注入修正，没有删除生产异步优化。
+- 最终全量 JVM：**94 个测试类 / 468 条用例，0 失败 / 0 错误 / 7 跳过（461 条通过）**，由本轮最终 XML 实际汇总；`ProjectAuditRound83Test` 5 条与 `FlashFeedEngineParityRound83Test` 3 条均通过。
+- 完整终验：`./gradlew :app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --max-workers=2 --no-daemon` → **BUILD SUCCESSFUL**（`../build_uiuishell_r83_final.log`，6m 18s）；Android 构建日志中 Kotlin/Java、C/C++/CMake 告警与 `Missing class` 均为 0。四组宿主原生回归（图片 trim、按压、zoom、UiUi Round81 动画）均实际运行通过。
+- 门禁：`run_gates.py --selftest` **ALL PASS**；正式三大门禁族 **114 项 ALL PASS**（SQ 11 + BW 4 + BH 99），BH99 已写入发布台账，结果见 `../gates_uiuishell_r83_final.log`。
+- Release APK：22,786,907 字节，SHA-256 `b9a006306a6f28a6a6baea96fda5cc13eb30b23b4e636bd298028db55658dc1a`；`zipalign -c -P 16 4` 通过，`apksigner verify` v2/v3 通过，仅 `arm64-v8a`。Debug APK：44,143,059 字节，SHA-256 `f74526d12ca2d201990187d0b55d8725ea9d549ffb3b7a1ec479e856cfd930a3`。
+- 三份更新清单已同步：`build_id=04e665c93be870a8`、`apk_size=22786907`、`apk_sha256=b9a00630...`，notes 仅本轮 3 条通俗说明，永久 GitHub Release 下载地址保持不变。
+- **真机未验收，模拟器未验收**：没有当前构建 FPS、GPU 时间戳或视觉截图，不宣称低端机流畅保证或提升百分比；JAV 清晰度解析尚未接可见线路 UI，发现/订阅完整业务“完全等价”仍未证实。详见 `ROUND83_IOS_PARITY_PERFORMANCE.md`。

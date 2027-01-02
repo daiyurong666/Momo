@@ -14,8 +14,9 @@ namespace momui::motion {
 // response / damping literals.
 inline constexpr double kPi = std::numbers::pi_v<double>;
 
-inline constexpr double kPressOmega = 16.0;
-inline constexpr double kPressZeta = 0.6;
+inline constexpr double kPressResponse = 0.22;
+inline constexpr double kPressZeta = 0.72;
+inline constexpr double kPressOmega = 2.0 * kPi / kPressResponse;
 inline constexpr double kHoverXOmega = 17.0;
 inline constexpr double kHoverXZeta = 0.42;
 inline constexpr double kHoverYOmega = 12.0;
@@ -30,7 +31,6 @@ inline constexpr double kSheetResponse = 0.344; // 2 * pi * sqrt(3 / 1000)
 inline constexpr double kSheetDamping = 1.0;
 inline constexpr double kSheetFlickDamping = 0.8;
 
-inline constexpr double kPressResponse = 2.0 * kPi / kPressOmega;
 inline constexpr double kHoverXResponse = 2.0 * kPi / kHoverXOmega;
 inline constexpr double kHoverYResponse = 2.0 * kPi / kHoverYOmega;
 inline constexpr double kSlideResponse = 2.0 * kPi / kSlideOmega;

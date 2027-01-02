@@ -11,6 +11,7 @@
 #include "SpringSheetDrag.h"
 #include "momui/GlassStyleKit.h"
 #include "momui/PageTransition.h"
+#include "momui/PressFeedbackTapGestureRecognizer.h"
 #include "momui/SheetPresentationKit.h"
 
 #include "UiUi/Animation/ViewAnimation/ViewAnimation.h"
@@ -123,9 +124,9 @@ class TapTarget {
 };
 
 // UiUi 手势 target 为 weak_ptr；由手势自身强持有回调 target，避免局部 shared_ptr 析构后点击全部失效。
-class RetainingTapGestureRecognizer final : public uiui::TapGestureRecognizer {
+class RetainingTapGestureRecognizer final : public momui::PressFeedbackTapGestureRecognizer {
     public:
-    RetainingTapGestureRecognizer() : uiui::TapGestureRecognizer(1) {}
+    RetainingTapGestureRecognizer() : momui::PressFeedbackTapGestureRecognizer() {}
     void holdTarget(const std::shared_ptr<TapTarget> &target) { target_ = target; }
 
     private:

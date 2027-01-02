@@ -13,6 +13,8 @@
 #include "MOMLayoutMetrics.h"
 #include "SpringSheetDrag.h"
 #include "momui/PageTransition.h"
+#include "momui/InteractiveEdgeBackController.h"
+#include "momui/PressFeedbackTapGestureRecognizer.h"
 #include "momui/SearchBarView.h"
 #include "momui/SheetPresentationKit.h"
 #include "UiUiAndroidTextInputBridge.h"
@@ -315,62 +317,29 @@ class TapTarget {
     void fire() { if (onTap) onTap(); }
 };
 
-class RetainingTapGestureRecognizer final : public uiui::TapGestureRecognizer {
+class RetainingTapGestureRecognizer final : public momui::PressFeedbackTapGestureRecognizer {
     public:
-    RetainingTapGestureRecognizer() : uiui::TapGestureRecognizer(1) {}
+    RetainingTapGestureRecognizer() : momui::PressFeedbackTapGestureRecognizer() {}
     void holdTarget(const std::shared_ptr<TapTarget> &target) { target_ = target; }
-
-    // 第七十九轮：对齐 iOS 控制器的按压反馈——按下原位轻微收缩，松手/取消弹簧回弹；
-    // 仅改呈现 transform，不触发重排，卡片位置与命中区域保持不动。
-    void press(bool down) {
-        const auto target = view();
-        if (!target) return;
-        const std::weak_ptr<View> weak = target;
-        const double scale = down ? 0.965 : 1.0;
-        const auto transform = ipr::Transform3D::affine(ipr::AffineTransform{scale, 0.0, 0.0, scale, 0.0, 0.0});
-        if (down) {
-            uiui::View::animateSpring(
-                0.14, 0.10, 0.0, 0.0, uiui::AnimationOptions(1, false, false, false, true),
-                [weak, transform]() {
-                    if (const auto v = weak.lock()) v->setTransform(transform);
-                }
-            );
-        } else {
-            uiui::View::animateSpring(
-                0.30, 0.22, 0.0, 0.0, uiui::AnimationOptions(1, false, false, false, true),
-                [weak]() {
-                    if (const auto v = weak.lock()) v->setTransform(ipr::Transform3D::identity);
-                },
-                [weak](bool) {
-                    if (const auto v = weak.lock()) v->setTransform(ipr::Transform3D::identity);
-                }
-            );
-        }
-    }
-
-    protected:
-    void touchesBegan(const uiui::Touches &touches, const uiui::Event &event) override {
-        uiui::TapGestureRecognizer::touchesBegan(touches, event);
-        press(true);
-    }
-    void touchesEnded(const uiui::Touches &touches, const uiui::Event &event) override {
-        // 先松手回弹再派发点按回调：回调经 JNI 同步触发状态更新/重建时，布局看到的不是按下态缩放。
-        press(false);
-        uiui::TapGestureRecognizer::touchesEnded(touches, event);
-    }
-    void touchesCancelled(const uiui::Touches &touches, const uiui::Event &event) override {
-        press(false);
-        uiui::TapGestureRecognizer::touchesCancelled(touches, event);
+    void setFeedback(double scale, double alpha, bool lightImpact) {
+        scale_ = scale;
+        alpha_ = alpha;
+        lightImpact_ = lightImpact;
     }
 
     private:
     std::shared_ptr<TapTarget> target_;
+    double scale_ = 0.96;
+    double alpha_ = 0.78;
+    bool lightImpact_ = false;
 };
 
-void attachTap(const std::shared_ptr<View> &view, std::function<void()> handler) {
+void attachTap(const std::shared_ptr<View> &view, std::function<void()> handler,
+               double pressScale = 0.96, double pressAlpha = 0.78, bool lightImpact = false) {
     auto target = std::make_shared<TapTarget>();
     target->onTap = std::move(handler);
     auto tap = std::make_shared<RetainingTapGestureRecognizer>();
+    tap->setFeedback(pressScale, pressAlpha, lightImpact);
     tap->holdTarget(target);
     tap->addTarget(target, &TapTarget::fire);
     view->addGestureRecognizer(tap);
@@ -946,9 +915,10 @@ struct DiscoverPageView::Impl {
     double lastContentWidth = 0.0;
     double lastContentOffsetX = 0.0;
     std::string lastRenderedStage;
-    std::optional<ipr::Rect> zoomPendingSource;
+    std::shared_ptr<uiui::PanGestureRecognizer> edgeBackPan;
+    std::optional<momui::PageZoomAnchor> zoomPendingSource;
     double zoomPendingTimestamp = -1.0;
-    std::unordered_map<std::string, ipr::Rect> zoomStageAnchors;
+    std::unordered_map<std::string, momui::PageZoomAnchor> zoomStageAnchors;
     std::unordered_map<std::string, ipr::Point> stageScrollOffsets;
     // 第五十轮：通用列表卡片窗口化槽位。所有发现模块的列表/JAV 首页分区共用同一套视口挂载机制，
     // 离屏卡片的玻璃/文字/封面子树不创建，从根源上压住 4380 层与 22 Mpx 背板风暴。
@@ -2500,15 +2470,20 @@ struct DiscoverPageView::Impl {
         bool layoutAffected = false;
         for (const auto &entry : completed) {
             const std::string path = mom::AsyncImageDecoder::pathFromKey(entry.key);
-            if (!entry.image) {
-                // 解码失败也要移除待布局项，否则 pending 永不收敛，详情页会一直停在占位布局。
-                if (stage == "detail" || stage == "sourceDetail") pendingCoverLayoutPaths.erase(path);
-                continue;
-            }
             const size_t split = entry.key.rfind('\n');
             int dim = 640;
             if (split != std::string::npos) {
                 try { dim = std::stoi(entry.key.substr(split + 1)); } catch (...) { dim = 640; }
+            }
+            if (entry.succeeded && !entry.image) {
+                // trimMemory 可能已释放完成记录和 LRU 中的像素；重新入队而不是把成功记录误判为解码失败。
+                requestCoverImage(path, dim);
+                continue;
+            }
+            if (!entry.image) {
+                // 解码失败也要移除待布局项，否则 pending 永不收敛，详情页会一直停在占位布局。
+                if (stage == "detail" || stage == "sourceDetail") pendingCoverLayoutPaths.erase(path);
+                continue;
             }
             auto it = coverReceivers.find(path);
             if (it != coverReceivers.end()) {
@@ -6559,14 +6534,16 @@ struct DiscoverPageView::Impl {
         const auto container = ownerPtr->superview();
         ipr::Rect rect{};
         if (!container || !momui::pageRectOfViewInContainer(source, container, rect)) return;
-        zoomPendingSource = rect;
+        zoomPendingSource = momui::PageZoomAnchor{
+            rect, source->layer() ? source->layer()->cornerRadius() : 0.0,
+        };
         zoomPendingTimestamp = zoomClockSeconds();
     }
 
-    std::optional<ipr::Rect> consumeZoomPending() {
+    std::optional<momui::PageZoomAnchor> consumeZoomPending() {
         if (!zoomPendingSource) return std::nullopt;
         const bool fresh = zoomPendingTimestamp > 0.0 && (zoomClockSeconds() - zoomPendingTimestamp) <= 2.0;
-        std::optional<ipr::Rect> result = fresh ? zoomPendingSource : std::nullopt;
+        std::optional<momui::PageZoomAnchor> result = fresh ? zoomPendingSource : std::nullopt;
         zoomPendingSource.reset();
         zoomPendingTimestamp = -1.0;
         return result;
@@ -6574,12 +6551,42 @@ struct DiscoverPageView::Impl {
 
     void attachCardTap(const std::shared_ptr<View> &view, std::function<void()> handler) {
         std::weak_ptr<View> weakView = view;
+        const bool strongFeedback = selectedId == "jav" || selectedId == "huangguo";
         attachTap(view, [this, weakView, handler = std::move(handler)]() {
             if (const auto v = weakView.lock()) {
                 rememberZoomSource(v);
             }
             if (handler) handler();
-        });
+        }, strongFeedback ? 0.93 : 0.96, strongFeedback ? 0.76 : 0.78, strongFeedback);
+    }
+
+    std::optional<momui::PageZoomAnchor> edgeBackAnchor() {
+        if (!owner) return std::nullopt;
+        const auto it = zoomStageAnchors.find(stage);
+        if (it == zoomStageAnchors.end()) return std::nullopt;
+        const auto page = owner->shared_from_this();
+        const auto origin = page->convertPointFromSuperview(it->second.rect.origin);
+        if (!origin) return std::nullopt;
+        return momui::PageZoomAnchor{
+            ipr::Rect{origin->x, origin->y, it->second.rect.size.width, it->second.rect.size.height},
+            it->second.sourceCornerRadius,
+        };
+    }
+
+    void installInteractiveEdgeBack() {
+        if (edgeBackPan || !owner) return;
+        const auto page = owner->shared_from_this();
+        momui::InteractiveEdgeBackController::Callbacks callbacks;
+        callbacks.canBegin = [this]() {
+            return stage != "list" && !onePlayerOpen && !oneSheetPresented && !onePanelOpen && !ltxAccountOpen;
+        };
+        callbacks.update = [this, page](double progress) {
+            if (!scroll) return;
+            momui::updatePageZoomInteraction(scroll, page, edgeBackAnchor().value_or(momui::PageZoomAnchor{}), progress);
+        };
+        callbacks.finish = [this]() { if (emit) emit("back"); };
+        callbacks.cancel = [this]() { momui::cancelPageZoomInteraction(scroll); };
+        edgeBackPan = momui::InteractiveEdgeBackController::attach(page, std::move(callbacks));
     }
 
     void rebuildContent() {
@@ -6592,10 +6599,11 @@ struct DiscoverPageView::Impl {
         cardCacheClock = 0;
         cardCacheCount = 0;
         if (!built || !content) return;
+        installInteractiveEdgeBack();
         const bool stageTransition = !lastRenderedStage.empty() && lastRenderedStage != stage;
         const bool stageTransitionForward = (lastRenderedStage == "list" || lastRenderedStage == "module") &&
                                             (stage == "module" || stage == "detail");
-        std::optional<ipr::Rect> returnZoomAnchor;
+        std::optional<momui::PageZoomAnchor> returnZoomAnchor;
         std::shared_ptr<ScrollView> outgoingScroll;
         if (stageTransition && stageTransitionForward && scroll) {
             stageScrollOffsets[lastRenderedStage] = scroll->contentOffset();
@@ -6652,7 +6660,7 @@ struct DiscoverPageView::Impl {
         }
         if (!lastRenderedStage.empty() && lastRenderedStage != stage) {
             const bool forward = stageTransitionForward;
-            std::optional<ipr::Rect> zoomAnchor;
+            std::optional<momui::PageZoomAnchor> zoomAnchor;
             if (forward) {
                 zoomAnchor = consumeZoomPending();
                 if (zoomAnchor) zoomStageAnchors[stage] = *zoomAnchor;
@@ -6664,20 +6672,20 @@ struct DiscoverPageView::Impl {
             if (forward && zoomAnchor && page && container) {
                 // 整页视图从卡片矩形原位展开（content 本身可能是多屏高的滚动内容，直接缩放会偏离视口）。
                 momui::resetPageTransition(page);
-                momui::animatePageInFromSource(page, container, *zoomAnchor, 0.0);
+                momui::animatePageInFromSource(page, container, zoomAnchor->rect, 0.0, {}, zoomAnchor->sourceCornerRadius);
             } else if (!forward && zoomAnchor && outgoingScroll && page) {
                 momui::resetPageTransition(page);
                 // 锚点记录于 owner 的父视图坐标；退出层是 owner 的直接子视图，先换算到 owner 局部坐标。
-                const auto origin = page->convertPointFromSuperview(zoomAnchor->origin);
+                const auto origin = page->convertPointFromSuperview(zoomAnchor->rect.origin);
                 if (origin) {
-                    const ipr::Rect localAnchor{origin->x, origin->y, zoomAnchor->size.width, zoomAnchor->size.height};
+                    const ipr::Rect localAnchor{origin->x, origin->y, zoomAnchor->rect.size.width, zoomAnchor->rect.size.height};
                     momui::animatePageIn(content, 0.0);
                     momui::animatePageOutToSource(outgoingScroll, page, localAnchor, [outgoingScroll](bool) {
                         // 退出层绝不会重新成为当前层；完成或取消都可移除，避免快速操作留下透明拦截层。
                         outgoingScroll->setHidden(true);
                         outgoingScroll->removeFromSuperview();
                         outgoingScroll->setUserInteractionEnabled(true);
-                    });
+                    }, zoomAnchor->sourceCornerRadius);
                 } else {
                     outgoingScroll->removeFromSuperview();
                     momui::animatePageIn(content, 0.0);
@@ -6884,9 +6892,10 @@ struct SubscriptionPageView::Impl {
     double lastContentWidth = 0.0;
     double lastContentOffsetX = 0.0;
     std::string lastRenderedStage;
-    std::optional<ipr::Rect> zoomPendingSource;
+    std::shared_ptr<uiui::PanGestureRecognizer> edgeBackPan;
+    std::optional<momui::PageZoomAnchor> zoomPendingSource;
     double zoomPendingTimestamp = -1.0;
-    std::unordered_map<std::string, ipr::Rect> zoomStageAnchors;
+    std::unordered_map<std::string, momui::PageZoomAnchor> zoomStageAnchors;
     std::unordered_map<std::string, ipr::Point> stageScrollOffsets;
     std::vector<WindowSlot> windowSlots;
     bool windowSyncPending = false;
@@ -7428,14 +7437,18 @@ struct SubscriptionPageView::Impl {
         bool layoutAffected = false;
         for (const auto &entry : completed) {
             const std::string path = mom::AsyncImageDecoder::pathFromKey(entry.key);
-            if (!entry.image) {
-                if (stage == "source" || stage == "sourceDetail" || stage == "detail") pendingCoverLayoutPaths.erase(path);
-                continue;
-            }
             const size_t split = entry.key.rfind('\n');
             int dim = 640;
             if (split != std::string::npos) {
                 try { dim = std::stoi(entry.key.substr(split + 1)); } catch (...) { dim = 640; }
+            }
+            if (entry.succeeded && !entry.image) {
+                requestCoverImage(path, dim);
+                continue;
+            }
+            if (!entry.image) {
+                if (stage == "source" || stage == "sourceDetail" || stage == "detail") pendingCoverLayoutPaths.erase(path);
+                continue;
             }
             auto it = coverReceivers.find(path);
             if (it != coverReceivers.end()) {
@@ -9813,16 +9826,20 @@ struct SubscriptionPageView::Impl {
     void rememberZoomSource(const std::shared_ptr<View> &source) {
         if (!source || !owner) return;
         const auto ownerPtr = owner->shared_from_this();
+        const auto container = ownerPtr->superview();
+        if (!container) return;
         ipr::Rect rect{};
-        if (!momui::pageRectOfViewInContainer(source, ownerPtr, rect)) return;
-        zoomPendingSource = rect;
+        if (!momui::pageRectOfViewInContainer(source, container, rect)) return;
+        zoomPendingSource = momui::PageZoomAnchor{
+            rect, source->layer() ? source->layer()->cornerRadius() : 0.0,
+        };
         zoomPendingTimestamp = zoomClockSeconds();
     }
 
-    std::optional<ipr::Rect> consumeZoomPending() {
+    std::optional<momui::PageZoomAnchor> consumeZoomPending() {
         if (!zoomPendingSource) return std::nullopt;
         const bool fresh = zoomPendingTimestamp > 0.0 && (zoomClockSeconds() - zoomPendingTimestamp) <= 2.0;
-        std::optional<ipr::Rect> result = fresh ? zoomPendingSource : std::nullopt;
+        std::optional<momui::PageZoomAnchor> result = fresh ? zoomPendingSource : std::nullopt;
         zoomPendingSource.reset();
         zoomPendingTimestamp = -1.0;
         return result;
@@ -9830,22 +9847,53 @@ struct SubscriptionPageView::Impl {
 
     void attachCardTap(const std::shared_ptr<View> &view, std::function<void()> handler) {
         std::weak_ptr<View> weakView = view;
+        const bool strongFeedback = selectedId == "jav" || selectedId == "huangguo";
         attachTap(view, [this, weakView, handler = std::move(handler)]() {
             if (const auto v = weakView.lock()) {
                 rememberZoomSource(v);
             }
             if (handler) handler();
-        });
+        }, strongFeedback ? 0.93 : 0.96, strongFeedback ? 0.76 : 0.78, strongFeedback);
+    }
+
+    std::optional<momui::PageZoomAnchor> edgeBackAnchor() {
+        if (!owner) return std::nullopt;
+        const auto it = zoomStageAnchors.find(stage);
+        if (it == zoomStageAnchors.end()) return std::nullopt;
+        const auto page = owner->shared_from_this();
+        const auto origin = page->convertPointFromSuperview(it->second.rect.origin);
+        if (!origin) return std::nullopt;
+        return momui::PageZoomAnchor{
+            ipr::Rect{origin->x, origin->y, it->second.rect.size.width, it->second.rect.size.height},
+            it->second.sourceCornerRadius,
+        };
+    }
+
+    void installInteractiveEdgeBack() {
+        if (edgeBackPan || !owner) return;
+        const auto page = owner->shared_from_this();
+        momui::InteractiveEdgeBackController::Callbacks callbacks;
+        callbacks.canBegin = [this]() {
+            return stage != "list" && !playerOpen && !importPresented && !cookiePanelPresented;
+        };
+        callbacks.update = [this, page](double progress) {
+            if (!scroll) return;
+            momui::updatePageZoomInteraction(scroll, page, edgeBackAnchor().value_or(momui::PageZoomAnchor{}), progress);
+        };
+        callbacks.finish = [this]() { if (emit) emit("back"); };
+        callbacks.cancel = [this]() { momui::cancelPageZoomInteraction(scroll); };
+        edgeBackPan = momui::InteractiveEdgeBackController::attach(page, std::move(callbacks));
     }
 
     void rebuildContent() {
         if (!built || !content) return;
+        installInteractiveEdgeBack();
         const bool stageTransition = !lastRenderedStage.empty() && lastRenderedStage != stage;
         const bool stageTransitionForward = (lastRenderedStage == "list" || lastRenderedStage == "catalog" ||
                                              lastRenderedStage == "source") &&
                                             (stage == "catalog" || stage == "detail" ||
                                              stage == "source" || stage == "sourceDetail");
-        std::optional<ipr::Rect> returnZoomAnchor;
+        std::optional<momui::PageZoomAnchor> returnZoomAnchor;
         std::shared_ptr<ScrollView> outgoingScroll;
         if (stageTransition && stageTransitionForward && scroll) {
             stageScrollOffsets[lastRenderedStage] = scroll->contentOffset();
@@ -9911,7 +9959,7 @@ struct SubscriptionPageView::Impl {
         }
         if (!lastRenderedStage.empty() && lastRenderedStage != stage) {
             const bool forward = stageTransitionForward;
-            std::optional<ipr::Rect> zoomAnchor;
+            std::optional<momui::PageZoomAnchor> zoomAnchor;
             if (forward) {
                 zoomAnchor = consumeZoomPending();
                 if (zoomAnchor) zoomStageAnchors[stage] = *zoomAnchor;
@@ -9923,20 +9971,20 @@ struct SubscriptionPageView::Impl {
             if (forward && zoomAnchor && page && container) {
                 // 整页视图从卡片矩形原位展开（content 本身可能是多屏高的滚动内容，直接缩放会偏离视口）。
                 momui::resetPageTransition(page);
-                momui::animatePageInFromSource(page, container, *zoomAnchor, 0.0);
+                momui::animatePageInFromSource(page, container, zoomAnchor->rect, 0.0, {}, zoomAnchor->sourceCornerRadius);
             } else if (!forward && zoomAnchor && outgoingScroll && page) {
                 momui::resetPageTransition(page);
                 // 锚点记录于 owner 的父视图坐标；退出层是 owner 的直接子视图，先换算到 owner 局部坐标。
-                const auto origin = page->convertPointFromSuperview(zoomAnchor->origin);
+                const auto origin = page->convertPointFromSuperview(zoomAnchor->rect.origin);
                 if (origin) {
-                    const ipr::Rect localAnchor{origin->x, origin->y, zoomAnchor->size.width, zoomAnchor->size.height};
+                    const ipr::Rect localAnchor{origin->x, origin->y, zoomAnchor->rect.size.width, zoomAnchor->rect.size.height};
                     momui::animatePageIn(content, 0.0);
                     momui::animatePageOutToSource(outgoingScroll, page, localAnchor, [outgoingScroll](bool) {
                         // 退出层绝不会重新成为当前层；完成或取消都可移除，避免快速操作留下透明拦截层。
                         outgoingScroll->setHidden(true);
                         outgoingScroll->removeFromSuperview();
                         outgoingScroll->setUserInteractionEnabled(true);
-                    });
+                    }, zoomAnchor->sourceCornerRadius);
                 } else {
                     outgoingScroll->removeFromSuperview();
                     momui::animatePageIn(content, 0.0);

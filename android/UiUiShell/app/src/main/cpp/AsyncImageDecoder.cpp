@@ -128,21 +128,26 @@ std::vector<AsyncImageDecoder::Completed> AsyncImageDecoder::drain(uint64_t &cur
     {
         std::lock_guard<std::mutex> lock(mutex_);
         for (const auto &done : completed_) {
-            if (done.sequence > cursor) {
-                results.push_back(done);
+            if (done.sequence <= cursor) continue;
+            Completed copy = done;
+            if (copy.succeeded && !copy.image) {
+                // 另一页面已投递过该记录：从共享 LRU 恢复，不让历史队列再持有一份强引用。
+                const auto cached = cache_.find(copy.key);
+                if (cached != cache_.end()) copy.image = cached->second.image;
             }
+            results.push_back(std::move(copy));
         }
         if (!completed_.empty() && completed_.back().sequence > cursor) {
             cursor = completed_.back().sequence;
         }
-        // 保留最近 512 条完成记录，供另一页面在下一次轮询时补收；超出后批量淘汰最旧的一半。
+        // 保留最近 512 条轻量完成记录，供另一页面在下一次轮询时补收；超出后批量淘汰最旧的一半。
         if (completed_.size() > 512) {
             completed_.erase(completed_.begin(), completed_.begin() + 256);
         }
     }
     for (const auto &done : results) {
-        if (done.image) {
-            insertCache(done.key, done.image);
+        if (done.succeeded) {
+            if (done.image) insertCache(done.key, done.image);
         } else {
             if (failed_.size() > 4096) {
                 failed_.clear();
@@ -150,7 +155,25 @@ std::vector<AsyncImageDecoder::Completed> AsyncImageDecoder::drain(uint64_t &cur
             failed_.insert(done.key);
         }
     }
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        for (auto &done : completed_) {
+            // 像素所有权只保留在 LRU 和当前 ImageView；完成历史仅保存 sequence/key/成功状态。
+            done.image.reset();
+        }
+    }
     return results;
+}
+
+void AsyncImageDecoder::trimMemory() {
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        for (auto &done : completed_) done.image.reset();
+    }
+    cache_.clear();
+    lruOrder_.clear();
+    cacheBytes_ = 0;
+    failed_.clear();
 }
 
 bool AsyncImageDecoder::hasOutstanding() const {
@@ -211,7 +234,7 @@ void AsyncImageDecoder::workerLoop() {
 #endif
         {
             std::lock_guard<std::mutex> lock(mutex_);
-            completed_.push_back(Completed{nextSequence_++, job.key, image});
+            completed_.push_back(Completed{nextSequence_++, job.key, image, static_cast<bool>(image)});
             if (rerun_.erase(job.key) > 0) {
                 queue_.push_back(job);
             } else {

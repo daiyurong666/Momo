@@ -38,7 +38,7 @@ class GlassPressEffect {
         return contactLight_;
     }
 
-    static constexpr double kPressedScale = 0.965;
+    static constexpr double kPressedScale = 0.96;
     static constexpr double kRestScale = 1.0;
 
     private:

@@ -90,15 +90,16 @@ class UiUiArchitectureRound79Test {
     fun discoverTapPressAndGlassPerformanceAreOptimized() {
         val discover = cpp("DiscoverSubscriptionPages.cpp")
         for (needle in listOf(
-            "void press(bool down) {",
-            "const double scale = down ? 0.965 : 1.0;",
-            "void touchesBegan(const uiui::Touches &touches, const uiui::Event &event) override",
-            "void touchesCancelled(const uiui::Touches &touches, const uiui::Event &event) override",
+            "class RetainingTapGestureRecognizer final : public momui::PressFeedbackTapGestureRecognizer",
             "pageSharedGroup = \"mom.discover.shared\"",
             "return makeGlassCard(radius, interactive, style, pageSharedGroup);",
             "// 历史实现：return makeGlassCard(radius, interactive, style);",
         )) {
             assertContains("DiscoverSubscriptionPages.cpp", needle, discover)
+        }
+        val press = cpp("momui/PressFeedbackTapGestureRecognizer.h")
+        for (needle in listOf("pressedScale = 0.96", "pressedAlpha = 0.78", "0.22, 0.28", "reduceMotion()", "touchesCancelled")) {
+            assertContains("PressFeedbackTapGestureRecognizer.h", needle, press)
         }
         val bg = cpp("MOMDynamicBackground.cpp")
         for (needle in listOf(

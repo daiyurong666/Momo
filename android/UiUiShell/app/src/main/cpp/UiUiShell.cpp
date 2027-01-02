@@ -13,6 +13,7 @@
 // JNI 符号与 Java 侧 com.hzs.mo.ui.host.UiUiNative 一一对应。
 
 #include <cstring>
+#include "AsyncImageDecoder.h"
 #include "Platform/Android/Internal/AndroidGraphicsBridge.h"
 #include "Diagnostics/Diagnostics.h"
 #include "FlashPageView.h"
@@ -24,6 +25,7 @@
 #include "UiUiAndroidHost.h"
 #include "UiUiAndroidTextInputBridge.h"
 #include "momui/GlassPerfSampler.h"
+#include "momui/GlassEnvironment.h"
 #include "momui/GlassRenderPolicy.h"
 #include "UiUi/Application/WindowScene.h"
 #include "UiUi/Colors/Color.h"
@@ -650,6 +652,7 @@ Java_com_hzs_mo_ui_host_UiUiNative_trimMemory(JNIEnv *, jclass, jlong handle) {
         return;
     }
     session->host->trimMemory();
+    mom::AsyncImageDecoder::shared().trimMemory();
 }
 
 JNIEXPORT jboolean JNICALL
@@ -710,6 +713,13 @@ Java_com_hzs_mo_ui_host_UiUiNative_setLayoutEnvironment(JNIEnv *, jclass, jlong 
     Session *session = sessionFromHandle(handle);
     if (!session || !session->host) return;
     session->host->requestRedraw();
+}
+
+JNIEXPORT void JNICALL
+Java_com_hzs_mo_ui_host_UiUiNative_setReduceMotion(JNIEnv *, jclass, jlong handle, jboolean reduceMotion) {
+    momui::GlassEnvironment::shared().setReduceMotion(reduceMotion == JNI_TRUE);
+    Session *session = sessionFromHandle(handle);
+    if (session && session->host) session->host->requestRedraw();
 }
 
 // iOS DynamicBackground 同款根画布：只更新根视图动态背景，不重建任何业务页。
