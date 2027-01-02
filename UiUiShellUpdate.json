@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "ce7d0a2e0111170b9a29a4ef6c4dcd02fc4038357cf8b395ede5a40b1afdcf03",
-  "apk_size": 22766427,
+  "apk_sha256": "b9a006306a6f28a6a6baea96fda5cc13eb30b23b4e636bd298028db55658dc1a",
+  "apk_size": 22786907,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-02T12:23:39+08:00",
-  "notes": "1. 修复发现页下拉刷新后可能一直显示加载的问题。 2. 完善页面退出后的资源释放，减少持续浏览后的卡顿和异常。 3. 提升封面、订阅及本地缓存写入的稳定性，避免并行加载时内容丢失或损坏。",
-  "build_id": "e715097e7a9a0e7b"
+  "updated_at": "2027-01-02T14:52:57+08:00",
+  "notes": "1. 优化快闪随机推荐与已看记录，提升刷新、续播和云端线路的稳定性。 2. 完善发现与订阅的卡片缩放返回、按压触感和封面加载，减少内存压力下的空白与卡顿。 3. 修复部分播放线路失效、广告或预告混入及清晰度识别的问题，提升播放稳定性。",
+  "build_id": "04e665c93be870a8"
 }
