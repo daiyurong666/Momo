@@ -3891,7 +3891,37 @@ else
   bad "B916m 已校验源码快照同步 GitHub 的工作流语法与安全路径检查" "Release 工作流未通过静态验证"
 fi
 
-echo "── 行为门禁总汇（含 B776–B782、B901–B916）：$PASS 通过 / $FAIL 失败 ──"
+echo "── 行为门禁 · 垃圾文件识别与 115 人工确认删除（2027-01-02）──"
+JUNK_VIEW="$ROOT/Sources/MOMPeach/PeachJunkFileView.swift"
+fixed_has "B917a 设置数据分组接入垃圾文件识别" 'title: "垃圾文件识别"' "$SRC/Features/Settings/SettingsSection.swift"
+fixed_has "B917b 扫描复用挂载目录和现有目录选择器" 'Peach115DirectoryPickerView' "$JUNK_VIEW"
+fixed_not "B917c 女优库不得借用同作品任意演员头像" 'actorAvatarURLStrings.values.first' "$ROOT/Sources/MOMPeach/PeachViews.swift"
+if python3 "$ROOT/tools/junk_file_gate/check.py" > /tmp/mom_b917_junk_gate.log 2>&1; then
+  ok "B917d 垃圾识别 Swift 规则、删除副作用与恢复路径夹具"
+else
+  bad "B917d 垃圾识别 Swift 规则、删除副作用与恢复路径夹具" "$(tail -2 /tmp/mom_b917_junk_gate.log)"
+fi
+if [ -f "$ROOT/JUNK_FILES.md" ]; then
+  ok "B917e 垃圾识别规则、上游边界与真机缺口已登记"
+else
+  bad "B917e 垃圾识别规则、上游边界与真机缺口已登记" "缺少 JUNK_FILES.md"
+fi
+
+echo "── 行为门禁 · 女优库本人头像与原图比例布局（2027-01-02）──"
+fixed_has "B918a 女优行使用独立自适应头像组件" 'PeachActressAvatarImage(name: group.name, exactAvatarURL: group.avatarURL)' "$ROOT/Sources/MOMPeach/PeachViews.swift"
+fixed_has "B918b 头像按原图比例完整缩放" '.scaledToFit()' "$ROOT/Sources/MOMPeach/PeachActressAvatarImage.swift"
+if python3 "$ROOT/tools/actress_avatar_gate/check.py" > /tmp/mom_b918_avatar_gate.log 2>&1; then
+  ok "B918c 本人身份、无封面回退、横竖方图比例与自适应圆角夹具"
+else
+  bad "B918c 本人身份、无封面回退、横竖方图比例与自适应圆角夹具" "$(tail -2 /tmp/mom_b918_avatar_gate.log)"
+fi
+if [ -f "$ROOT/ACTRESS_AVATAR_REGRESSION.md" ]; then
+  ok "B918d 女优头像根因、交互合同与真机边界已登记"
+else
+  bad "B918d 女优头像根因、交互合同与真机边界已登记" "缺少 ACTRESS_AVATAR_REGRESSION.md"
+fi
+
+echo "── 行为门禁总汇（含 B776–B782、B901–B918）：$PASS 通过 / $FAIL 失败 ──"
 if [ "$FAIL" -gt 0 ]; then
   printf '阻断发布：\n'; for f in "${FAILED[@]}"; do printf '  - %s\n' "$f"; done
   exit 1

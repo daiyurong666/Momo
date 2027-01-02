@@ -9,7 +9,7 @@ import MOMHuangguo
 import ImmortalizerJailed
 
 // MARK: - 5.1 SettingsViewController 对齐版设置页
-/// 结构：媒体任务 7 行 + 配置 6 行 + 外观 6 行 + 数据 5 行 + 关于 2 行，
+/// 结构：媒体任务 7 行 + 配置 6 行 + 外观 6 行 + 数据 6 行 + 关于 2 行，
 /// 并保留 MOM 自动化能力「过门能力」为独立分区；删除了未接线、无持久化的空条目。
 struct SettingsSection: View {
     @AppStorage("mom.theme") private var themeRaw: String = ThemeMode.dark.rawValue
@@ -315,6 +315,23 @@ struct SettingsSection: View {
                             value: ""
                         )
                         .momZoomSource(id: "settings-cache-management", in: zoomNamespace)
+                    }
+                    .buttonStyle(.momRowPress)
+
+                    divider
+
+                    NavigationLink {
+                        PeachJunkFileView()
+                            .momZoomDestination(id: "settings-junk-file-review", in: zoomNamespace)
+                    } label: {
+                        settingRow(
+                            title: "垃圾文件识别",
+                            subtitle: "扫描 115 文件 · 人工选择并二次确认后删除",
+                            symbol: "trash.circle.fill",
+                            tone: .red,
+                            value: ""
+                        )
+                        .momZoomSource(id: "settings-junk-file-review", in: zoomNamespace)
                     }
                     .buttonStyle(.momRowPress)
 

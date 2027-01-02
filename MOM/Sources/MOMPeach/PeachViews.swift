@@ -662,7 +662,7 @@ struct PeachActressListView: View {
 
     private var allGroups: [PeachLibraryActressGroup] {
         var buckets: [String: [PeachLibraryItem]] = [:]
-        var avatars: [String: String] = [:]
+        var metadataAvatars: [String: String] = [:]
         for item in library.items {
             let names = item.metadata.actorNames
                 .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -670,18 +670,19 @@ struct PeachActressListView: View {
             var seen = Set<String>()
             for name in names where seen.insert(name).inserted {
                 buckets[name, default: []].append(item)
-                if avatars[name] == nil {
-                    if let url = item.metadata.actorAvatarURLStrings[name], !url.isEmpty {
-                        avatars[name] = url
-                    } else if let firstAvatar = item.metadata.actorAvatarURLStrings.values.first(where: { !$0.isEmpty }) {
-                        avatars[name] = firstAvatar
-                    }
+                // 只接受字典里属于当前演员的 URL，禁止借用同作品其他演员的头像。
+                if (metadataAvatars[name] ?? "").isEmpty,
+                   let url = item.metadata.actorAvatarURLStrings[name], !url.isEmpty {
+                    metadataAvatars[name] = url
                 }
             }
         }
+        // 自定义头像和别名目录优先；该调用只读现有缓存，不让女优列表等待目录下载。
+        let catalogAvatars = PeachPerformerAvatarService.shared.cachedAvatars(for: Array(buckets.keys))
         return buckets.map { name, items in
             let ordered = items.sorted { $0.updatedAt > $1.updatedAt }
-            return PeachLibraryActressGroup(name: name, avatarURL: avatars[name] ?? "", items: ordered)
+            let avatar = catalogAvatars[name] ?? metadataAvatars[name] ?? ""
+            return PeachLibraryActressGroup(name: name, avatarURL: avatar, items: ordered)
         }
         .sorted { lhs, rhs in
             if lhs.items.count != rhs.items.count { return lhs.items.count > rhs.items.count }
@@ -774,17 +775,7 @@ struct PeachActressListView: View {
         GlassCard(radius: Radius.card, padding: Space.xs) {
             HStack(spacing: Space.sm) {
                 ZStack(alignment: .bottomTrailing) {
-                    if group.avatarURL.isEmpty {
-                        PeachPosterImage(
-                            localPath: group.primaryItem?.effectivePosterPath ?? "",
-                            remoteURL: group.primaryItem?.effectiveRemotePosterURLString ?? "",
-                            cornerRadius: 18
-                        )
-                        .frame(width: 58, height: 76)
-                    } else {
-                        PeachPosterImage(localPath: "", remoteURL: group.avatarURL, cornerRadius: 29)
-                            .frame(width: 58, height: 58)
-                    }
+                    PeachActressAvatarImage(name: group.name, exactAvatarURL: group.avatarURL)
                     Text("\(group.items.count)")
                         .font(.caption2.weight(.bold))
                         .foregroundStyle(.white)
