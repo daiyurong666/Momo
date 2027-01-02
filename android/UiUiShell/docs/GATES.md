@@ -316,4 +316,14 @@ python3 tools/gates/run_gates.py --selftest
 - 断言：快闪 1～10 随机页、3500 持久 seen、Cloud 24 条、空批次/无新条回本机回退、仅刷新清 seen 二次扫描、20 路分批元数据与过滤缓存 TTL/上限；JAV 失效回环 socket 健康检查与重建、线路过滤及 HLS/H264/MP4/容器清晰度解析；图片完成记录释放强像素、`trimMemory` 接 JNI、trim 后成功无像素记录重新入队；公共按压先恢复再派发、JAV/黄果 0.93/0.76 与 light impact、系统 reduced-motion；发现/订阅 zoom 圆角 morph、父视图统一锚点及双页面左缘返回。
 - 回归：`FlashFeedEngineTest` 19 条、`FlashFeedEngineParityRound83Test` 3 条、`JavPlaybackGatewayRecoveryTest` 1 条、`JavQualityProbeTest` 3 条、`JavStreamFilterTest` 1 条、`ProjectAuditRound83Test` 5 条；另有图片 trim、按压、zoom/左缘和 UiUi 动画宿主原生测试。
 - 夹具：`scan_round83` 正例读取当前源码，全空反例至少触发 35 项问题；`run_selftest()` 同步登记。
-- 边界：JAV 清晰度尚未接可见线路 UI，完整业务完全等价未证实；无设备 FPS/GPU 数据，真机未验收、模拟器未验收。详见 `ROUND83_IOS_PARITY_PERFORMANCE.md`。
+- 边界：BH99 当时 JAV 清晰度尚未接可见线路 UI；该后续缺口由第八十四轮 BH100 接续修复。无设备 FPS/GPU 数据，真机未验收、模拟器未验收。详见 `ROUND83_IOS_PARITY_PERFORMANCE.md`。
+
+## BH100 · 第八十四轮：JAV 四源可见选择与发现/订阅接线审查
+
+- 门禁函数：`gate_round84`（`tools/gates/run_gates.py`）。
+- 断言：四源逐源状态与清晰度进入 82% 液态玻璃 Sheet；自动源遵守 Pro → 123AV → JavDay → Jable 等待优先级；手动选择不被后台覆盖且主播放保持同源；云端保留全部线路与逐线路 headers；Cloud 关闭时 123AV / JavDay / Jable 本机解析仍接通。ONE 长按必须真实路由并读取长按倍速设置，松手恢复原倍速，不能只显示 HUD。
+- 生命周期：详情切换/退出取消费源任务并阻断旧 generation；宿主关闭 Sheet 不得过早清理类型；源状态只局部重建 Sheet；后台清晰度探测并发上限 4。
+- 独立云播：115 / PikPak 不进入 `primarySources`，JAV 与 LTX 共用真实云播、账号弹层和完成回调；禁止完成回调把 JAV 结果丢弃。
+- 发现/订阅：静态审计枚举至少 70 个原生事件键并要求逐项有明确宿主处理；BOX AES 图片、HLS key/map、Range/206、Hub 播放和运行时解析保留行为回归。
+- 回归：`JavSourceSelectionAndParsingTest` 12 条，`ProjectAuditRound84Test` 8 条；夹具 `scan_round84` 正例读取当前源码，全空反例至少触发 30 项问题。
+- 边界：只证明源码装配、解析器夹具和编译/测试结果；真实站点、账号、设备视觉、播放和 FPS 真机未验收、模拟器未验收，不宣称所有设备与线上资源完全等价。详见 `ROUND84_JAV_SOURCE_PARITY.md`。

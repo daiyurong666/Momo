@@ -143,6 +143,9 @@ class DiscoverRepository @Inject constructor(
 
     fun javPlayback(code: String): JavPlaybackSource.Playback = JavPlaybackSource.resolveWithCloud(code, cloud)
 
+    fun javPlayback(code: String, sourceId: String): JavPlaybackSource.Playback =
+        JavPlaybackSource.resolveSourceWithCloud(code, sourceId, cloud)
+
     fun ltxSelectPlayback(workId: String, code: String): JavcosmosSource.Playback =
         ltxSelect.playback(workId, code)
 

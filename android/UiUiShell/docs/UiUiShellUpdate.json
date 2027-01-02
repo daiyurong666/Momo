@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "b9a006306a6f28a6a6baea96fda5cc13eb30b23b4e636bd298028db55658dc1a",
-  "apk_size": 22786907,
+  "apk_sha256": "dcfdf4913ed8a349a6d0484f8ab220ee79155cce36d4c2609905d8f3d079fd80",
+  "apk_size": 22811483,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-02T14:52:57+08:00",
-  "notes": "1. 优化快闪随机推荐与已看记录，提升刷新、续播和云端线路的稳定性。 2. 完善发现与订阅的卡片缩放返回、按压触感和封面加载，减少内存压力下的空白与卡顿。 3. 修复部分播放线路失效、广告或预告混入及清晰度识别的问题，提升播放稳定性。",
-  "build_id": "04e665c93be870a8"
+  "updated_at": "2027-01-02T17:27:36+08:00",
+  "notes": "1. 完善 JAV 播放线路展示与手动切换，显示可用状态和清晰度，并优化线路选择稳定性。 2. 补充 123AV、JavDay、Jable 播放支持，修复部分线路解析与播放请求不一致的问题。 3. 完善 115、PikPak 云播入口与长按倍速设置，提升发现和订阅页面的播放体验。",
+  "build_id": "c861e0d0292fd494"
 }

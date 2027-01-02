@@ -15,7 +15,8 @@
 - **交付必须先过三大门禁**：`python3 tools/gates/run_gates.py --test-results app/build/test-results/testDebugUnitTest --build-log ../build_uiuishell_gate.log --apk-dir ../dist` 必须全部 PASS（以脚本输出的 SQ / BW / BH 计数为准；第 70 轮为 100 项），任一 FAIL 禁止交付；全 PASS 后加 `--record` 写发布台账。细则见 [docs/GATES.md](docs/GATES.md)。
 - **零告警**：Kotlin/Java 编译告警、C/C++/CMake 告警、R8 `Missing class` 均必须为 0；门禁构建日志用 `touch` 触发重编后生成（不要 `--rerun-tasks`）。
 - **新 bug 必须补门禁**：每修一个 bug，在 `run_gates.py` 对应门禁族新增一条检查 + 在 `run_selftest()` 增加夹具断言 + 在 `docs/GATES.md` 登记；否则下次还会犯。
-- **第八十三轮 BH99**：快闪 Cloud 空批次/续页无新条必须回退本机，普通续页不得回收已看队列；图片 trim 后“成功但像素已释放”必须可重新入队；发现/订阅 zoom 锚点统一父视图坐标且左缘返回不得重复插入同一类；JAV/黄果卡片保持 0.93/0.76 与 light impact。JAV 清晰度可见 UI 与设备性能仍未闭合，真机未验收、模拟器未验收，详见 `docs/ROUND83_IOS_PARITY_PERFORMANCE.md`。
+- **第八十三轮 BH99**：快闪 Cloud 空批次/续页无新条必须回退本机，普通续页不得回收已看队列；图片 trim 后“成功但像素已释放”必须可重新入队；发现/订阅 zoom 锚点统一父视图坐标且左缘返回不得重复插入同一类；JAV/黄果卡片保持 0.93/0.76 与 light impact。JAV 清晰度可见 UI 由第八十四轮 BH100 接续闭合；设备性能仍未闭合，真机未验收、模拟器未验收，详见 `docs/ROUND83_IOS_PARITY_PERFORMANCE.md`。
+- **第八十四轮 BH100**：JAV 四源必须有可见逐源状态/清晰度、优先级等待、手动锁定与同源播放；Cloud 关闭仍有四源本机解析；115/PikPak 独立入口的按钮、账号弹层、完成回调都必须接通。源任务按详情 generation 取消，面板局部刷新且宿主关闭必须真正执行下滑；清晰度探测并发上限 4。发现/订阅全事件扫描和 BOX/Hub 解密、回环、播放回归纳入审计。ONE 长按事件必须真实控制倍速并读取设置，0 为关闭，松手恢复原倍速，不能只显示 HUD。真机未验收、模拟器未验收，详见 `docs/ROUND84_JAV_SOURCE_PARITY.md`。
 - **默认不滚动版本**：用户未说「滚动版本」时，`versionName` / `versionCode` 保持当前值（当前 `0.4.4` / `8`），修 bug 只重建同版本产物；**只有用户明确说「滚动版本」** 时才把 `versionCode` 与三段式 `versionName` 同步递增，`SQ02` 对照 `tools/gates/release_ledger.json` 拦截降级与只滚其一的写法。
 
 ## 常用命令

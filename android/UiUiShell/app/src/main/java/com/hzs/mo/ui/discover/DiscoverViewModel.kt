@@ -20,6 +20,7 @@ import com.hzs.mo.data.discover.HuangguoSource
 import com.hzs.mo.data.discover.JavFavoritesStore
 import com.hzs.mo.data.discover.JavPlaybackSource
 import com.hzs.mo.data.discover.JavPlaybackGateway
+import com.hzs.mo.data.discover.JavQualityProbe
 import com.hzs.mo.data.discover.LtxExportManager
 import com.hzs.mo.data.MomStorage
 import com.hzs.mo.data.cloud.Cloud115Client
@@ -51,6 +52,7 @@ import com.hzs.mo.domain.discover.OnePlaybackSettings
 import com.hzs.mo.domain.discover.OneSeriesInfo
 import com.hzs.mo.domain.discover.OneTagOption
 import com.hzs.mo.domain.discover.OneTagSummary
+import com.hzs.mo.domain.repository.SettingsRepository
 import com.hzs.mo.domain.gate.GatePhase
 import com.hzs.mo.domain.gate.GateUiState
 import com.hzs.mo.domain.model.ShellTab
@@ -79,6 +81,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
@@ -101,7 +105,20 @@ class DiscoverViewModel @Inject constructor(
     private val coverCache: CoverCache,
     private val detailCache: DiscoverDetailCache,
     private val logger: DiagnosticsLogger,
+    private val settingsRepository: SettingsRepository,
 ) : ViewModel() {
+
+    data class JavSourceUiState(
+        val id: String,
+        val title: String,
+        val detail: String,
+        val loading: Boolean = false,
+        val available: Boolean = false,
+        val message: String = "检测中…",
+        val qualities: List<String> = emptyList(),
+        val probingQuality: Boolean = false,
+        val selected: Boolean = false,
+    )
 
     data class UiState(
         val stage: String = "list",
@@ -158,6 +175,10 @@ class DiscoverViewModel @Inject constructor(
         val javHomeLoading: Boolean = false,
         val javHomeError: String = "",
         val javShuffleSeed: Long = 0L,
+        val javSources: List<JavSourceUiState> = emptyList(),
+        val javSourcePanelOpen: Boolean = false,
+        val javSelectedSource: String = "javplaypro",
+        val javAutoDetecting: Boolean = false,
         val javSubpageUrl: String = "",
         val javSubpageTitle: String = "",
         val ltx115LoggedIn: Boolean = false,
@@ -219,6 +240,7 @@ class DiscoverViewModel @Inject constructor(
         val onePlayerLineIndex: Int? = null,
         val onePlayerResumeMs: Int = 0,
         val onePlayerSpeed: Float = 1f,
+        val onePlayerHoldSpeedRate: Float = 2f,
         val coverRevision: Int = 0,
         val coverDir: String = "",
         val markDir: String = "",
@@ -250,6 +272,17 @@ class DiscoverViewModel @Inject constructor(
     private var detailPrefetchJob: Job? = null
     private var javHomeJob: Job? = null
     private var javHomeGeneration = 0
+    private var javSourcesJob: Job? = null
+    private var javSourceGeneration = 0
+    private var javSourceCode = ""
+    private var javSourceDetailId = ""
+    private var javDidSelectSource = false
+    private var javManuallySelected = false
+    private val javPlaybacks = mutableMapOf<String, JavPlaybackSource.Playback>()
+    private val javLoadingSources = mutableSetOf<String>()
+    private val javSourceErrors = mutableMapOf<String, String>()
+    private val javQualityProbing = mutableSetOf<String>()
+    private val javQualityPermits = Semaphore(4)
     private var oneDetailDepsKey = ""
     private var genericPlaybackActive = false
     private var genericPlaybackResourceIndex = -1
@@ -308,6 +341,14 @@ class DiscoverViewModel @Inject constructor(
     private var ltxPikPakAuth: PikPakDeviceAuth? = null
 
     init {
+        viewModelScope.launch {
+            settingsRepository.settings.collect { persisted ->
+                val rate = persisted.playback.holdSpeed.toFloat()
+                if (_uiState.value.onePlayerHoldSpeedRate != rate) {
+                    _uiState.value = _uiState.value.copy(onePlayerHoldSpeedRate = rate)
+                }
+            }
+        }
         // 第四十七轮 P2-9：启动兜底读取（115/PikPak 会话、黄果自动连播偏好、品牌图标检查/首次拷贝、
         // 封面目录创建）全部下沉 IO；构造期只保留纯内存字段，避免冷启动主线程 I/O。
         viewModelScope.launch {
@@ -363,6 +404,7 @@ class DiscoverViewModel @Inject constructor(
 
     fun onModuleClicked(moduleId: String) {
         val module = DiscoverModule.fromId(moduleId) ?: return
+        if (javSourcesJob?.isActive == true || _uiState.value.javSourcePanelOpen) clearJavSources()
         val gate = _uiState.value.gate
         val gateNotice = when {
             module.gateHost == null -> ""
@@ -524,6 +566,7 @@ class DiscoverViewModel @Inject constructor(
     )
 
     fun onModuleClosed() {
+        clearJavSources()
         feedGeneration += 1
         detailGeneration += 1
         coverJobGeneration += 1
@@ -741,6 +784,10 @@ class DiscoverViewModel @Inject constructor(
 
     fun onBack(): Boolean {
         val state = _uiState.value
+        if (state.javSourcePanelOpen) {
+            onJavSourcePanelClose()
+            return true
+        }
         if (state.huangguoTopicsOpen) {
             onHuangguoTopicsClose()
             return true
@@ -1596,7 +1643,7 @@ class DiscoverViewModel @Inject constructor(
 
     private fun updateLtxCloudProgress(detailId: String, stage: String, percent: Int, startedAt: Long, kind: String, error: String = "", running: Boolean = true) {
         val state = _uiState.value
-        if (state.stage != "detail" || state.selectedModuleId != "ltx" || state.detail?.id != detailId) return
+        if (state.stage != "detail" || state.selectedModuleId !in setOf("ltx", "jav") || state.detail?.id != detailId) return
         val nextPercent = percent.coerceIn(0, 100)
         val nextElapsed = (SystemClock.elapsedRealtime() - startedAt).coerceAtLeast(0L)
         // 第四十六轮：同一阶段内每 5% 或 900ms 才下发一次，避免云播轮询回调每 1% 触发整页重排。
@@ -1619,7 +1666,7 @@ class DiscoverViewModel @Inject constructor(
     /** 115 云播 / PikPak 秒播入口：真实账号校验、磁力解析、云任务提交/轮询、签名取链并交给 LTX 播放器。 */
     fun onLtxCloudPlay(kind: String) {
         val state = _uiState.value
-        if (state.stage != "detail" || state.selectedModuleId != "ltx") return
+        if (state.stage != "detail" || state.selectedModuleId !in setOf("ltx", "jav")) return
         val detail = state.detail ?: return
         val normalized = if (kind == "pikpak") "pikpak" else "115"
         if (ltxCloudJob?.isActive == true) return
@@ -1664,7 +1711,7 @@ class DiscoverViewModel @Inject constructor(
         )
         ltxCloudJob = viewModelScope.launch {
             val detailId = detail.id
-            val title = detail.title.ifBlank { "LTX 视频" }
+            val title = detail.title.ifBlank { if (state.selectedModuleId == "jav") "JAV 视频" else "LTX 视频" }
             val result = withContext(Dispatchers.IO) {
                 runCatching {
                     if (normalized == "115") {
@@ -1687,7 +1734,7 @@ class DiscoverViewModel @Inject constructor(
                     }
                 }
             }
-            if (_uiState.value.stage != "detail" || _uiState.value.selectedModuleId != "ltx" || _uiState.value.detail?.id != detailId) return@launch
+            if (_uiState.value.stage != "detail" || _uiState.value.selectedModuleId !in setOf("ltx", "jav") || _uiState.value.detail?.id != detailId) return@launch
             result.onSuccess { items ->
                 val playable = items.filter { it.url.isNotBlank() }.distinctBy { it.url }
                 if (playable.isEmpty()) {
@@ -1708,7 +1755,7 @@ class DiscoverViewModel @Inject constructor(
 
     private fun startLtxPlayback(detailId: String, title: String, items: List<LtxPlayItem>, kind: String) {
         val state = _uiState.value
-        if (state.stage != "detail" || state.selectedModuleId != "ltx" || state.detail?.id != detailId) return
+        if (state.stage != "detail" || state.selectedModuleId !in setOf("ltx", "jav") || state.detail?.id != detailId) return
         stopOnePlayerEngine(saveResume = false)
         ensureOnePlayer()
         onePlaybackGeneration += 1
@@ -1722,7 +1769,7 @@ class DiscoverViewModel @Inject constructor(
         onePlaybackStartupReported = false
         _uiState.value = _uiState.value.copy(
             onePlayerOpen = true,
-            onePlayerTitle = "LTX · $title",
+            onePlayerTitle = "${if (state.selectedModuleId == "jav") "JAV" else "LTX"} · $title",
             onePlayerLoading = true,
             onePlayerPaused = false,
             onePlayerMuted = false,
@@ -1758,6 +1805,7 @@ class DiscoverViewModel @Inject constructor(
 
     fun closeDetail() {
         detailGeneration += 1
+        clearJavSources()
         oneRequestId = ""
         oneRequestModel = 0
         ltxCloudJob?.cancel()
@@ -1809,6 +1857,7 @@ class DiscoverViewModel @Inject constructor(
     private fun openDetail(itemId: String, url: String, forceRefresh: Boolean = false) {
         val moduleId = _uiState.value.selectedModuleId
         val module = DiscoverModule.fromId(moduleId) ?: return
+        if (module.id != "jav" && (javSourcesJob?.isActive == true || _uiState.value.javSources.isNotEmpty())) clearJavSources()
         if (module == DiscoverModule.One) {
             openOneDetail(itemId)
             return
@@ -1862,6 +1911,7 @@ class DiscoverViewModel @Inject constructor(
             viewModelScope.launch(Dispatchers.IO) {
                 logger.log("发现详情缓存命中 ${module.id}/$itemId：${cached.detail.resources.size} 个资源 ${SystemClock.elapsedRealtime() - detailStartedAt}ms" + if (fresh) "" else "（后台刷新）")
             }
+            if (module.id == "jav") detailCodeHint?.let { startJavSources(itemId, it) }
             if (fresh) return
         } else {
             // 秒开骨架：先展示列表已有的标题/封面/简介，网络返回后原地回填资源，不再整页转圈等待。
@@ -1883,6 +1933,7 @@ class DiscoverViewModel @Inject constructor(
                 detailError = "",
             )
             if (skeleton.coverUrl.isNotBlank()) prefetchCovers(listOf(skeleton.coverUrl))
+            if (module.id == "jav") detailCodeHint?.let { startJavSources(itemId, it) }
         }
         viewModelScope.launch {
             val result = withContext(Dispatchers.IO) {
@@ -1899,6 +1950,7 @@ class DiscoverViewModel @Inject constructor(
                     detailLoading = false,
                     detailError = "",
                 )
+                if (module.id == "jav") javCodeFromDetail(shown)?.let { startJavSources(itemId, it) }
                 val successImages = listOf(detail.coverUrl) + detail.blocks.filter { it.kind == "image" }.map { it.value }
                 if (successImages.any { it.isNotBlank() }) prefetchCovers(successImages.filter { it.isNotBlank() })
                 viewModelScope.launch(Dispatchers.IO) {
@@ -2557,11 +2609,16 @@ class DiscoverViewModel @Inject constructor(
         if (url.startsWith(JavPlaybackSource.PLAY_SCHEME)) {
             val code = url.removePrefix(JavPlaybackSource.PLAY_SCHEME)
             logger.log("JAV 播放解析开始：code=$code title=${detail.title}")
+            val selectedSource = state.javSelectedSource
+            if (state.javAutoDetecting && javPlaybacks[selectedSource] == null) {
+                _uiState.value = state.copy(notice = "正在探测 JavPlayPro / 123AV / JavDay / Jable 可用性…")
+                return true
+            }
             startGenericResolution(index, detail, detail.title, autoNext = false) {
-                val playback = repository.javPlayback(code)
-                playback.candidates.take(2).forEach { JavPlaybackGateway.prewarm(it, playback.headers) }
-                val leased = playback.candidates.mapNotNull { candidate ->
-                    JavPlaybackGateway.lease(candidate, playback.headers)?.url
+                val playback = javPlaybacks[selectedSource] ?: repository.javPlayback(code, selectedSource)
+                playback.variants.take(2).forEach { JavPlaybackGateway.prewarm(it.url, it.headers) }
+                val leased = playback.variants.mapNotNull { variant ->
+                    JavPlaybackGateway.lease(variant.url, variant.headers)?.url
                 }
                 if (leased.isNotEmpty()) leased to emptyMap() else playback.candidates to playback.headers
             }
@@ -2715,9 +2772,207 @@ class DiscoverViewModel @Inject constructor(
         )
     }
 
-    /** 详情页「线路」圆钮：告知 JAV 内置四源自动优选顺序（与 iOS sourceButton 半屏说明等价）。 */
+    /** JAV 四源面板：逐源状态、去重清晰度、手动选择与同源播放。 */
     fun onDetailSource() {
-        _uiState.value = _uiState.value.copy(notice = "正片线路自动按 JavPlayPro → 123AV → JavDay → Jable 顺序优选")
+        val state = _uiState.value
+        if (state.stage != "detail" || state.selectedModuleId != "jav") return
+        _uiState.value = state.copy(javSourcePanelOpen = true)
+        val detail = state.detail ?: return
+        val code = javCodeFromDetail(detail)
+        if (state.javSources.isEmpty() && !code.isNullOrBlank()) startJavSources(detail.id, code)
+    }
+
+    fun onJavSourcePanelClose() {
+        if (!_uiState.value.javSourcePanelOpen) return
+        _uiState.value = _uiState.value.copy(javSourcePanelOpen = false)
+    }
+
+    fun onJavSourceSelected(sourceId: String) {
+        val state = _uiState.value
+        if (state.stage != "detail" || state.selectedModuleId != "jav") return
+        val playback = javPlaybacks[sourceId] ?: return
+        if (playback.variants.isEmpty()) return
+        javManuallySelected = true
+        javDidSelectSource = true
+        _uiState.value = state.copy(
+            javSelectedSource = sourceId,
+            javSourcePanelOpen = false,
+            javAutoDetecting = false,
+        )
+        publishJavSources()
+    }
+
+    private fun javCodeFromDetail(detail: DiscoverDetail): String? {
+        detail.resources.firstOrNull { it.url.startsWith(JavPlaybackSource.PLAY_SCHEME) }?.let {
+            return JavPlaybackSource.normalizeCode(it.url.removePrefix(JavPlaybackSource.PLAY_SCHEME))
+        }
+        val candidates = buildList {
+            add(detail.subtitle.substringBefore(" ·").removePrefix("JAV").trim())
+            addAll(detail.tags)
+            add(detail.id)
+        }
+        return candidates.map { JavPlaybackSource.normalizeCode(it) }.firstOrNull {
+            it.length in 4..24 && it.any(Char::isLetter) && it.any(Char::isDigit)
+        }
+    }
+
+    private fun clearJavSources() {
+        javSourceGeneration += 1
+        javSourcesJob?.cancel()
+        javSourcesJob = null
+        javSourceCode = ""
+        javSourceDetailId = ""
+        javDidSelectSource = false
+        javManuallySelected = false
+        javPlaybacks.clear()
+        javLoadingSources.clear()
+        javSourceErrors.clear()
+        javQualityProbing.clear()
+        _uiState.value = _uiState.value.copy(
+            javSources = emptyList(),
+            javSourcePanelOpen = false,
+            javSelectedSource = "javplaypro",
+            javAutoDetecting = false,
+        )
+    }
+
+    private fun startJavSources(detailId: String, rawCode: String, force: Boolean = false) {
+        val code = JavPlaybackSource.normalizeCode(rawCode)
+        if (code.isEmpty()) return
+        if (!force && javSourceDetailId == detailId && javSourceCode == code &&
+            (javSourcesJob?.isActive == true || javPlaybacks.isNotEmpty())
+        ) return
+        javSourceGeneration += 1
+        val generation = javSourceGeneration
+        javSourcesJob?.cancel()
+        javSourceCode = code
+        javSourceDetailId = detailId
+        javDidSelectSource = false
+        javManuallySelected = false
+        javPlaybacks.clear()
+        javSourceErrors.clear()
+        javQualityProbing.clear()
+        javLoadingSources.clear()
+        javLoadingSources.addAll(JavPlaybackSource.primarySources.map { it.id })
+        _uiState.value = _uiState.value.copy(
+            javSelectedSource = "javplaypro",
+            javAutoDetecting = true,
+        )
+        publishJavSources()
+        javSourcesJob = viewModelScope.launch {
+            coroutineScope {
+                JavPlaybackSource.primarySources.map { spec ->
+                    async {
+                        val result = withContext(Dispatchers.IO) {
+                            runCatching { repository.javPlayback(code, spec.id) }
+                        }
+                        if (generation != javSourceGeneration || javSourceDetailId != detailId) return@async
+                        javLoadingSources.remove(spec.id)
+                        result.onSuccess { playback ->
+                            if (playback.variants.isEmpty()) {
+                                javSourceErrors[spec.id] = "${spec.title} 没有可播放的正片资源"
+                            } else {
+                                javPlaybacks[spec.id] = playback
+                                javSourceErrors.remove(spec.id)
+                                if (playback.variants.any { it.quality == "未知" }) javQualityProbing.add(spec.id)
+                            }
+                            chooseAutomaticJavSource()
+                            publishJavSources()
+                            if (playback.variants.isNotEmpty() && spec.id in javQualityProbing) {
+                                val probed = probeJavQualities(playback)
+                                if (generation != javSourceGeneration || javSourceDetailId != detailId) return@async
+                                javQualityProbing.remove(spec.id)
+                                val latest = javPlaybacks[spec.id]
+                                if (latest != null && latest.candidates == playback.candidates) {
+                                    javPlaybacks[spec.id] = probed
+                                    publishJavSources()
+                                }
+                            }
+                        }.onFailure { error ->
+                            if (error is CancellationException) throw error
+                            javSourceErrors[spec.id] = error.message ?: "${spec.title} 解析失败"
+                            chooseAutomaticJavSource()
+                            publishJavSources()
+                        }
+                    }
+                }.awaitAll()
+            }
+            if (generation != javSourceGeneration) return@launch
+            if (!javDidSelectSource && javLoadingSources.isEmpty()) {
+                javDidSelectSource = true
+                _uiState.value = _uiState.value.copy(javAutoDetecting = false)
+                publishJavSources()
+            }
+        }
+    }
+
+    private suspend fun probeJavQualities(playback: JavPlaybackSource.Playback): JavPlaybackSource.Playback {
+        if (playback.variants.none { it.quality == "未知" }) return playback
+        return withContext(Dispatchers.IO) {
+            coroutineScope {
+                val updated = playback.variants.map { variant ->
+                    if (variant.quality != "未知") return@map async { variant }
+                    async {
+                        val measured = javQualityPermits.withPermit {
+                            runCatching {
+                                JavQualityProbe.probeStream(
+                                    variant.url, variant.kind, variant.container, variant.headers, timeoutMs = 6_000,
+                                )
+                            }.getOrNull()
+                        }
+                        if (measured.isNullOrBlank() || measured == "自动") variant else variant.copy(quality = measured)
+                    }
+                }.awaitAll()
+                playback.copy(variants = updated)
+            }
+        }
+    }
+
+    private fun chooseAutomaticJavSource() {
+        if (javDidSelectSource || javManuallySelected) return
+        val chosen = JavPlaybackSource.automaticSource(javLoadingSources, javPlaybacks.keys)
+        if (chosen != null) {
+            javDidSelectSource = true
+            _uiState.value = _uiState.value.copy(javSelectedSource = chosen, javAutoDetecting = false)
+        } else if (javLoadingSources.isEmpty()) {
+            javDidSelectSource = true
+            _uiState.value = _uiState.value.copy(javAutoDetecting = false)
+        } else {
+            _uiState.value = _uiState.value.copy(javAutoDetecting = true)
+        }
+    }
+
+    private fun publishJavSources() {
+        val selected = _uiState.value.javSelectedSource
+        val rows = JavPlaybackSource.primarySources.map { spec ->
+            val playback = javPlaybacks[spec.id]
+            val loading = spec.id in javLoadingSources
+            val error = javSourceErrors[spec.id].orEmpty()
+            val qualities = playback?.variants?.map {
+                when {
+                    it.quality.isNotBlank() && it.quality != "自动" -> it.quality
+                    spec.id in javQualityProbing -> "探测中…"
+                    else -> "未知"
+                }
+            }?.distinct().orEmpty()
+            JavSourceUiState(
+                id = spec.id,
+                title = spec.title,
+                detail = spec.detail,
+                loading = loading,
+                available = playback?.variants?.isNotEmpty() == true,
+                message = when {
+                    loading -> "检测中…"
+                    playback?.variants?.isNotEmpty() == true -> "可用 · ${playback.variants.size} 条线路"
+                    error.isNotBlank() -> error
+                    else -> "未返回可播放的正片线路"
+                },
+                qualities = qualities,
+                probingQuality = spec.id in javQualityProbing,
+                selected = javDidSelectSource && selected == spec.id && playback?.variants?.isNotEmpty() == true,
+            )
+        }
+        _uiState.value = _uiState.value.copy(javSources = rows)
     }
 
     /** 详情页「磁力 / 链接」圆钮：提示下方即有可复制链接列表。 */
@@ -3213,10 +3468,15 @@ class DiscoverViewModel @Inject constructor(
             return
         }
         if (active) {
+            val holdRate = state.onePlayerHoldSpeedRate
+            if (holdRate <= 0f) return
             if (onePlayerLongPressRestoreSpeed == null) {
                 onePlayerLongPressRestoreSpeed = state.onePlayerSpeed
-                onePlayer?.setPlaybackSpeed(2f)
-                _uiState.value = state.copy(onePlayerSpeed = 2f, oneDetailMessage = "2x 倍速播放中")
+                onePlayer?.setPlaybackSpeed(holdRate)
+                _uiState.value = state.copy(
+                    onePlayerSpeed = holdRate,
+                    oneDetailMessage = "${OneMediaPlayback.speedLabel(holdRate)} 长按倍速播放中",
+                )
             }
         } else {
             val restore = onePlayerLongPressRestoreSpeed ?: return
@@ -4288,6 +4548,22 @@ class DiscoverViewModel @Inject constructor(
             appendLine("javHomeLoading=${if (state.javHomeLoading) 1 else 0}")
             appendLine("javHomeError=${wire(state.javHomeError)}")
             appendLine("javShuffleSeed=${state.javShuffleSeed}")
+            appendLine("javSourcePanelOpen=${state.javSourcePanelOpen}")
+            appendLine("javSelectedSource=${wire(state.javSelectedSource)}")
+            appendLine("javAutoDetecting=${state.javAutoDetecting}")
+            appendLine("javSourceCount=${state.javSources.size}")
+            state.javSources.forEachIndexed { index, source ->
+                val prefix = "javSource.$index."
+                appendLine("${prefix}id=${wire(source.id)}")
+                appendLine("${prefix}title=${wire(source.title)}")
+                appendLine("${prefix}detail=${wire(source.detail)}")
+                appendLine("${prefix}loading=${source.loading}")
+                appendLine("${prefix}available=${source.available}")
+                appendLine("${prefix}message=${wire(source.message)}")
+                appendLine("${prefix}qualities=${wire(source.qualities.joinToString(" / "))}")
+                appendLine("${prefix}probingQuality=${source.probingQuality}")
+                appendLine("${prefix}selected=${source.selected}")
+            }
             appendLine("javSubpageUrl=${wire(state.javSubpageUrl, 500)}")
             appendLine("javSubpageTitle=${wire(state.javSubpageTitle)}")
             state.javHome?.let { home ->
@@ -4411,6 +4687,7 @@ class DiscoverViewModel @Inject constructor(
             appendLine("onePlayerLineIndex=${state.onePlayerLineIndex?.toString().orEmpty()}")
             appendLine("onePlayerResumeMs=${state.onePlayerResumeMs}")
             appendLine("onePlayerSpeed=${String.format(java.util.Locale.ROOT, "%.2f", state.onePlayerSpeed)}")
+            appendLine("onePlayerHoldSpeedRate=${String.format(java.util.Locale.ROOT, "%.2f", state.onePlayerHoldSpeedRate)}")
             appendLine("onePlayerCanSwitchLine=${if (state.onePlayerOpen && onePlaybackCandidates.size > 1) 1 else 0}")
             if (oneDetail != null) {
                 appendLine("oneDetail.id=${oneDetail.id}")

@@ -541,3 +541,20 @@
 - Release APK：22,786,907 字节，SHA-256 `b9a006306a6f28a6a6baea96fda5cc13eb30b23b4e636bd298028db55658dc1a`；`zipalign -c -P 16 4` 通过，`apksigner verify` v2/v3 通过，仅 `arm64-v8a`。Debug APK：44,143,059 字节，SHA-256 `f74526d12ca2d201990187d0b55d8725ea9d549ffb3b7a1ec479e856cfd930a3`。
 - 三份更新清单已同步：`build_id=04e665c93be870a8`、`apk_size=22786907`、`apk_sha256=b9a00630...`，notes 仅本轮 3 条通俗说明，永久 GitHub Release 下载地址保持不变。
 - **真机未验收，模拟器未验收**：没有当前构建 FPS、GPU 时间戳或视觉截图，不宣称低端机流畅保证或提升百分比；JAV 清晰度解析尚未接可见线路 UI，发现/订阅完整业务“完全等价”仍未证实。详见 `ROUND83_IOS_PARITY_PERFORMANCE.md`。
+
+## 第八十四轮（BH100）：JAV 四源可见选择、本机解析与发现/订阅接线审查
+
+- 版本保持 `0.4.4 / build 8`。JAV「线路」由提示文案改为四源实时状态、可见清晰度、手动选择与同源播放；自动选择遵守 iOS 的 Pro → 123AV → JavDay → Jable 优先级和等待规则，云端保留全部线路与逐线路 headers。
+- 新增 `JavLocalSources`，Cloud 关闭时仍可本机解析 123AV / JavDay / Jable；123AV 包含 episodes、stream JSON 和 HLS master 多清晰度，Jable 搜索按卡片边界匹配，避免相邻推荐串号。
+- JAV 详情补齐独立 115 / PikPak 入口，并贯通账号弹层和云播完成回调；115/PikPak 不参与四源自动选择。
+- 生命周期与性能：源任务随详情取消，旧 generation 不得回填；宿主关闭 Sheet 保留类型直到下滑执行；源状态只局部重建 Sheet，后台清晰度探测并发限制 4，不降级液态玻璃、弹簧或 zoom。
+- 聚焦验证：首轮 Kotlin + C++/CMake 编译成功、未报告编译告警；`JavSourceSelectionAndParsingTest` 12 条通过，123AV 转义 JSON 用例在修复前真实失败后转绿。
+- 发现/订阅：审计枚举 95 个原生事件键/前缀并要求明确宿主处理；BOX AES 图片、HLS key/map、Range/206、Hub 播放与运行时解析纳入最终全量回归。
+- 新增 `ProjectAuditRound84Test`、BH100 及正反夹具，详见 `ROUND84_JAV_SOURCE_PARITY.md` 与 `GATES.md`。
+- 修复 ONE 长按倍速忽略设置的问题：保留已有长按路由与原速恢复，新增 0/1.5/2/3 倍设置消费；关闭时原生不再伪报“2x 播放中”。事件扫描同时修正对 `event|1` 精确分支的识别，避免把已接线路由误报为缺失。
+- 全量 JVM：**96 类、489 条、0 失败、0 错误、7 跳过**。`PerformanceRound50` 旧首成功源字面量契约已迁移到四源优先级/来源 ID 结果，聚焦与全量测试均重跑通过。
+- 宿主原生：从当前 UiUi 源码重建后，图片缓存 trim、公共按压/reduced-motion、zoom 圆角与交互、Round81 弹簧动画四组全部通过。
+- Debug/Release 最终同版本构建：`BUILD SUCCESSFUL in 2m 58s`；新日志未检出 Kotlin/Java/C/C++/CMake 编译告警或 R8 Missing class。首次 R8 daemon 因构建资源消失，清理旧守护进程后以 4GB 堆、2 worker、Kotlin in-process 重跑成功。
+- Release 已签名并通过 16KB 对齐与签名校验。build ID `c861e0d0292fd494`；Release 22,811,483 B，SHA-256 `dcfdf4913ed8a349a6d0484f8ab220ee79155cce36d4c2609905d8f3d079fd80`；Debug 44,154,586 B，SHA-256 `bf43ea51ded2cb09d5f1fef3ed00d876bd090fce0ab5779d8b5c5977d295256e`。
+- 三处 `UiUiShellUpdate.json` 已同步同一 build ID、Release 大小、哈希和当前构建更新文案。正式三族门禁 **115/115 ALL PASS**，包含门禁正反夹具、新构建日志、全量 JVM XML 和最终 APK 静态形态。
+- 最终源码 ZIP 已做全条目 CRC 校验，包含本轮 JAV、本机源、测试、BH63/BH100 门禁与发布台账；五项产物的最终 SHA-256 以 `MOM-Android-0.4.4-SHA256SUMS.txt` 及本轮终验日志为准。**真机未验收、模拟器未验收**。

@@ -483,7 +483,8 @@ std::string discoverStructuralSignature(const std::string &payload) {
         const size_t eq = payload.find('=', position);
         if (eq != std::string::npos && eq < lineEnd) {
             const std::string_view key(payload.data() + position, eq - position);
-            const bool volatileKey = key == "query" || key == "theme" || key.rfind("onePlayer", 0) == 0;
+            const bool volatileKey = key == "query" || key == "theme" || key.rfind("onePlayer", 0) == 0 ||
+                key.rfind("javSource", 0) == 0 || key == "javSelectedSource" || key == "javAutoDetecting";
             if (!volatileKey) {
                 signature.append(payload, position, lineEnd - position);
                 signature.push_back('\n');
@@ -600,6 +601,10 @@ struct DiscoverPageView::Impl {
     struct ResourceEntry { std::string label, kind; };
     struct TopicEntry { std::string slug, title, count, intro, coverPath; };
     struct JavVideoEntry { std::string id, title, code, coverPath, url, score, badge; };
+    struct JavSourceEntry {
+        std::string id, title, detail, message, qualities;
+        bool loading = false, available = false, probingQuality = false, selected = false;
+    };
     struct JavSectionEntry { std::string id, title, moreUrl; bool isRandom = false; std::vector<JavVideoEntry> videos; };
     struct JavRankingEntry { std::string slug, title, badge, coverPath, url; };
     struct JavActorEntry { std::string slug, name, score, specs, url; std::vector<JavVideoEntry> videos; };
@@ -673,6 +678,7 @@ struct DiscoverPageView::Impl {
     int onePlayerLineIndex = -1;
     long long onePlayerResumeMs = 0;
     float onePlayerSpeed = 1.0f;
+    float onePlayerHoldSpeedRate = 2.0f;
     int onePlayerAspectMode = 0; // 0=适应 ResizeAspect, 1=铺满 ResizeAspectFill, 2=拉伸 Resize
     bool onePlayerInfoVisible = false;
     bool onePlayerSubtitlePanelVisible = false;
@@ -888,6 +894,10 @@ struct DiscoverPageView::Impl {
     bool javHomeLoading = false;
     std::string javHomeError;
     long long javShuffleSeed = 0;
+    bool javSourcePanelOpen = false;
+    bool javAutoDetecting = false;
+    std::string javSelectedSource = "javplaypro";
+    std::vector<JavSourceEntry> javSources;
     std::string javSubpageUrl;
     std::string javSubpageTitle;
     std::vector<JavSectionEntry> javSections;
@@ -1033,7 +1043,7 @@ struct DiscoverPageView::Impl {
         oneSheetDim->setBackgroundColor(Color(0.0f, 0.0f, 0.0f, 0.28f));
         oneSheetOverlay->addSubview(oneSheetDim);
         attachTap(oneSheetDim, [this]() {
-            deferOnOwner(*owner, [this]() { closeOneSheet(); });
+            deferOnOwner(*owner, [this]() { requestCloseOneSheet(); });
         });
         buildOnePlayerOverlay();
         rebuildContent();
@@ -1341,9 +1351,15 @@ struct DiscoverPageView::Impl {
             if (!onePlayerOpen) return;
             const auto state = press.state();
             if (state == uiui::GestureState::Began) {
+                if (onePlayerHoldSpeedRate <= 0.0f) {
+                    showOnePlayerHud("长按倍速已关闭");
+                    return;
+                }
                 onePlayerHoldingSpeed = true;
                 cancelOnePlayerHide();
-                showOnePlayerHud("2x 倍速播放中");
+                char rateLabel[32];
+                std::snprintf(rateLabel, sizeof(rateLabel), "%.1fx 长按倍速播放中", onePlayerHoldSpeedRate);
+                showOnePlayerHud(rateLabel);
                 if (emit) emit("onePlayerLongPress|1");
             } else if (state == uiui::GestureState::Ended || state == uiui::GestureState::Cancelled || state == uiui::GestureState::Failed) {
                 onePlayerHoldingSpeed = false;
@@ -2056,6 +2072,25 @@ struct DiscoverPageView::Impl {
         javHomeLoading = flagOf(values, "javHomeLoading");
         javHomeError = valueOf(values, "javHomeError");
         javShuffleSeed = std::strtoll(valueOf(values, "javShuffleSeed", "0").c_str(), nullptr, 10);
+        javSourcePanelOpen = flagOf(values, "javSourcePanelOpen");
+        javAutoDetecting = flagOf(values, "javAutoDetecting");
+        javSelectedSource = valueOf(values, "javSelectedSource", "javplaypro");
+        javSources.clear();
+        const int javSourceCount = intOf(values, "javSourceCount");
+        for (int i = 0; i < javSourceCount; ++i) {
+            const std::string prefix = "javSource." + std::to_string(i) + ".";
+            JavSourceEntry source;
+            source.id = valueOf(values, prefix + "id");
+            source.title = valueOf(values, prefix + "title");
+            source.detail = valueOf(values, prefix + "detail");
+            source.loading = flagOf(values, prefix + "loading");
+            source.available = flagOf(values, prefix + "available");
+            source.message = valueOf(values, prefix + "message");
+            source.qualities = valueOf(values, prefix + "qualities");
+            source.probingQuality = flagOf(values, prefix + "probingQuality");
+            source.selected = flagOf(values, prefix + "selected");
+            if (!source.id.empty()) javSources.push_back(std::move(source));
+        }
         javSubpageUrl = valueOf(values, "javSubpageUrl");
         javSubpageTitle = valueOf(values, "javSubpageTitle");
         javRankings.clear();
@@ -2282,6 +2317,8 @@ struct DiscoverPageView::Impl {
         oneCommentsHasMore = flagOf(values, "oneCommentsHasMore");
         oneCommentsLoading = flagOf(values, "oneCommentsLoading");
 
+        if (javSourcePanelOpen && stage == "detail" && selectedId == "jav") oneSheetMode = "javSources";
+        // 关闭时保留 javSources 类型，让 rebuildOneSheet 的 shouldShow=false 分支真正执行下滑关闭。
         if (huangguoTopicsOpen && stage == "module" && selectedId == "huangguo") oneSheetMode = "huangguoTopics";
         else if (oneSheetMode == "huangguoTopics") oneSheetMode.clear();
         if (!(oneSheetMode == "oneCalendar" && stage == "module" && selectedId == "one")) {
@@ -2301,6 +2338,7 @@ struct DiscoverPageView::Impl {
         onePlayerLineIndex = playerLineText.empty() ? -1 : intOf(values, "onePlayerLineIndex");
         onePlayerResumeMs = std::strtoll(valueOf(values, "onePlayerResumeMs", "0").c_str(), nullptr, 10);
         onePlayerSpeed = floatOf(values, "onePlayerSpeed", 1.0f);
+        onePlayerHoldSpeedRate = floatOf(values, "onePlayerHoldSpeedRate", 2.0f);
         onePlayerCanSwitchLine = flagOf(values, "onePlayerCanSwitchLine");
         // 仅首次打开或切换播放条目时清空旧帧；同一条目内 loading 状态变化保留上一帧，避免起播/缓冲时黑屏闪烁。
         if (onePlayerOpen && (!wasPlayerOpen || previousOnePlayerTitle != onePlayerTitle)) {
@@ -2364,6 +2402,7 @@ struct DiscoverPageView::Impl {
         } else {
             cancelOnePlayerHide();
         }
+        if (!structureChanged && (oneSheetMode == "javSources" || javSourcePanelOpen)) rebuildOneSheet();
         if (structureChanged) {
             if (changed) scheduleRebuild();
         } else {
@@ -3063,6 +3102,13 @@ struct DiscoverPageView::Impl {
         return track;
     }
 
+    void requestCloseOneSheet() {
+        const bool javSheet = oneSheetMode == "javSources";
+        if (javSheet) javSourcePanelOpen = false;
+        closeOneSheet();
+        if (javSheet && emit) emit("javSourceClose");
+    }
+
     void closeOneSheet() {
         oneSheetMode.clear();
         if (oneSheetPanel && oneSheetPresented && oneSheetDrag && !oneSheetClosing) {
@@ -3157,7 +3203,8 @@ struct DiscoverPageView::Impl {
         if (!oneSheetOverlay) return;
         const bool hgTopicsSheet = oneSheetMode == "huangguoTopics" && stage == "module" && selectedId == "huangguo";
         const bool oneCalendarSheet = oneSheetMode == "oneCalendar" && stage == "module" && selectedId == "one";
-        const bool shouldShow = !(oneSheetMode.empty() || (!hgTopicsSheet && !oneCalendarSheet &&
+        const bool javSourceSheet = oneSheetMode == "javSources" && stage == "detail" && selectedId == "jav" && javSourcePanelOpen;
+        const bool shouldShow = javSourceSheet || !(oneSheetMode.empty() || (!hgTopicsSheet && !oneCalendarSheet &&
             (stage != "detail" || selectedId != "one" || !oneDetail.present)));
         if (!shouldShow) {
             if (oneSheetPanel && oneSheetPresented && oneSheetDrag && !oneSheetClosing) {
@@ -3189,7 +3236,7 @@ struct DiscoverPageView::Impl {
 
         const uint32_t accent = 0x7C5CFF;
         const double maxH = std::max(300.0, fullH - insets.top - 24.0);
-        const double panelH = std::min(std::max(fullH * 0.72, 380.0), maxH - 10.0);
+        const double panelH = std::min(std::max(fullH * (javSourceSheet ? 0.82 : 0.72), 380.0), maxH - 10.0);
         const auto geometry = momui::adaptiveSheetGeometry(
             fullW, fullH, insets.top, insets.bottom, insets.left, insets.right, 420.0, panelH);
         const ipr::Rect oneResting = geometry.frame;
@@ -3213,18 +3260,24 @@ struct DiscoverPageView::Impl {
                 oneSheetDim->setAlpha(static_cast<float>(std::max(0.0, 1.0 - std::clamp(progress, 0.0, 1.0))));
             }
         };
+        const bool attachedJavSourceSheet = javSourceSheet;
         oneSheetDrag = momui::SpringSheetDrag::attach(
             owner->shared_from_this(),
             panel,
             [oneResting]() { return oneResting; },
-            [this]() {
+            [this, attachedJavSourceSheet]() {
                 // 手动下滑与按钮关闭都在面板完全滑出后清理；不再二次调用 closeOneSheet 触发重复下滑。
-                if (owner) deferOnOwner(*owner, [this]() {
+                if (owner) deferOnOwner(*owner, [this, attachedJavSourceSheet]() {
                     if (oneSheetPanel) { oneSheetPanel->removeFromSuperview(); oneSheetPanel.reset(); }
                     hideOverlay(oneSheetOverlay);
                     oneSheetClosing = false;
                     oneSheetPresented = false;
                     oneSheetDrag.reset();
+                    if (attachedJavSourceSheet) {
+                        javSourcePanelOpen = false;
+                        if (oneSheetMode == "javSources") oneSheetMode.clear();
+                        if (emit) emit("javSourceClose");
+                    }
                 });
             },
             {},
@@ -3232,7 +3285,8 @@ struct DiscoverPageView::Impl {
         );
 
         std::string titleText = "合集";
-        if (oneSheetMode == "oneCalendar") titleText = "日历";
+        if (oneSheetMode == "javSources") titleText = "播放线路";
+        else if (oneSheetMode == "oneCalendar") titleText = "日历";
         else if (oneSheetMode == "huangguoTopics") titleText = "专题 · " + std::to_string(huangguoTopics.size());
         else if (oneSheetMode == "series") titleText = "剧集";
         else if (oneSheetMode == "comments") {
@@ -3248,7 +3302,7 @@ struct DiscoverPageView::Impl {
         doneLabel->setTextAlignment(uiui::TextAlignment::Center);
         doneButton->contentView()->addSubview(doneLabel);
         attachTap(doneButton, [this]() {
-            deferOnOwner(*owner, [this]() { closeOneSheet(); });
+            deferOnOwner(*owner, [this]() { requestCloseOneSheet(); });
         });
         panelContent->addSubview(doneButton);
 
@@ -3400,6 +3454,59 @@ struct DiscoverPageView::Impl {
                 sy += rowH + 8.0;
             }
             sy += 6.0;
+        } else if (oneSheetMode == "javSources") {
+            if (javSources.empty()) {
+                auto info = makeLabel(javAutoDetecting ? "正在探测四源可用性…" : "暂无可显示的播放线路",
+                                      13.0, FontWeight::Regular, Color::secondaryLabel(), 2);
+                info->setFrame({rowX + 8.0, sy + 16.0, rowW - 16.0, 42.0});
+                sheetContent->addSubview(info);
+                sy += 72.0;
+            }
+            for (const auto &source : javSources) {
+                const double rowH = source.available ? 124.0 : 104.0;
+                const auto row = std::make_shared<View>();
+                row->setBackgroundColor(Color::label().withAlphaComponent(source.selected ? 0.11f : 0.055f));
+                row->layer()->setCornerRadius(16.0);
+                row->layer()->setCornerCurve(ipr::CornerCurve::Continuous);
+                row->setFrame({rowX, sy, rowW, rowH});
+                auto title = makeLabel(source.title, 15.0, FontWeight::Semibold, Color::label(), 1);
+                title->setFrame({14.0, 10.0, rowW - 54.0, 20.0});
+                row->addSubview(title);
+                auto detailLabel = makeLabel(source.detail, 11.5, FontWeight::Regular, Color::secondaryLabel(), 2);
+                detailLabel->setFrame({14.0, 33.0, rowW - 28.0, 30.0});
+                row->addSubview(detailLabel);
+                const Color stateColor = source.available ? Color::systemGreen() :
+                    (source.loading ? Color::systemOrange() : Color::systemRed());
+                auto stateLabel = makeLabel(source.message, 12.0, FontWeight::Medium, stateColor, 2);
+                stateLabel->setFrame({14.0, 66.0, rowW - 28.0, 32.0});
+                row->addSubview(stateLabel);
+                if (source.available) {
+                    const std::string qualities = source.qualities.empty() ?
+                        (source.probingQuality ? "探测中…" : "未知") : source.qualities;
+                    auto quality = makeLabel("清晰度 · " + qualities, 12.5, FontWeight::Semibold, Color::label(), 1);
+                    quality->setFrame({14.0, 101.0, rowW - 28.0, 18.0});
+                    row->addSubview(quality);
+                }
+                if (source.selected) {
+                    auto check = makeIconView(IconName::Checkmark, 16.0, Color::systemBlue());
+                    check->setFrame({rowW - 32.0, 12.0, 16.0, 16.0});
+                    row->addSubview(check);
+                }
+                if (source.available) {
+                    const std::string sourceId = source.id;
+                    attachTap(row, [this, sourceId]() {
+                        deferOnOwner(*owner, [this, sourceId]() {
+                            requestCloseOneSheet();
+                            if (emit) emit("javSource|" + sourceId);
+                        });
+                    });
+                } else {
+                    row->setAlpha(0.72f);
+                }
+                sheetContent->addSubview(row);
+                sy += rowH + 10.0;
+            }
+            sy += 6.0;
         } else if (oneSheetMode == "collection") {
             auto addCollectionRow = [this, &sheetContent, rowX, rowW, &sy](const std::string &id,
                     const std::string &rowTitle, const std::string &coverPath, const std::string &summary,
@@ -3534,7 +3641,8 @@ struct DiscoverPageView::Impl {
         if (!ltxAccountOverlay || !ltxAccountPanel) {
             if (!ltxAccountOverlay) return;
         }
-        const bool shouldShow = !ltxAccountMode.empty() && stage == "detail" && selectedId == "ltx" && !onePlayerOpen;
+        const bool shouldShow = !ltxAccountMode.empty() && stage == "detail" &&
+            (selectedId == "ltx" || selectedId == "jav") && !onePlayerOpen;
         if (!shouldShow) {
             hideOverlay(ltxAccountOverlay);
             if (ltxAccountPanel) { ltxAccountPanel->removeFromSuperview(); ltxAccountPanel.reset(); }
@@ -6360,8 +6468,8 @@ struct DiscoverPageView::Impl {
             addCircle(IconName::Duplicate, ltxSelect ? "链接" : "磁力", Color::label(), "detailMagnet", linkCount);
             y += rowH + 12.0;
         }
-        if (ltx) {
-            // 115 云播 / PikPak 秒播（对齐 LTXDetailView.playbackSection：按钮下方固定登录提示，运行时显示阶段/百分比/毫秒）
+        if (ltx || jav) {
+            // JAV / LTX 独立 115 云播与 PikPak 秒播；均不参与内置四源选择。
             auto addCloudButton = [this, &y, usable](bool is115) {
                 const bool loggedIn = is115 ? ltx115LoggedIn : ltxPikPakLoggedIn;
                 const bool running = ltxCloudRunning && ((ltxCloudKind == "115") == is115);
@@ -6425,7 +6533,7 @@ struct DiscoverPageView::Impl {
             };
             addCloudButton(true);
             addCloudButton(false);
-            {
+            if (ltx || jav) {
                 const double gap = 8.0;
                 const double accountW = (usable - gap) / 2.0;
                 const auto acc115 = makePillButton(ltx115LoggedIn ? "115 账号 · 已登录" : "115 账号 · 未登录", IconName::Person,
@@ -6441,21 +6549,20 @@ struct DiscoverPageView::Impl {
             if (!ltxCloudError.empty()) {
                 addInfoCard(y, usable, "115 / PikPak 云播：" + ltxCloudError);
             }
-            const double actionGap = 8.0;
-            const double actionW = (usable - actionGap) / 2.0;
-            const auto refresh = ltx
-                ? makePillButton("刷新磁力 / ed2k 链接", IconName::Sync, actionW, 40.0,
-                                 [this]() { if (emit) emit("detailRefresh"); }, false)
-                : makePillButton("刷新链接", IconName::Sync, actionW, 40.0,
+            if (ltx) {
+                const double actionGap = 8.0;
+                const double actionW = (usable - actionGap) / 2.0;
+                const auto refresh = makePillButton("刷新磁力 / ed2k 链接", IconName::Sync, actionW, 40.0,
                                  [this]() { if (emit) emit("detailRefresh"); }, false);
-            refresh->setFrame({mom::layout::margin(), y, actionW, 40.0});
-            content->addSubview(refresh);
-            const bool verified = gatePhase == "ready";
-            const auto manualGate = makePillButton(verified ? "重新过门" : "手动过门", IconName::Key, actionW, 40.0,
-                                                   [this]() { if (emit) emit("ltxManualGate"); }, false);
-            manualGate->setFrame({mom::layout::margin() + actionW + actionGap, y, actionW, 40.0});
-            content->addSubview(manualGate);
-            y += 40.0 + 12.0;
+                refresh->setFrame({mom::layout::margin(), y, actionW, 40.0});
+                content->addSubview(refresh);
+                const bool verified = gatePhase == "ready";
+                const auto manualGate = makePillButton(verified ? "重新过门" : "手动过门", IconName::Key, actionW, 40.0,
+                                                       [this]() { if (emit) emit("ltxManualGate"); }, false);
+                manualGate->setFrame({mom::layout::margin() + actionW + actionGap, y, actionW, 40.0});
+                content->addSubview(manualGate);
+                y += 40.0 + 12.0;
+            }
         }
         if (!detail.synopsis.empty()) {
             const double textW = usable - 32.0;

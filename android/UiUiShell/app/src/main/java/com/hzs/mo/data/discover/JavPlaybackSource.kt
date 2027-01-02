@@ -21,10 +21,45 @@ object JavPlaybackSource {
     private const val UA = "Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
     const val PLAY_SCHEME = "javplaypro://"
 
+    data class Variant(
+        val url: String,
+        val headers: Map<String, String>,
+        val quality: String = "未知",
+        val title: String = "",
+        val kind: String = "",
+        val container: String = "",
+    )
+
     data class Playback(
         val candidates: List<String>,
         val headers: Map<String, String>,
+        val sourceId: String = "javplaypro",
+        val variants: List<Variant> = candidates.map { Variant(it, headers) },
     )
+
+    data class SourceSpec(val id: String, val title: String, val detail: String)
+
+    val primarySources = listOf(
+        SourceSpec("javplaypro", "JavPlayPro", "正片解析，通常响应最快"),
+        SourceSpec("123av", "123AV", "多清晰度 HLS 线路"),
+        SourceSpec("javday", "JavDay", "JavDay 独立正片源"),
+        SourceSpec("jable", "Jable", "Jable 独立 HLS / MP4 源"),
+    )
+
+    fun sourceSpec(sourceId: String): SourceSpec =
+        primarySources.firstOrNull { it.id == sourceId }
+            ?: throw DiscoverException("不支持的 JAV 播放源：$sourceId")
+
+    /** iOS finalizeAutoSelectionIfNeeded：高优先级源未结束时，低优先级结果不能提前顶替。 */
+    fun automaticSource(pending: Set<String>, ready: Set<String>): String? {
+        if ("javplaypro" in ready) return "javplaypro"
+        if ("javplaypro" in pending) return null
+        if ("123av" in ready) return "123av"
+        if ("123av" in pending) return null
+        if ("javday" in ready) return "javday"
+        if ("javday" in pending) return null
+        return if ("jable" in ready) "jable" else null
+    }
 
     fun normalizeCode(code: String): String =
         code.trim().uppercase(Locale.ROOT)
@@ -130,45 +165,64 @@ object JavPlaybackSource {
         return Playback(candidates, playbackHeaders())
     }
 
-    // 云端四源并发解析：对齐上游 iOS 云模式（元数据后并行请求四个单源，哪个先返回可用即起播）。
+    // 云端四源并发解析：对齐 iOS 的优先级与等待规则，不再“谁先返回用谁”。
     private val cloudPool = Executors.newFixedThreadPool(8) { runnable ->
         Thread(runnable, "jav-cloud-resolve").apply { isDaemon = true }
     }
 
-    /**
-     * MOM-Cloud 播放解析：并行向云端请求 JAV 四源播放地址（JavPlayPro / 123AV / JavDay / Jable），
-     * 取最先返回且有可用线路的源及其 headers；全部失败或 9 秒未返回时回退本机 JavPlayPro 解析。
-     */
+    fun resolveSourceWithCloud(
+        code: String,
+        sourceId: String,
+        cloud: com.hzs.mo.data.cloud.MOMCloudClient,
+        timeoutMs: Int = 16_000,
+    ): Playback {
+        val spec = sourceSpec(sourceId)
+        val normalized = normalizeCode(code)
+        if (normalized.isEmpty()) throw DiscoverException("缺少番号，无法向 ${spec.title} 解析正片")
+        if (!cloud.enabled) return JavLocalSources.resolve(normalized, sourceId)
+        val item = cloud.javResolveItem(normalized, sourceId, timeoutMs = timeoutMs)
+        return parseCloudPlayback(item, cloud.baseUrl, sourceId)
+            ?: throw DiscoverException("MOM-Cloud 未返回 ${spec.title} 的可播放正片线路")
+    }
+
     fun resolveWithCloud(code: String, cloud: com.hzs.mo.data.cloud.MOMCloudClient): Playback {
         if (!cloud.enabled) return resolveJavPlayPro(code)
         val normalized = normalizeCode(code)
         if (normalized.isEmpty()) throw DiscoverException("缺少番号，无法向 MOM-Cloud 解析正片")
         var lastError: Exception? = null
-        val completion = ExecutorCompletionService<Playback?>(cloudPool)
-        val futures = listOf("javplaypro", "123av", "javday", "jable").map { source ->
+        val completion = ExecutorCompletionService<Pair<String, Playback>>(cloudPool)
+        val futures = primarySources.map { spec ->
             completion.submit(Callable {
-                val item = cloud.javResolveItem(normalized, source, timeoutMs = 9000)
-                parseCloudPlayback(item, cloud.baseUrl)
+                spec.id to resolveSourceWithCloud(normalized, spec.id, cloud, timeoutMs = 9_000)
             })
         }
-        val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(9500)
-        var remaining = 4
-        while (remaining > 0) {
+        val pending = primarySources.map { it.id }.toMutableSet()
+        val ready = mutableMapOf<String, Playback>()
+        fun chooseIfReady(): Playback? {
+            return automaticSource(pending, ready.keys)?.let(ready::get)
+        }
+        val deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(9_500)
+        while (pending.isNotEmpty()) {
             val left = deadline - System.nanoTime()
             if (left <= 0) break
-            val future = runCatching { completion.poll(left, TimeUnit.NANOSECONDS) }.getOrNull()
-            if (future == null) break
-            remaining -= 1
+            val future = runCatching { completion.poll(left, TimeUnit.NANOSECONDS) }.getOrNull() ?: break
             try {
-                val parsed = future.get()
-                if (parsed != null && parsed.candidates.isNotEmpty()) {
-                    futures.forEach { it.cancel(true) }
-                    return parsed
-                }
+                val (sourceId, playback) = future.get()
+                pending.remove(sourceId)
+                ready[sourceId] = playback
             } catch (error: ExecutionException) {
+                val finished = primarySources.firstOrNull { spec ->
+                    futures[primarySources.indexOf(spec)] == future
+                }?.id
+                if (finished != null) pending.remove(finished)
                 val cause = error.cause
                 if (cause is Exception) lastError = cause
             } catch (_: Exception) {
+                if (pending.size == 1) pending.clear()
+            }
+            chooseIfReady()?.let { chosen ->
+                futures.forEach { it.cancel(true) }
+                return chosen
             }
         }
         futures.forEach { it.cancel(true) }
@@ -176,55 +230,90 @@ object JavPlaybackSource {
         throw (lastError ?: DiscoverException("MOM-Cloud 未解析到 $normalized 的可播放线路"))
     }
 
-    private fun parseCloudPlayback(item: JSONObject, cloudBase: String): Playback? {
+    internal fun parseCloudPlayback(item: JSONObject, cloudBase: String, sourceId: String): Playback? {
+        val spec = sourceSpec(sourceId)
         val entries = ArrayList<JSONObject>()
         when (val raw = item.opt("playback")) {
             is JSONArray -> for (i in 0 until raw.length()) raw.optJSONObject(i)?.let(entries::add)
             is JSONObject -> entries.add(raw)
         }
-        for (entry in entries) {
-            val headers = headersFrom(entry.optJSONObject("headers"))
-            val rawUrls = ArrayList<String>()
-            fun addUrl(value: String?) {
-                val text = value?.trim().orEmpty()
-                if (text.isNotEmpty() && text !in rawUrls) rawUrls.add(text)
+        val variants = ArrayList<Variant>()
+        val seen = HashSet<String>()
+        fun qualityOf(entry: JSONObject, child: JSONObject? = null): String {
+            val raw = (child?.optString("quality") ?: "").trim().ifBlank {
+                (child?.optString("resolution") ?: "").trim()
+            }.ifBlank { entry.optString("quality").trim() }
+            if (raw.isEmpty() || raw == "自动" || raw == "原画" || raw == "未知") return "未知"
+            val resolution = Regex("""(?i)(\d{2,5})\s*[x×]\s*(\d{2,5})""").find(raw)
+            if (resolution != null) {
+                return JavQualityProbe.label(
+                    resolution.groupValues[1].toIntOrNull() ?: 0,
+                    resolution.groupValues[2].toIntOrNull() ?: 0,
+                ).ifBlank { "未知" }
             }
-            addUrl(entry.optString("url"))
-            addUrl(entry.optString("play_url"))
-            addUrl(entry.optString("playlist_url"))
-            addUrl(entry.optString("master_playlist_url"))
-            entry.optJSONArray("streams")?.let { streams ->
-                for (i in 0 until streams.length()) {
-                    val child = streams.optJSONObject(i) ?: continue
-                    addUrl(child.optString("url").ifBlank { child.optString("playlist_url") })
-                }
-            }
-            val candidates = ArrayList<String>()
-            for (rawUrl in rawUrls) {
-                val resolved = when {
-                    rawUrl.startsWith("http://") || rawUrl.startsWith("https://") -> rawUrl
-                    rawUrl.startsWith("/") -> cloudBase.trimEnd('/') + rawUrl
-                    else -> runCatching { URL(URL(cloudBase.trimEnd('/') + "/"), rawUrl).toString() }.getOrNull() ?: continue
-                }
-                val lower = resolved.lowercase(Locale.ROOT)
-                if (!lower.startsWith("http://") && !lower.startsWith("https://")) continue
-                val pathOnly = lower.substringBefore('?').substringBefore('#')
-                val pngContainer = (pathOnly.endsWith(".png") || pathOnly.endsWith(".jplp") || pathOnly.endsWith(".jpvr")) &&
-                    (lower.contains("javplaypro") || pathOnly.contains("/sp/") ||
-                        entry.optString("container").equals("jplp", true))
-                if (JavStreamFilter.isAdOrPreview(resolved, rawUrl)) continue
-                if (pathOnly.endsWith(".jpg") || pathOnly.endsWith(".jpeg") || pathOnly.endsWith(".gif") ||
-                    pathOnly.endsWith(".webp") || (pathOnly.endsWith(".png") && !pngContainer)
-                ) continue
-                if (resolved !in candidates) candidates.add(resolved)
-                if (candidates.size >= 8) break
-            }
-            if (candidates.isNotEmpty()) {
-                val finalHeaders = headers.ifEmpty { playbackHeaders() }
-                return Playback(candidates, finalHeaders)
-            }
+            return raw.uppercase(Locale.ROOT)
         }
-        return null
+        fun addVariant(rawUrl: String?, entry: JSONObject, child: JSONObject? = null, index: Int = 0) {
+            val text = rawUrl?.trim().orEmpty()
+            if (text.isEmpty()) return
+            val resolved = when {
+                text.startsWith("http://") || text.startsWith("https://") -> text
+                text.startsWith("/") -> cloudBase.trimEnd('/') + text
+                else -> runCatching { URL(URL(cloudBase.trimEnd('/') + "/"), text).toString() }.getOrNull() ?: return
+            }
+            val lower = resolved.lowercase(Locale.ROOT)
+            if (!lower.startsWith("http://") && !lower.startsWith("https://")) return
+            val pathOnly = lower.substringBefore('?').substringBefore('#')
+            val extension = pathOnly.substringAfterLast('.', "")
+            val pngContainer = (extension == "png" || extension == "jplp" || extension == "jpvr") &&
+                (lower.contains("javplaypro") || pathOnly.contains("/sp/") ||
+                    entry.optString("container").equals("jplp", true))
+            if (JavStreamFilter.isAdOrPreview(resolved, text)) return
+            if (extension == "jpg" || extension == "jpeg" || extension == "gif" ||
+                extension == "webp" || (extension == "png" && !pngContainer)
+            ) return
+            if (!seen.add(resolved)) return
+            val headers = headersFrom(entry.optJSONObject("headers"))
+            val quality = qualityOf(entry, child)
+            val kind = when {
+                sourceId == "123av" -> "m3u8"
+                extension.isNotEmpty() -> extension
+                else -> entry.optString("kind").ifBlank { "m3u8" }
+            }
+            val container = if (sourceId == "javplaypro" && pngContainer) "jplp" else entry.optString("container")
+            variants.add(Variant(
+                url = resolved,
+                headers = headers,
+                quality = quality,
+                title = "MOM-Cloud · ${spec.title} · $quality",
+                kind = kind,
+                container = container,
+            ))
+        }
+        for ((entryIndex, entry) in entries.withIndex()) {
+            val entrySource = entry.optString("source_id").trim().lowercase(Locale.ROOT)
+            if (entrySource.isNotEmpty() && entrySource != sourceId) continue
+            val children = entry.optJSONArray("streams")
+            if (children != null && children.length() > 0) {
+                for (i in 0 until children.length()) {
+                    val child = children.optJSONObject(i) ?: continue
+                    addVariant(child.optString("url").ifBlank { child.optString("playlist_url") }, entry, child, i)
+                }
+            } else {
+                listOf("play_url", "url", "playlist_url", "master_playlist_url").forEach { key ->
+                    addVariant(entry.optString(key), entry, null, entryIndex)
+                }
+            }
+            if (variants.size >= 16) break
+        }
+        if (variants.isEmpty()) return null
+        val limited = variants.take(16)
+        return Playback(
+            candidates = limited.map { it.url },
+            headers = limited.first().headers,
+            sourceId = sourceId,
+            variants = limited,
+        )
     }
 
     private fun headersFrom(obj: JSONObject?): Map<String, String> {

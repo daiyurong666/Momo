@@ -504,6 +504,8 @@ class MainActivity : ComponentActivity() {
             event == "detailRefresh" -> discoverViewModel.onDetailRefresh()
             event == "detailLike" -> discoverViewModel.onDetailLike()
             event == "detailSource" -> discoverViewModel.onDetailSource()
+            event == "javSourceClose" -> discoverViewModel.onJavSourcePanelClose()
+            event.startsWith("javSource|") -> discoverViewModel.onJavSourceSelected(event.substringAfter('|'))
             event == "detailMagnet" -> discoverViewModel.onDetailMagnet()
             event == "detailPlay" -> {
                 val detail = discoverViewModel.uiState.value.detail

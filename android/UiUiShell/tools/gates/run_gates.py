@@ -3041,7 +3041,7 @@ void rebuildContent(){ if (stage == "module") syncCardWindow(); }
         "cloud_client": 'CloudModePrefs.BASE_URL "/api/jav/relay?path=" "/api/jav/resolve/" "/api/ltx/items"',
         "settings_page_cpp": 'MOM-Cloud 云端聚合 switchRow(IconName::CloudDownload setSwitch(mainRowCloud, flag("cloudEnabled", true)) sendFlag("cloudEnabled", on)',
         "jav_ranking": 'client.javRelay(target) cloudDetail(client, derived, fallbackTitle, target) client.javResolveItem(code, "metadata"',
-        "jav_playback": 'fun resolveWithCloud(code: String ExecutorCompletionService<Playback?>(cloudPool) runCatching { return resolveJavPlayPro(normalized) }',
+        "jav_playback": 'fun resolveWithCloud(code: String ExecutorCompletionService<Pair<String, Playback>>(cloudPool) automaticSource(pending, ready.keys) runCatching { return resolveJavPlayPro(normalized) }',
         "ltx_source": 'client.ltxItems(query = query, limit = PAGE_SIZE, offset = offset) client.ltxItem(target, refresh = false) detailFromItem(item, cloudSource = true) catalog_live_total',
         "one_source": 'private val requestPool = Executors.newFixedThreadPool(8) private val detailInFlight = ConcurrentHashMap<Int, CompletableFuture<OneDetail>>() detailInFlight.putIfAbsent(articleId, future) private fun fetchLegacyDetail(articleId: Int): JSONObject? { for (attempt in 0 until 2) {} } private fun parseTags(article: JSONObject)',
         "discover_vm": 'private var oneDetailDepsKey = "" scheduleOneLineProbe(detail, token) kernelDelay(180L) kernelDelay(1100L) if (!force && javHomeJob?.isActive == true)',
@@ -4210,6 +4210,18 @@ impl_->hide(false);
     bad_r83_issues = scan_round83(bad_r83)
     expect("BH99 缺随机回退/回环重建/trim 重取/模块按压/双页面坐标与文档被拦截",
            len(bad_r83_issues) >= 35, str(bad_r83_issues[:8]))
+
+    # ---- 第八十四轮 BH100 夹具：JAV 四源 UI、同源播放、本机解析与生命周期 ----
+    good_r84 = {key: (path.read_text(encoding="utf-8", errors="replace") if path.exists() else "")
+                for key, path in ROUND84_PATHS.items()}
+    good_r84_issues = scan_round84(good_r84)
+    expect("BH100 第八十四轮 JAV 四源与发现/订阅接线契约放行", good_r84_issues == [], str(good_r84_issues[:12]))
+    bad_r84 = dict(good_r84)
+    for key in list(bad_r84.keys()):
+        bad_r84[key] = ""
+    bad_r84_issues = scan_round84(bad_r84)
+    expect("BH100 缺四源 UI/优先级/手动锁定/本机解析/云播回调/生命周期与文档被拦截",
+           len(bad_r84_issues) >= 30, str(bad_r84_issues[:8]))
 
     # ---- 第六十一轮审查修复 BH75 夹具 ----
     good_r61f = {key: "" for key in (
@@ -9265,7 +9277,8 @@ def scan_round50(sources: dict[str, str]) -> list[str]:
         need("jav_ranking", needle, label)
     for needle, label in [
         ("fun resolveWithCloud(code: String", "JAV 播放缺少 Cloud 多源解析入口"),
-        ("ExecutorCompletionService<Playback?>(cloudPool)", "JAV 云端四源未并发解析"),
+        ("ExecutorCompletionService<Pair<String, Playback>>(cloudPool)", "JAV 云端四源未并发解析或未携带来源 ID"),
+        ("automaticSource(pending, ready.keys)", "JAV 云端结果未按 iOS 优先级选择"),
         ("runCatching { return resolveJavPlayPro(normalized) }", "JAV 云端失败未回退本机解析"),
     ]:
         need("jav_playback", needle, label)
@@ -12353,7 +12366,109 @@ def gate_round83(ctx) -> tuple[str, str]:
         return "FAIL", "第八十三轮 iOS 对照/性能审查门禁失败：" + "；".join(issues[:12])
     return ("PASS", "第八十三轮 BH99：快闪随机池/回退、JAV 回环重建与解析、图片像素所有权和 trim 重取、"
             "模块按压/reduced-motion、双页面 zoom 圆角与左缘返回均有契约和回归；"
-            "JAV 清晰度可见 UI 未闭合，真机未验收、模拟器未验收，不宣称完全等价或设备 FPS 提升")
+            "JAV 可见 UI 由 BH100 接续核验，真机未验收、模拟器未验收，不宣称设备 FPS 提升")
+
+
+ROUND84_PATHS = {
+    "jav_source": ROOT / "app/src/main/java/com/hzs/mo/data/discover/JavPlaybackSource.kt",
+    "local_sources": ROOT / "app/src/main/java/com/hzs/mo/data/discover/JavLocalSources.kt",
+    "discover_vm": ROOT / "app/src/main/java/com/hzs/mo/ui/discover/DiscoverViewModel.kt",
+    "discover_repo": ROOT / "app/src/main/java/com/hzs/mo/data/discover/DiscoverRepository.kt",
+    "main_activity": ROOT / "app/src/main/java/com/hzs/mo/MainActivity.kt",
+    "pages": ROOT / "app/src/main/cpp/DiscoverSubscriptionPages.cpp",
+    "jav_test": ROOT / "app/src/test/java/com/hzs/mo/data/discover/JavSourceSelectionAndParsingTest.kt",
+    "round84_test": ROOT / "app/src/test/java/com/hzs/mo/ui/ProjectAuditRound84Test.kt",
+    "round84_doc": ROOT / "docs/ROUND84_JAV_SOURCE_PARITY.md",
+    "gates_doc": ROOT / "docs/GATES.md",
+    "agents": ROOT / "AGENTS.md",
+    "build_report": ROOT / "docs/BUILD_REPORT.md",
+}
+
+
+def scan_round84(sources: dict[str, str]) -> list[str]:
+    """第八十四轮：四源 UI、逐源质量、同源播放、本机解析和独立云播的完整装配。"""
+    issues: list[str] = []
+
+    def need(key: str, needle: str, label: str) -> None:
+        if needle not in sources.get(key, ""):
+            issues.append(label)
+
+    def forbid(key: str, needle: str, label: str) -> None:
+        if needle in sources.get(key, ""):
+            issues.append(label)
+
+    for needle in ("data class Variant", "val sourceId: String", "val primarySources", "fun automaticSource",
+                   "fun resolveSourceWithCloud", "internal fun parseCloudPlayback", "entrySource != sourceId",
+                   "variants = limited", "headers = limited.first().headers"):
+        need("jav_source", needle, f"JAV 多源/多线路模型缺失: {needle}")
+    for source_id in ("javplaypro", "123av", "javday", "jable"):
+        need("jav_source", f'SourceSpec("{source_id}"', f"四源缺少 {source_id}")
+    forbid("jav_source", "本机直解尚未接通", "本机四源仍是占位提示")
+    forbid("jav_source", "val rawCandidates = ArrayList<String>()", "云端仍只保留旧首条播放结果")
+
+    for needle in ("fun resolve(code: String, sourceId: String)", "resolve123AV", "parse123Episodes",
+                   "parse123MasterPlaylist", "resolveJavDay", "parseJavDayStreams", "resolveJable",
+                   "extractJableMedia", "DomainHttp.get", "video-img-box"):
+        need("local_sources", needle, f"JAV 本机源解析缺失: {needle}")
+
+    for needle in ("data class JavSourceUiState", "val javSources: List<JavSourceUiState>",
+                   "fun onJavSourceSelected", "fun onJavSourcePanelClose", "fun startJavSources",
+                   "fun probeJavQualities", "fun publishJavSources", "javManuallySelected = true",
+                   "if (javDidSelectSource || javManuallySelected) return",
+                   "javPlaybacks[selectedSource] ?: repository.javPlayback(code, selectedSource)",
+                   "JavPlaybackGateway.lease(variant.url, variant.headers)", "Semaphore(4)", "withPermit",
+                   "generation != javSourceGeneration", "javSourceDetailId != detailId", "fun clearJavSources",
+                   "if (state.javSourcePanelOpen)", "javSourceCount=${state.javSources.size}",
+                   'state.selectedModuleId !in setOf("ltx", "jav")',
+                   '_uiState.value.selectedModuleId !in setOf("ltx", "jav") || _uiState.value.detail?.id != detailId',
+                   "onePlayerHoldSpeedRate", "settingsRepository.settings.collect", "fun onOnePlayerLongPress"):
+        need("discover_vm", needle, f"JAV ViewModel 状态/生命周期/云播缺失: {needle}")
+    need("discover_repo", "fun javPlayback(code: String, sourceId: String)", "Repository 未暴露指定源解析")
+
+    need("main_activity", 'event.startsWith("javSource|")', "JAV 手动选源事件未路由")
+    need("main_activity", 'event == "javSourceClose"', "JAV 面板关闭事件未路由")
+    for event_name in ('event == "onePlayerLongPress|1"', 'event == "onePlayerLongPress|0"'):
+        need("main_activity", event_name, "ONE 长按倍速只有 HUD，没有宿主路由")
+    for needle in ('oneSheetMode == "javSources"', "fullH * (javSourceSheet ? 0.82 : 0.72)",
+                   'titleText = "播放线路"', "清晰度 · ", "source.available", "Color::systemGreen()",
+                   'emit("javSource|" + sourceId)', 'emit("javSourceClose")', "if (ltx || jav)",
+                   '(selectedId == "ltx" || selectedId == "jav") && !onePlayerOpen',
+                   'key.rfind("javSource", 0) == 0',
+                   'if (!structureChanged && (oneSheetMode == "javSources" || javSourcePanelOpen)) rebuildOneSheet();',
+                   "关闭时保留 javSources 类型", "onePlayerHoldSpeedRate", "onePlayerLongPress|1", "onePlayerLongPress|0"):
+        need("pages", needle, f"JAV 原生面板/云播/局部刷新缺失: {needle}")
+    forbid("pages", 'else if (oneSheetMode == "javSources") oneSheetMode.clear();',
+           "宿主关闭时过早清理 Sheet 类型，面板可能残留")
+
+    for needle in ("automaticSelectionWaitsForProBeforeUsingLowerSources", "automaticSelectionWaitsFor123AfterProFails",
+                   "cloudParserKeepsAllVariantsOrderQualitiesAndPerEntryHeaders", "parses123EpisodesAndBuildsStreamEndpoint",
+                   "parses123MasterPlaylistWithEveryQualitySorted", "javDayParserKeepsFeatureStreamsAndRejectsPreviewOrAlternateLine",
+                   "jableSearchDoesNotBorrowTargetCodeFromAdjacentCard"):
+        need("jav_test", needle, f"JAV 行为回归缺失: {needle}")
+    for needle in ("class ProjectAuditRound84Test", "everyLiteralDiscoverAndSubscriptionNativeEventHasAnExplicitOwner",
+                   "subscriptionCoverDecryptionGatewayAndPlaybackRegressionRemainWired",
+                   "manualSourceSelectionCannotBeOverwrittenAndPlaybackUsesOnlyThatSource",
+                   "sourceTasksAreOwnedByDetailAndSheetRefreshDoesNotRebuildWholePage",
+                   "onePlayerLongPressActuallyRoutesAndUsesConfiguredHoldRate",
+                   "round84DocsGateAndDeviceBoundaryAreRegistered"):
+        need("round84_test", needle, f"第八十四轮静态审计缺失: {needle}")
+    for needle in ("第八十四轮", "BH100", "真机未验收", "模拟器未验收", "完全等价", "95 个事件"):
+        need("round84_doc", needle, f"第八十四轮文档/边界缺失: {needle}")
+    for key, label in (("gates_doc", "GATES.md"), ("agents", "AGENTS.md"), ("build_report", "BUILD_REPORT.md")):
+        need(key, "BH100", f"{label} 未登记 BH100")
+    return issues
+
+
+def gate_round84(ctx) -> tuple[str, str]:
+    files = {key: (path.read_text(encoding="utf-8", errors="replace") if path.exists() else "")
+             for key, path in ROUND84_PATHS.items()}
+    issues = scan_round84(files)
+    if issues:
+        return "FAIL", "第八十四轮 JAV 四源/发现订阅接线门禁失败：" + "；".join(issues[:12])
+    return ("PASS", "第八十四轮 BH100：JAV 四源状态/清晰度/优先级/手动同源播放、本机四源解析、"
+            "独立 115/PikPak 账号与完成回调、Sheet 生命周期和局部刷新、4 路质量探测均有契约与回归；"
+            "ONE 长按倍速读取设置并恢复原速，事件精确分支可审计；发现/订阅事件与 BOX/Hub 解密回环纳入审计。"
+            "真机未验收、模拟器未验收，不宣称设备 FPS 或所有线上资源完全等价")
 
 
 ROUND66_PATHS = {
@@ -13631,6 +13746,7 @@ BEHAVIOR_GATES = [
     ("BH97", "round81_uiui_review_fix", gate_round81),
     ("BH98", "round82_project_audit", gate_round82),
     ("BH99", "round83_ios_parity_performance", gate_round83),
+    ("BH100", "round84_jav_source_parity", gate_round84),
 ]
 
 FAMILIES = [
