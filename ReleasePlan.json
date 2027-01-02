@@ -1,13 +1,13 @@
 {
   "tag": "v0.13.3",
   "asset_name": "MOM-0.13.3.ipa",
-  "asset_url": "https://qu.ax/x/UDaxJ.zip",
-  "referer": "https://qu.ax/UDaxJ",
-  "sha256": "98ac7b93738787ffe6d8cbcc6ccc3a19ee2c2d30708d13c5d558d745f711f89f",
+  "asset_url": "https://aka.doubaocdn.com/s/f2Ng9wYRwL",
+  "referer": "https://aka.doubaocdn.com/s/f2Ng9wYRwL",
+  "sha256": "fed8d3ed3e1ffb9f4e9955edca2e78205922929962227c5a1ef3c76a36ed011e",
   "source_asset_name": "MOM-0.13.3-source.zip",
-  "source_asset_url": "https://qu.ax/x/mXxck.zip",
-  "source_referer": "https://qu.ax/mXxck",
-  "source_sha256": "e7b73d0f9aebcabee8fce21bc507ef0b7e42c77934e325eaefadde1dd481433f",
+  "source_asset_url": "https://aka.doubaocdn.com/s/plCDuAXWlw",
+  "source_referer": "https://aka.doubaocdn.com/s/plCDuAXWlw",
+  "source_sha256": "cb08a4c2e9ec260379304988e7f753599aeafc9e5c98e9a7db1cec16e93839ed",
   "title": "MOM 0.13.3",
-  "notes": "MOM 0.13.3 更新内容：\n1. 设置新增「垃圾文件识别」，可按目录检查 115 文件，查看识别依据后手动选择并确认清理。\n2. 加强正片、字幕、作品资料与配套图片保护，减少误识别；支持核对文件变化并反馈部分删除失败。\n3. 修复女优库头像错用他人头像或作品封面、显示错位及固定圆形裁切，改为本人头像按原图比例和自适应圆角显示。"
+  "notes": "MOM 0.13.3 更新内容：\n1. 常规扫描、扫描与入库和全量对账现在会直接识别垃圾文件，设置页统一查看结果，也保留按目录单独扫描。\n2. 垃圾识别支持增量扫描与断点续扫，减少重复读取；补充封面保护，进一步降低误识别。\n3. 修复多账号垃圾文件清理的账号归属与删除前核对，提升 115 文件管理可靠性。"
 }
