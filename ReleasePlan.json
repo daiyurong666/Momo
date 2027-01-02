@@ -4,6 +4,10 @@
   "asset_url": "https://qu.ax/x/RNqwq.zip",
   "referer": "https://qu.ax/RNqwq",
   "sha256": "4c74e48ad83c3a2420ab643eb359f5597261c9420f9940bd06d3c80566602456",
+  "source_asset_name": "MOM-0.13.3-source.zip",
+  "source_asset_url": "https://qu.ax/x/PbJRr.zip",
+  "source_referer": "https://qu.ax/PbJRr",
+  "source_sha256": "c2ca8e6647e76d68b0adcab5cc653fdf3d910902c2bcbfec1b6c9897b245c239",
   "title": "MOM 0.13.3",
   "notes": "MOM 0.13.3 更新内容：\n1. 优化 JavDay 详情处理，减少标题、封面、演员与简介等内容的重复处理。\n2. 优化 JavRanking 详情处理，让封面、简介、剧照、评论和资源信息共用解析结果。\n3. 减少大体积详情页中的额外计算，降低内容准备时的处理负担。"
 }

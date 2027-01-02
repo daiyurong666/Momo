@@ -16,7 +16,7 @@ jobs:
     steps:
       - name: Checkout release plan
         uses: actions/checkout@v4
-      - name: Download verify and publish release asset
+      - name: Download verify and publish release assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -24,7 +24,7 @@ jobs:
           eval "$(python3 - <<'PY'
           import json, shlex
           plan = json.load(open("ReleasePlan.json", encoding="utf-8"))
-          for k in ("tag", "asset_name", "asset_url", "sha256", "title", "notes", "referer"):
+          for k in ("tag", "asset_name", "asset_url", "sha256", "title", "notes", "referer", "source_asset_name", "source_asset_url", "source_sha256", "source_referer"):
               print(f"PLAN_{k.upper()}={shlex.quote(str(plan.get(k, '')))}")
           PY
           )"
@@ -36,9 +36,22 @@ jobs:
             echo "sha mismatch: $ACTUAL != $PLAN_SHA256"
             exit 1
           fi
+          if [ -n "$PLAN_SOURCE_ASSET_URL" ]; then
+            curl -fsSL --retry 5 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 900 \
+              -A 'MOM-Release-Mirror/1.0' -H "Referer: ${PLAN_SOURCE_REFERER}" \
+              -o "$PLAN_SOURCE_ASSET_NAME" "$PLAN_SOURCE_ASSET_URL"
+            SOURCE_ACTUAL=$(sha256sum "$PLAN_SOURCE_ASSET_NAME" | awk '{print $1}')
+            if [ "$SOURCE_ACTUAL" != "$PLAN_SOURCE_SHA256" ]; then
+              echo "source sha mismatch: $SOURCE_ACTUAL != $PLAN_SOURCE_SHA256"
+              exit 1
+            fi
+          fi
           if gh release view "$PLAN_TAG" >/dev/null 2>&1; then
             gh release edit "$PLAN_TAG" --title "$PLAN_TITLE" --notes "$PLAN_NOTES"
             gh release upload "$PLAN_TAG" "$PLAN_ASSET_NAME" --clobber
           else
             gh release create "$PLAN_TAG" "$PLAN_ASSET_NAME" --title "$PLAN_TITLE" --notes "$PLAN_NOTES"
+          fi
+          if [ -n "$PLAN_SOURCE_ASSET_URL" ]; then
+            gh release upload "$PLAN_TAG" "$PLAN_SOURCE_ASSET_NAME" --clobber
           fi
