@@ -7,29 +7,19 @@
   "notes": "1. 优化快闪随机推荐与已看记录，提升刷新、续播和云端线路的稳定性。 2. 完善发现与订阅的卡片缩放返回、按压触感和封面加载，减少内存压力下的空白与卡顿。 3. 修复部分播放线路失效、广告或预告混入及清晰度识别的问题，提升播放稳定性。",
   "release_assets": [
     {
-      "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://aka.doubaocdn.com/s/vzVDqxjwgp",
-      "sha256": "b9a006306a6f28a6a6baea96fda5cc13eb30b23b4e636bd298028db55658dc1a"
-    },
-    {
-      "name": "MOM-Android-0.4.4-debug.apk",
-      "url": "https://aka.doubaocdn.com/s/mVz54nyDJa",
-      "sha256": "f74526d12ca2d201990187d0b55d8725ea9d549ffb3b7a1ec479e856cfd930a3"
-    },
-    {
       "name": "MOM-Android-0.4.4-source.zip",
-      "url": "https://aka.doubaocdn.com/s/nSzvbRif6q",
+      "url": "https://aka.doubaocdn.com/s/zysYX0YsJx",
       "sha256": "70a35eede2b7d9a5f274e6029958a481e76b37dd3a496e8640b556fd10c9578d",
       "extract_member": false
     },
     {
       "name": "MOM-Android-0.4.4-BUILD_REPORT.md",
-      "url": "https://aka.doubaocdn.com/s/9M2ZAmfvaT",
+      "url": "https://aka.doubaocdn.com/s/RVRFqUxg77",
       "sha256": "95392bdea08f26299485bed90a657826efeec805a18f8f730af6bb08e1a071eb"
     },
     {
       "name": "MOM-Android-0.4.4-SHA256SUMS.txt",
-      "url": "https://aka.doubaocdn.com/s/FGfRN9ym1Z",
+      "url": "https://aka.doubaocdn.com/s/4YgbhYWYR1",
       "sha256": "3a13672eb2a9e8f42aceb5c5182941fd3abac3bb4245b91fe3d2b4fac7a22c04"
     }
   ]
