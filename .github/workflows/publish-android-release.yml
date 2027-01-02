@@ -22,7 +22,10 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import glob, hashlib, json, os, subprocess, tempfile, zipfile
+          import glob, hashlib, json, os, shutil, subprocess, tempfile, zipfile
+          from pathlib import PurePosixPath
+
+          synced_trees = []
           for path in sorted(glob.glob("android/releases/*.json")):
               with open(path, encoding="utf-8") as handle:
                   plan = json.load(handle)
@@ -33,6 +36,7 @@ jobs:
               else:
                   subprocess.run(["gh", "release", "create", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
               assets = plan.get("release_assets") or []
+              source_sync = plan.get("source_sync") or {}
               if assets:
                   with tempfile.TemporaryDirectory() as tmp:
                       for asset in assets:
@@ -62,8 +66,35 @@ jobs:
                               raise SystemExit(f"sha256 mismatch for {name}: {actual} != {expected}")
                           print(f"verified {name} sha256={actual}")
                           subprocess.run(["gh", "release", "upload", tag, dest, "--clobber"], check=True)
+
+                          if source_sync and name == source_sync.get("source_asset"):
+                              extracted = os.path.join(tmp, "source-tree")
+                              with zipfile.ZipFile(dest) as archive:
+                                  for member in archive.namelist():
+                                      member_path = PurePosixPath(member)
+                                      if member_path.is_absolute() or ".." in member_path.parts:
+                                          raise SystemExit(f"unsafe source archive path: {member}")
+                                  archive.extractall(extracted)
+                              for archive_root, repository_path in (source_sync.get("trees") or {}).items():
+                                  source = os.path.join(extracted, archive_root)
+                                  target = os.path.join(os.getcwd(), repository_path)
+                                  if not os.path.isdir(source):
+                                      raise SystemExit(f"missing source tree: {archive_root}")
+                                  if os.path.exists(target):
+                                      shutil.rmtree(target)
+                                  shutil.copytree(source, target)
+                                  synced_trees.append(repository_path)
+                                  print(f"synced source tree {archive_root} -> {repository_path}")
               for stale in plan.get("remove_assets") or []:
                   stale = os.path.basename(str(stale))
                   if stale and all(os.path.basename(str(a["name"])) != stale for a in assets):
                       subprocess.run(["gh", "release", "delete-asset", tag, stale, "--yes"], check=False)
+
+          if synced_trees:
+              subprocess.run(["git", "add", "--all", "--"] + synced_trees, check=True)
+              if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode != 0:
+                  subprocess.run(["git", "config", "user.name", "github-actions[bot]"], check=True)
+                  subprocess.run(["git", "config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com"], check=True)
+                  subprocess.run(["git", "commit", "-m", "chore(android): sync published 0.4.4 source trees"], check=True)
+                  subprocess.run(["git", "push", "origin", "HEAD:main"], check=True)
           PY

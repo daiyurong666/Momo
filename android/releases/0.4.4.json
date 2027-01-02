@@ -1,36 +1,48 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 刷新与缓存稳定性修复",
-  "version": "0.4.4",
-  "build": 8,
-  "build_id": "e715097e7a9a0e7b",
-  "notes": "1. 修复发现页下拉刷新后可能一直显示加载的问题。 2. 完善页面退出后的资源释放，减少持续浏览后的卡顿和异常。 3. 提升封面、订阅及本地缓存写入的稳定性，避免并行加载时内容丢失或损坏。",
+  "title": "MOM Android 0.4.4",
+  "notes": "1. 修复发现页下拉刷新后可能一直显示加载的问题。\n2. 完善页面退出后的资源释放，减少持续浏览后的卡顿和异常。\n3. 提升封面、订阅及本地缓存写入的稳定性，避免并行加载时内容丢失或损坏。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://aka.doubaocdn.com/s/68yUIdRQrG",
-      "sha256": "ce7d0a2e0111170b9a29a4ef6c4dcd02fc4038357cf8b395ede5a40b1afdcf03"
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
+      "sha256": "ce7d0a2e0111170b9a29a4ef6c4dcd02fc4038357cf8b395ede5a40b1afdcf03",
+      "extract_member": false
     },
     {
       "name": "MOM-Android-0.4.4-debug.apk",
-      "url": "https://aka.doubaocdn.com/s/tZkDAUA2JV",
-      "sha256": "ac6df4d99009c1ce79312da5c80739729221cbb9f89c9ff596b90279069478c3"
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-debug.apk",
+      "sha256": "ac6df4d99009c1ce79312da5c80739729221cbb9f89c9ff596b90279069478c3",
+      "extract_member": false
     },
     {
       "name": "MOM-Android-0.4.4-source.zip",
-      "url": "https://aka.doubaocdn.com/s/Eq54dVt8yf",
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-source.zip",
       "sha256": "a4542df0451c882f32a8c2ed8830042d5409988c115c4f306641c70a48e4ee1a",
       "extract_member": false
     },
     {
       "name": "MOM-Android-0.4.4-BUILD_REPORT.md",
-      "url": "https://aka.doubaocdn.com/s/Uzhhvr8eU0",
-      "sha256": "dd312fb73a2f963be4f4c6e06beb98573b977daa21152a0838b69b047ac8d97f"
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-BUILD_REPORT.md",
+      "sha256": "dd312fb73a2f963be4f4c6e06beb98573b977daa21152a0838b69b047ac8d97f",
+      "extract_member": false
     },
     {
       "name": "MOM-Android-0.4.4-SHA256SUMS.txt",
-      "url": "https://aka.doubaocdn.com/s/wiaU88l8tb",
-      "sha256": "fc05464ae83b378cf47664881856d74097f1c0c33fe22038e95f0ed6343bb41a"
+      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-SHA256SUMS.txt",
+      "sha256": "fc05464ae83b378cf47664881856d74097f1c0c33fe22038e95f0ed6343bb41a",
+      "extract_member": false
     }
-  ]
+  ],
+  "remove_assets": [
+    "MOM-Android-0.4.4-unsigned.apk",
+    "MOM-Android-0.4.4-aligned.apk"
+  ],
+  "source_sync": {
+    "source_asset": "MOM-Android-0.4.4-source.zip",
+    "trees": {
+      "MOM-Android": "android/UiUiShell",
+      "UiUi": "android/UiUi"
+    }
+  }
 }
