@@ -1608,7 +1608,7 @@ echo "── 行为门禁 · LCSign loadcontroller 更新安装 ──"
 UPDATE_SRC="$ROOT/Sources/MOM/Features/Settings/UpdateChecker.swift"
 has "B693 LCSign 导入器注册 loadcontroller scheme" 'static let scheme = "loadcontroller"' "$UPDATE_SRC"
 has "B693b LCSign 导入链接带 url 参数" 'URLQueryItem\(name: "url", value: ipaURL\.absoluteString\)' "$UPDATE_SRC"
-has "B693c LCSign 导入链接带 name 参数" 'URLQueryItem\(name: "name", value: fileName\(version: version\)\)' "$UPDATE_SRC"
+has "B693c LCSign 导入链接带唯一 name 参数" 'URLQueryItem\(name: "name", value: fileName\(version: version, build: build, sourceHash: sha256\)\)' "$UPDATE_SRC"
 has "B693d LCSign 导入链接带 sha256 参数" 'URLQueryItem\(name: "sha256", value: hash\)' "$UPDATE_SRC"
 has "B693e LCSign 仅允许 HTTP(S) 更新包地址" 'schemeName == "http" || schemeName == "https"' "$UPDATE_SRC"
 has "B693f 更新信息携带 IPA SHA-256" 'let ipaSHA256 = manifest\?\.ipaSHA256Value' "$UPDATE_SRC"
@@ -3702,9 +3702,10 @@ def check(t):
     lines = [l.strip() for l in t.splitlines() if l.strip()]
     items = [l for l in lines[1:] if re.match(r'^\d+\.\s', l)]
     return (bool(lines) and lines[0] == 'MOM 0.13.3 更新内容：' and len(items) == 3
-            and '常规扫描' in t and '单独扫描' in t
-            and '增量扫描' in t and '多账号' in t
-            and '女优库头像' not in t)
+            and 'LTX 精选' in t and '访问权限' in t
+            and '同版本更新包' in t and '独立标识' in t
+            and '构建号' in t and '内容指纹' in t
+            and '常规扫描' not in t)
 sys.exit(0 if check(readme) and check(manifest) else 1)
 PY
 then ok "B911 更新说明只保留当前版本内容（不累积历史条目）"; else bad "B911 更新说明只保留当前版本内容（不累积历史条目）" "README/MOMUpdate.json 仍含累积或旧构建条目"; fi
@@ -3931,7 +3932,32 @@ else
   bad "B918d 女优头像根因、交互合同与真机边界已登记" "缺少 ACTRESS_AVATAR_REGRESSION.md"
 fi
 
-echo "── 行为门禁总汇（含 B776–B782、B901–B918）：$PASS 通过 / $FAIL 失败 ──"
+echo "── 行为门禁 · LTX 无后缀 HLS 与同版本导入标识（2027-01-02）──"
+ROUTE_SRC="$ROOT/Sources/MOMJav/JavPlaybackRoute.swift"
+fixed_has "B919a 播放器把 HLS 类型传入 JAV 租约" 'let isPlaylist = JavPlaybackRoute.isPlaylistKind(stream.kind)' "$JAVSRC/JavPlayerView.swift"
+fixed_has "B919b 根播放列表不再仅由 URL 后缀判断" 'playlistURLString: isPlaylist ? remote.absoluteString : nil' "$JAVSRC/JavPlaybackGateway.swift"
+fixed_has "B919c 缓存 MIME 参与无后缀播放列表识别" 'cachedContentType: cached?.contentType' "$JAVSRC/JavPlaybackGateway.swift"
+fixed_has "B919d 主列表登记无后缀 variant" 'sessionRoutes[token]?.playlistURLs.insert(remote.absoluteString)' "$JAVSRC/JavPlaybackGateway.swift"
+fixed_has "B919e 普通 TS 与 MP4 不被扩展名缺失误判" 'return isPlaylistContentType(cachedContentType)' "$ROUTE_SRC"
+if bash "$ROOT/tools/jav_playback_route_test/run.sh" > /tmp/mom_b919_route_gate.log 2>&1; then
+  ok "B919f 无后缀根列表、variant、缓存与普通媒体路由夹具"
+else
+  bad "B919f 无后缀根列表、variant、缓存与普通媒体路由夹具" "$(tail -2 /tmp/mom_b919_route_gate.log)"
+fi
+fixed_has "B919g 同版本 LCSign 导入名包含构建与源码指纹" 'fileName(version: version, build: build, sourceHash: sha256)' "$UPDATE_SRC"
+if python3 "$ROOT/tools/update_import_gate/check.py" > /tmp/mom_b919_update_gate.log 2>&1; then
+  ok "B919h LCSign 生产导入协议与唯一文件名夹具"
+else
+  bad "B919h LCSign 生产导入协议与唯一文件名夹具" "$(tail -2 /tmp/mom_b919_update_gate.log)"
+fi
+fixed_has "B919i 更新页显示当前构建与短内容指纹" 'Text(currentBuildIdentity)' "$UPDATE_SRC"
+if [ -f "$ROOT/LTX_PLAYBACK_REGRESSION.md" ]; then
+  ok "B919j LTX 登录、播放根因与安装真机边界已登记"
+else
+  bad "B919j LTX 登录、播放根因与安装真机边界已登记" "缺少 LTX_PLAYBACK_REGRESSION.md"
+fi
+
+echo "── 行为门禁总汇（含 B776–B782、B901–B919）：$PASS 通过 / $FAIL 失败 ──"
 if [ "$FAIL" -gt 0 ]; then
   printf '阻断发布：\n'; for f in "${FAILED[@]}"; do printf '  - %s\n' "$f"; done
   exit 1

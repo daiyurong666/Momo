@@ -24,11 +24,15 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
     private struct Session {
         let remote: URL
         let headers: [String: String]
+        /// 播放器线路声明的根 HLS 地址；解决无后缀动态 m3u8 的冷启动识别。
+        let playlistURLString: String?
     }
 
     private final class LeaseRoutes {
         var map: [String: URL] = [:]
         var reverse: [String: String] = [:]
+        /// 主列表改写时登记 variant / 替代音频，供后续无后缀请求继续走播放列表改写。
+        var playlistURLs: Set<String> = []
         var nextIndex = 0
     }
 
@@ -165,7 +169,7 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
 
     // MARK: 租约
 
-    public func lease(for remote: URL, headers: [String: String]) -> Lease? {
+    public func lease(for remote: URL, headers: [String: String], isPlaylist: Bool = false) -> Lease? {
         // 职责边界：Jav 网关只服务 JavPlayPro / 123AV / JavDay / Jable 等 JAV 原生线路；
         // 115 云播（115.com / 115cdn）必须走 PeachPlaybackGateway，禁止混用。
         if Self.is115Host(remote.host ?? "") {
@@ -181,7 +185,11 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
         let token = UUID().uuidString.replacingOccurrences(of: "-", with: "").lowercased()
         let cleanHeaders = Self.sanitizedHeaders(headers, for: remote)
         lock.lock()
-        sessions[token] = Session(remote: remote, headers: cleanHeaders)
+        sessions[token] = Session(
+            remote: remote,
+            headers: cleanHeaders,
+            playlistURLString: isPlaylist ? remote.absoluteString : nil
+        )
         sessionRoutes[token] = LeaseRoutes()
         sessionOrder.removeAll { $0 == token }
         sessionOrder.append(token)
@@ -563,6 +571,7 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
         }
         lock.lock()
         let session = sessions[token]
+        let routePlaylistHint = sessionRoutes[token]?.playlistURLs.contains(remoteURL.absoluteString) == true
         lock.unlock()
         guard let session else {
             respond(connection, status: 410, reason: "Gone", headers: [:], body: Data(), headOnly: false)
@@ -574,13 +583,18 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
             return
         }
         let range = request.headers["range"]
-        let ext = remoteURL.pathExtension.lowercased()
-        let isPlaylistURL = ext == "m3u8" || ext == "m3u"
+        let cached = cacheValue(for: remoteURL.absoluteString)
+        let explicitPlaylistHint = session.playlistURLString == remoteURL.absoluteString || routePlaylistHint
+        let isPlaylistURL = JavPlaybackRoute.isPlaylist(
+            remote: remoteURL,
+            explicitHint: explicitPlaylistHint,
+            cachedContentType: cached?.contentType
+        )
         let mayBeContainer = JavContainer.isContainerURL(remoteURL)
 
         // 普通媒体分片：若预热缓存命中（首 3 个分片）直接回环响应；否则流式透传，边下边喂给 AVPlayer。
         if request.method == "GET", !isPlaylistURL, !mayBeContainer {
-            if let cached = cacheValue(for: remoteURL.absoluteString) {
+            if let cached {
                 var payload = cached.data
                 var status = 200
                 var contentRange: String?
@@ -954,6 +968,7 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
         }
         var output: [String] = []
         output.reserveCapacity(filtered.keptSegments * 2 + 16)
+        var pendingVariantURL = false
         for rawLine in filtered.text.components(separatedBy: "\n") {
             let line = rawLine.trimmingCharacters(in: .whitespacesAndNewlines)
             if line.isEmpty {
@@ -961,6 +976,7 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
                 continue
             }
             if line.hasPrefix("#") {
+                if line.hasPrefix("#EXT-X-STREAM-INF:") { pendingVariantURL = true }
                 if line.hasPrefix("#EXT-X-CONTENT-STEERING:") { continue }
                 // javcosmos 源站会在播放列表里插入私有 #EXT-X-TOKEN 行；
                 // 分片地址本身已携带签名票据，剔除该非标准标签避免 AVPlayer 解析失败。
@@ -970,13 +986,25 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
                     continue
                 }
                 if line.contains("URI=\"") {
-                    output.append(rewriteURIAttributes(line, base: base, token: token))
+                    let playlistAttribute = line.hasPrefix("#EXT-X-MEDIA:")
+                        || line.hasPrefix("#EXT-X-I-FRAME-STREAM-INF:")
+                    output.append(rewriteURIAttributes(
+                        line,
+                        base: base,
+                        token: token,
+                        playlistAttribute: playlistAttribute
+                    ))
                 } else {
                     output.append(line)
                 }
                 continue
             }
-            if let absolute = URL(string: line, relativeTo: base)?.absoluteURL,
+            let absolute = URL(string: line, relativeTo: base)?.absoluteURL
+            if pendingVariantURL {
+                if let absolute { markPlaylist(absolute, token: token) }
+                pendingVariantURL = false
+            }
+            if let absolute,
                let proxy = proxyURL(for: absolute, token: token) {
                 output.append(proxy.absoluteString)
             } else {
@@ -986,7 +1014,7 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
         return output.joined(separator: "\n")
     }
 
-    private func rewriteURIAttributes(_ line: String, base: URL, token: String) -> String {
+    private func rewriteURIAttributes(_ line: String, base: URL, token: String, playlistAttribute: Bool) -> String {
         guard let regex = try? NSRegularExpression(pattern: #"URI="([^"]*)""#) else { return line }
         let matches = regex.matches(in: line, range: NSRange(line.startIndex..., in: line))
         var result = line
@@ -994,12 +1022,19 @@ public final class JavPlaybackGateway: NSObject, URLSessionDataDelegate, @unchec
             guard match.numberOfRanges > 1,
                   let range = Range(match.range(at: 1), in: line) else { continue }
             let raw = String(line[range])
-            guard let absolute = URL(string: raw, relativeTo: base)?.absoluteURL,
-                  let proxy = proxyURL(for: absolute, token: token),
+            guard let absolute = URL(string: raw, relativeTo: base)?.absoluteURL else { continue }
+            if playlistAttribute { markPlaylist(absolute, token: token) }
+            guard let proxy = proxyURL(for: absolute, token: token),
                   let fullRange = Range(match.range, in: result) else { continue }
             result.replaceSubrange(fullRange, with: "URI=\"\(proxy.absoluteString)\"")
         }
         return result
+    }
+
+    private func markPlaylist(_ remote: URL, token: String) {
+        lock.lock()
+        sessionRoutes[token]?.playlistURLs.insert(remote.absoluteString)
+        lock.unlock()
     }
 
     private func stripDaterangeURLs(_ line: String) -> String {

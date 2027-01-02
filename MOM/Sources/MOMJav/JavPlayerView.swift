@@ -94,13 +94,14 @@ struct JavPlayerView: View {
             let source = stream.playbackSource ?? selectedSource
             guard source == selectedSource else { continue }
             let headers = JavService.shared.gatewayHeaders(for: source, stream: stream)
+            let isPlaylist = JavPlaybackRoute.isPlaylistKind(stream.kind)
             let leased: (token: String, url: URL)? = await Task.detached(priority: .userInitiated) {
                 if source == .cloud115 {
                     // 115 云播专属回环：HLS 清单改写、Cookie/UA/Referer 隔离与分块回源全部走 Peach 网关。
                     guard let lease = PeachPlaybackGateway.shared.lease(for: remote, headers: headers) else { return nil }
                     return (lease.token, lease.url)
                 }
-                guard let lease = JavPlaybackGateway.shared.lease(for: remote, headers: headers) else { return nil }
+                guard let lease = JavPlaybackGateway.shared.lease(for: remote, headers: headers, isPlaylist: isPlaylist) else { return nil }
                 return (lease.token, lease.url)
             }.value
             guard let lease = leased else { continue }

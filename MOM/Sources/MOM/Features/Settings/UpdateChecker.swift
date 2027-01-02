@@ -74,7 +74,7 @@ enum LCSignImport {
         return lower
     }
 
-    static func fileName(version: String) -> String {
+    static func fileName(version: String, build: Int = 0, sourceHash: String? = nil) -> String {
         let raw = version.trimmingCharacters(in: .whitespacesAndNewlines)
         let allowed = CharacterSet(charactersIn: "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz._-")
         var cleaned = ""
@@ -82,18 +82,23 @@ enum LCSignImport {
             cleaned.append(allowed.contains(scalar) ? Character(scalar) : "-")
         }
         let trimmed = cleaned.trimmingCharacters(in: CharacterSet(charactersIn: ".-"))
-        return "MOM-\(trimmed.isEmpty ? "update" : trimmed).ipa"
+        var identity = trimmed.isEmpty ? "update" : trimmed
+        if build > 0 { identity += "-b\(build)" }
+        if let hash = normalizedSHA256(sourceHash) {
+            identity += "-\(hash.prefix(12))"
+        }
+        return "MOM-\(identity).ipa"
     }
 
     /// loadcontroller://import?url=<http(s)>&name=<file.ipa>&sha256=<64hex>
-    static func importURL(ipaURL: URL, version: String, sha256: String?) -> URL? {
+    static func importURL(ipaURL: URL, version: String, build: Int = 0, sha256: String?) -> URL? {
         let schemeName = ipaURL.scheme?.lowercased() ?? ""
         guard schemeName == "http" || schemeName == "https" else { return nil }
         var components = URLComponents()
         components.scheme = scheme
         components.host = "import"
         var items = [URLQueryItem(name: "url", value: ipaURL.absoluteString)]
-        items.append(URLQueryItem(name: "name", value: fileName(version: version)))
+        items.append(URLQueryItem(name: "name", value: fileName(version: version, build: build, sourceHash: sha256)))
         if let hash = normalizedSHA256(sha256) {
             items.append(URLQueryItem(name: "sha256", value: hash))
         }
@@ -755,6 +760,12 @@ struct UpdateCheckSheet: View {
     @State private var pendingFallbackURL: URL?
     @State private var selectingRoute = false
 
+    private var currentBuildIdentity: String {
+        let current = AppVersionInfo.current
+        let hash = current.sourceHash.isEmpty ? "未注入" : String(current.sourceHash.prefix(12))
+        return "构建 \(current.build) · 内容指纹 \(hash)"
+    }
+
     var body: some View {
         ZStack {
             DynamicBackground().ignoresSafeArea()
@@ -768,6 +779,9 @@ struct UpdateCheckSheet: View {
                             Text(AppVersionInfo.current.display)
                                 .font(.title2.weight(.bold))
                                 .foregroundStyle(.primary)
+                            Text(currentBuildIdentity)
+                                .font(.caption2)
+                                .foregroundStyle(TextColor.secondary)
                             stateContent
                         }
                     }
@@ -886,7 +900,7 @@ struct UpdateCheckSheet: View {
             pendingFallbackURL = nil
             return
         }
-        guard let lcsignURL = LCSignImport.importURL(ipaURL: ipaURL, version: info.version, sha256: info.ipaSHA256) else {
+        guard let lcsignURL = LCSignImport.importURL(ipaURL: ipaURL, version: info.version, build: info.build, sha256: info.ipaSHA256) else {
             alertMessage = "生成 LCSign 导入链接失败，请改用浏览器下载。"
             pendingFallbackURL = ipaURL
             return
