@@ -6,7 +6,7 @@
 
 ## 结论
 
-本轮遍历 `Sources`、`tools`、构建入口与 vendored SwiftSoup，共扫描 439 个代码文件、150,085 行。完整、可复算的文件与模式清单见 `gates/performance/project-audit.json`，生成工具为 `tools/performance/project_audit.py`。
+本轮遍历 `Sources`、`tools`、构建入口与 vendored SwiftSoup，共扫描 439 个代码文件、150,090 行。完整、可复算的文件与模式清单见 `gates/performance/project-audit.json`，生成工具为 `tools/performance/project_audit.py`。
 
 扫描覆盖 DOM 解析、正则创建、日期格式化、同步文件 I/O、定时器/轮询、集合变换、SwiftUI 容器和 MainActor 工作。静态命中只是调查线索，不等于缺陷，也不直接换算性能收益。
 

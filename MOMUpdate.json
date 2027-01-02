@@ -1,13 +1,13 @@
 {
   "version": "0.13.3",
   "build": 150,
-  "source_hash": "3a020b08a40cbf53e4a38d2f317302d1a431bac2bb84fe570f712c607e432e0b",
-  "ipa_sha256": "08726d04e89433f0aa2fadf26fba76b112598a6d0f6e408a07ced5b94609f8d7",
-  "ipa_size": 16410123,
+  "source_hash": "f686739276142ab5f0b55b8ae6629b64dc3f0215393ee254855efa7824faf0a4",
+  "ipa_sha256": "4c74e48ad83c3a2420ab643eb359f5597261c9420f9940bd06d3c80566602456",
+  "ipa_size": 16416912,
   "ipa_url": "https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
   "published_at": "2026-12-31T16:38:31Z",
-  "updated_at": "2027-01-01T16:41:13Z",
-  "notes": "MOM 0.13.3 更新内容：\n1. 优化“快闪”播放：修复视频只显示第一帧的问题，缓冲、切回前台或播放中断后自动继续播放。\n2. 115 上传升级为多通道并发：封面、剧照、字幕可同时上传，多任务共享通道，等待时间更短。\n3. 真后台面板改为系统原生样式并适配深浅配色，支持定位权限与定位保活，后台运行更稳定。",
+  "updated_at": "2027-01-02T01:47:55Z",
+  "notes": "MOM 0.13.3 更新内容：\n1. 优化 JavDay 详情处理，减少标题、封面、演员与简介等内容的重复处理。\n2. 优化 JavRanking 详情处理，让封面、简介、剧照、评论和资源信息共用解析结果。\n3. 减少大体积详情页中的额外计算，降低内容准备时的处理负担。",
   "ipa_urls": [
     "https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/v0.13.3/MOM-0.13.3.ipa",
