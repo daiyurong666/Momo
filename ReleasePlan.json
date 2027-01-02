@@ -1,13 +1,13 @@
 {
   "tag": "v0.13.3",
   "asset_name": "MOM-0.13.3.ipa",
-  "asset_url": "https://aka.doubaocdn.com/s/f2Ng9wYRwL",
-  "referer": "https://aka.doubaocdn.com/s/f2Ng9wYRwL",
-  "sha256": "fed8d3ed3e1ffb9f4e9955edca2e78205922929962227c5a1ef3c76a36ed011e",
+  "asset_url": "https://aka.doubaocdn.com/s/589DX5hCct",
+  "referer": "https://aka.doubaocdn.com/s/589DX5hCct",
+  "sha256": "40b59d33b06634208ba4da92144f760f1819d1ea5ce7b76e0cbb656bd4746aed",
   "source_asset_name": "MOM-0.13.3-source.zip",
-  "source_asset_url": "https://aka.doubaocdn.com/s/plCDuAXWlw",
-  "source_referer": "https://aka.doubaocdn.com/s/plCDuAXWlw",
-  "source_sha256": "cb08a4c2e9ec260379304988e7f753599aeafc9e5c98e9a7db1cec16e93839ed",
+  "source_asset_url": "https://aka.doubaocdn.com/s/7gDmSbmIHC",
+  "source_referer": "https://aka.doubaocdn.com/s/7gDmSbmIHC",
+  "source_sha256": "7c15f3debf8c843fe812e7cb277976eebfb3c4b14208eeedb3beb1a36b42ad1a",
   "title": "MOM 0.13.3",
-  "notes": "MOM 0.13.3 更新内容：\n1. 常规扫描、扫描与入库和全量对账现在会直接识别垃圾文件，设置页统一查看结果，也保留按目录单独扫描。\n2. 垃圾识别支持增量扫描与断点续扫，减少重复读取；补充封面保护，进一步降低误识别。\n3. 修复多账号垃圾文件清理的账号归属与删除前核对，提升 115 文件管理可靠性。"
+  "notes": "MOM 0.13.3 更新内容：\n1. 修复 LTX 精选已登录但播放提示没有资源访问权限的问题，提升源站视频播放稳定性。\n2. 同版本更新包增加独立标识，减少覆盖安装时新旧包难以区分的问题。\n3. 更新页新增构建号和内容指纹显示，方便核对是否安装到最新内容。"
 }
