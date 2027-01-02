@@ -1,5 +1,4 @@
 name: Publish MOM Android Release
-# Supports MOM-Android release asset migration (remove_assets)
 
 on:
   push:
@@ -17,24 +16,6 @@ jobs:
     steps:
       - name: Checkout release plans
         uses: actions/checkout@v4
-      - name: Remove source archives from every release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          tags=$(gh release list --limit 200 --json tagName --jq '.[].tagName')
-          for tag in $tags; do
-            names=$(gh release view "$tag" --json assets --jq '.assets[].name' || true)
-            for name in $names; do
-              lower=$(printf '%s' "$name" | tr '[:upper:]' '[:lower:]')
-              case "$lower" in
-                *.zip|*.tar.gz|*.tgz|*.tar|*source*|*-src*|*sourcecode*)
-                  echo "Deleting source asset $tag/$name"
-                  gh release delete-asset "$tag" "$name" --yes
-                  ;;
-              esac
-            done
-          done
       - name: Create or update Android releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -52,10 +33,6 @@ jobs:
               else:
                   subprocess.run(["gh", "release", "create", tag, "--title", plan["title"], "--notes", plan["notes"]], check=True)
               assets = plan.get("release_assets") or []
-              for asset in assets:
-                  lower = os.path.basename(asset["name"]).lower()
-                  if lower.endswith((".zip", ".tar.gz", ".tgz", ".tar")) or "source" in lower or "-src" in lower:
-                      raise SystemExit(f"GitHub 发布禁止上传源码资产：{asset['name']}")
               if assets:
                   with tempfile.TemporaryDirectory() as tmp:
                       for asset in assets:

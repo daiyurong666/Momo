@@ -4,8 +4,8 @@
   "package": "com.hzs.mo",
   "version": "0.4.4",
   "build": 8,
-  "apk_sha256": "f3d8aff44e96e5e62781af66a8d038e02236b7a932bbda4a8b17d14dbd2c7551",
-  "apk_size": 22651739,
+  "apk_sha256": "e0bc4c0fe0d33342d02a4fd6761a9400c0358b5d6d07e1e43654e38fe17695e3",
+  "apk_size": 22766427,
   "apk_url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
   "apk_mirrors": [
     "https://gh-proxy.com/https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
@@ -13,7 +13,7 @@
   ],
   "page_url": "https://github.com/daiyurong666/Momo/releases/tag/android-v0.4.4",
   "published_at": "2026-12-28T17:10:00Z",
-  "updated_at": "2027-01-02T07:52:00+08:00",
-  "notes": "1. 修复页面切换和点击后界面卡住、无响应的问题 2. 优化进入和退出页面时的过渡效果 3. 提升发现页浏览与设置页操作的流畅度",
-  "build_id": "177c27d349e2d6eb"
+  "updated_at": "2027-01-02T09:44:11+08:00",
+  "notes": "1. 修复快速切换页面、卡片展开或返回时可能出现的卡住和无响应。 2. 完善页面进入和退出过渡、卡片原位展开和缩放返回，返回后保留之前的浏览位置。 3. 减少液态玻璃重复绘制，高负载时自动降低背景刷新，改善浏览和操作的流畅度。",
+  "build_id": "a55e70909746777d"
 }

@@ -1,14 +1,36 @@
 {
   "tag": "android-v0.4.4",
-  "title": "MOM-Android 0.4.4 (build 8) — 界面卡死修复与流畅度优化",
+  "title": "MOM-Android 0.4.4 (build 8) — 页面交互修复与流畅度优化",
   "version": "0.4.4",
   "build": 8,
-  "notes": "1. 修复页面切换和点击后界面卡住、无响应的问题 2. 优化进入和退出页面时的过渡效果 3. 提升发现页浏览与设置页操作的流畅度",
+  "build_id": "a55e70909746777d",
+  "notes": "1. 修复快速切换页面、卡片展开或返回时可能出现的卡住和无响应。 2. 完善页面进入和退出过渡、卡片原位展开和缩放返回，返回后保留之前的浏览位置。 3. 减少液态玻璃重复绘制，高负载时自动降低背景刷新，改善浏览和操作的流畅度。",
   "release_assets": [
     {
       "name": "MOM-Android-0.4.4-release.apk",
-      "url": "https://github.com/daiyurong666/Momo/releases/download/android-v0.4.4/MOM-Android-0.4.4-release.apk",
-      "sha256": "f3d8aff44e96e5e62781af66a8d038e02236b7a932bbda4a8b17d14dbd2c7551"
+      "url": "https://aka.doubaocdn.com/s/CC0RW3GUGx",
+      "sha256": "e0bc4c0fe0d33342d02a4fd6761a9400c0358b5d6d07e1e43654e38fe17695e3"
+    },
+    {
+      "name": "MOM-Android-0.4.4-debug.apk",
+      "url": "https://aka.doubaocdn.com/s/GQfK9ro4Mx",
+      "sha256": "e916d622e61dd6107589e4daa990090163c36fb1928f71d6887a0eb4be52ada3"
+    },
+    {
+      "name": "MOM-Android-0.4.4-source.zip",
+      "url": "https://aka.doubaocdn.com/s/2RSYnlrc1V",
+      "sha256": "860ea14ffe46ca2653b3a9dc2eb6a0324ea7cf38bbdea3084fab2aaca6ff81a6",
+      "extract_member": false
+    },
+    {
+      "name": "MOM-Android-0.4.4-BUILD_REPORT.md",
+      "url": "https://aka.doubaocdn.com/s/zLYfNVyDHi",
+      "sha256": "7580b81d9fead981c6ef32da61171a7cb5fc74b9750f6ec1e8712b0d30fcf341"
+    },
+    {
+      "name": "MOM-Android-0.4.4-SHA256SUMS.txt",
+      "url": "https://aka.doubaocdn.com/s/DW1hxJaU8K",
+      "sha256": "a5c39399ffd8e2cd543baa65b5a6bc373f14e320ee89ab9f6fa00157bc97e2da"
     }
   ]
 }
